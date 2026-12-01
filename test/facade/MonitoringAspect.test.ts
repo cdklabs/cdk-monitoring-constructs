@@ -23,6 +23,7 @@ import * as lambda from "aws-cdk-lib/aws-lambda";
 import * as opensearch from "aws-cdk-lib/aws-opensearchservice";
 import * as rds from "aws-cdk-lib/aws-rds";
 import * as s3 from "aws-cdk-lib/aws-s3";
+import * as s3deploy from "aws-cdk-lib/aws-s3-deployment";
 import * as secretsmanager from "aws-cdk-lib/aws-secretsmanager";
 import * as sns from "aws-cdk-lib/aws-sns";
 import * as sqs from "aws-cdk-lib/aws-sqs";
@@ -438,6 +439,36 @@ describe("MonitoringAspect", () => {
 
     // THEN
     expect(Template.fromStack(stack)).toMatchSnapshot();
+  });
+
+  test("Lambda with ID that is not alarm friendly (BucketDeployment)", () => {
+    // GIVEN
+    const stack = new Stack();
+    const facade = createDummyMonitoringFacade(stack);
+
+    new s3deploy.BucketDeployment(stack, "DummyBucketDeployment", {
+      sources: [s3deploy.Source.data("dummy.txt", "dummy")],
+      destinationBucket: new s3.Bucket(stack, "DummyBucket"),
+    });
+
+    // WHEN
+    facade.monitorScope(stack, {
+      ...defaultAspectProps,
+      lambda: {
+        props: {
+          addFaultCountAlarm: { Warning: { maxErrorCount: 1 } },
+        },
+      },
+    });
+
+    // THEN
+    const template = Template.fromStack(stack);
+    const alarmNames = Object.values(
+      template.findResources("AWS::CloudWatch::Alarm"),
+    ).map((alarm) => alarm.Properties.AlarmName);
+    expect(alarmNames).toContain(
+      "DummyMonitoring-Default/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C-Fault-Count-Warning",
+    );
   });
 
   test("OpenSearch", () => {
