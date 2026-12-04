@@ -25,7 +25,7 @@ const project = new cdklabs.CdklabsConstructLibrary({
   },
 
   cdkVersion: CDK_VERSION,
-  jsiiVersion: "~5.9",
+  jsiiVersion: "~6.0",
 
   srcdir: "lib",
   testdir: "test",
@@ -98,7 +98,7 @@ _By submitting this pull request, I confirm that my contribution is made under t
 
   // Documentation options
   rosettaOptions: {
-    version: "5",
+    version: "~6.0",
     strict: false, // @todo disabled since there were many failures for me to fix
   },
 });
