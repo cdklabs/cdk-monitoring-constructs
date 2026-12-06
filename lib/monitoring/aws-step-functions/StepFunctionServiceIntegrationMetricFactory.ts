@@ -29,7 +29,8 @@ export class StepFunctionServiceIntegrationMetricFactory extends BaseMetricFacto
   ) {
     super(metricFactory, props);
 
-    this.rateComputationMethod = RateComputationMethod.AVERAGE;
+    this.rateComputationMethod =
+      props.rateComputationMethod ?? RateComputationMethod.AVERAGE;
     this.dimensionsMap = {
       ServiceIntegrationResourceArn: props.serviceIntegrationResourceArn,
     };
