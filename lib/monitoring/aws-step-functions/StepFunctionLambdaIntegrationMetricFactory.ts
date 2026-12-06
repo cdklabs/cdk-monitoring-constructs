@@ -30,7 +30,8 @@ export class StepFunctionLambdaIntegrationMetricFactory extends BaseMetricFactor
   ) {
     super(metricFactory, props);
 
-    this.rateComputationMethod = RateComputationMethod.AVERAGE;
+    this.rateComputationMethod =
+      props.rateComputationMethod ?? RateComputationMethod.AVERAGE;
     this.dimensionsMap = {
       LambdaFunctionArn: props.lambdaFunction.functionArn,
     };

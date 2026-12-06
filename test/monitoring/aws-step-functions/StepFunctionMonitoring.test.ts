@@ -1,9 +1,14 @@
 import { Duration, Stack } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
-import { TreatMissingData } from "aws-cdk-lib/aws-cloudwatch";
+import { MathExpression, TreatMissingData } from "aws-cdk-lib/aws-cloudwatch";
 import { Pass, StateMachine } from "aws-cdk-lib/aws-stepfunctions";
 
-import { AlarmWithAnnotation, StepFunctionMonitoring } from "../../../lib";
+import {
+  AlarmWithAnnotation,
+  RateComputationMethod,
+  StepFunctionMetricFactory,
+  StepFunctionMonitoring,
+} from "../../../lib";
 import { addMonitoringDashboardsToStack } from "../../utils/SnapshotUtil";
 import { TestMonitoringScope } from "../TestMonitoringScope";
 
@@ -167,4 +172,27 @@ test("snapshot test: all alarms, alarmPrefix on latency dedupeString", () => {
   addMonitoringDashboardsToStack(stack, monitoring);
   expect(numAlarmsCreated).toStrictEqual(9);
   expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+test("failed rate uses the configured rate computation method", () => {
+  const stack = new Stack();
+  const scope = new TestMonitoringScope(stack, "Scope");
+  const stateMachine = new StateMachine(stack, "DummyStateMachine", {
+    definition: new Pass(stack, "DummyStep"),
+  });
+
+  const metricFactory = new StepFunctionMetricFactory(
+    scope.createMetricFactory(),
+    {
+      stateMachine,
+      rateComputationMethod: RateComputationMethod.PER_SECOND,
+    },
+  );
+
+  const rate = metricFactory.metricExecutionsFailedRate();
+
+  expect(rate).toBeInstanceOf(MathExpression);
+  expect((rate as MathExpression).expression).toEqual(
+    "faults / PERIOD(faults)",
+  );
 });
