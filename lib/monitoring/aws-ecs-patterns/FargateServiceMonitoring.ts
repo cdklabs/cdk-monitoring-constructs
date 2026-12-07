@@ -210,7 +210,11 @@ export class FargateServiceMonitoring extends Monitoring {
     this.metricFactory = scope.createMetricFactory();
     this.baseServiceMetricFactory = new BaseServiceMetricFactory(
       this.metricFactory,
-      { service: props.fargateService },
+      {
+        region: props.region,
+        account: props.account,
+        service: props.fargateService,
+      },
     );
     if (this.hasLoadBalancer) {
       this.loadBalancerMetricFactory = createLoadBalancerMetricFactory(
@@ -218,6 +222,7 @@ export class FargateServiceMonitoring extends Monitoring {
         props.loadBalancer!,
         props.targetGroup!,
         props.invertLoadBalancerTaskCountMetricsStatistics,
+        { region: props.region, account: props.account },
       );
       this.healthyTaskCountMetric =
         this.loadBalancerMetricFactory.metricHealthyTaskCount();

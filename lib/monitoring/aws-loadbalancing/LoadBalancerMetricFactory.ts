@@ -7,7 +7,11 @@ import {
 
 import { ApplicationLoadBalancerMetricFactory } from "./ApplicationLoadBalancerMetricFactory";
 import { NetworkLoadBalancerMetricFactory } from "./NetworkLoadBalancerMetricFactory";
-import { MetricFactory, MetricWithAlarmSupport } from "../../common";
+import {
+  BaseMetricFactoryProps,
+  MetricFactory,
+  MetricWithAlarmSupport,
+} from "../../common";
 
 // It's not possible to use instanceOf with typescript interfaces, so we have to use type guards to differentiate
 // between the interfaces. As another problem, the LoadBalancer/TargetGroup for both Network and Application types
@@ -40,18 +44,22 @@ function isNetworkTargetGroup(
  * @param metricFactory metric factory
  * @param loadBalancer load balancer
  * @param targetGroup target group
+ * @param invertStatisticsOfTaskCountEnabled invert the statistics of the task count metrics
+ * @param baseProps region and account of the metrics
  */
 export function createLoadBalancerMetricFactory(
   metricFactory: MetricFactory,
   loadBalancer: INetworkLoadBalancer | IApplicationLoadBalancer,
   targetGroup: INetworkTargetGroup | IApplicationTargetGroup,
   invertStatisticsOfTaskCountEnabled?: boolean,
+  baseProps?: BaseMetricFactoryProps,
 ): ILoadBalancerMetricFactory {
   if (
     isNetworkLoadBalancer(loadBalancer) &&
     isNetworkTargetGroup(targetGroup)
   ) {
     return new NetworkLoadBalancerMetricFactory(metricFactory, {
+      ...baseProps,
       networkLoadBalancer: loadBalancer,
       networkTargetGroup: targetGroup,
       invertStatisticsOfTaskCountEnabled: invertStatisticsOfTaskCountEnabled,
@@ -61,6 +69,7 @@ export function createLoadBalancerMetricFactory(
     isApplicationTargetGroup(targetGroup)
   ) {
     return new ApplicationLoadBalancerMetricFactory(metricFactory, {
+      ...baseProps,
       applicationLoadBalancer: loadBalancer,
       applicationTargetGroup: targetGroup,
       invertStatisticsOfTaskCountEnabled: invertStatisticsOfTaskCountEnabled,
