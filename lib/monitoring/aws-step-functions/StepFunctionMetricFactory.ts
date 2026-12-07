@@ -35,7 +35,8 @@ export class StepFunctionMetricFactory extends BaseMetricFactory {
   ) {
     super(metricFactory, props);
 
-    this.rateComputationMethod = RateComputationMethod.AVERAGE;
+    this.rateComputationMethod =
+      props.rateComputationMethod ?? RateComputationMethod.AVERAGE;
     this.dimensionsMap = {
       StateMachineArn: props.stateMachine.stateMachineArn,
     };

@@ -1,8 +1,11 @@
 import { Duration, Stack } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
+import { MathExpression } from "aws-cdk-lib/aws-cloudwatch";
 
 import {
   AlarmWithAnnotation,
+  RateComputationMethod,
+  StepFunctionServiceIntegrationMetricFactory,
   StepFunctionServiceIntegrationMonitoring,
 } from "../../../lib";
 import { addMonitoringDashboardsToStack } from "../../utils/SnapshotUtil";
@@ -74,4 +77,25 @@ test("snapshot test: all alarms", () => {
   addMonitoringDashboardsToStack(stack, monitoring);
   expect(numAlarmsCreated).toStrictEqual(6);
   expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+test("failed rate uses the configured rate computation method", () => {
+  const stack = new Stack();
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const metricFactory = new StepFunctionServiceIntegrationMetricFactory(
+    scope.createMetricFactory(),
+    {
+      serviceIntegrationResourceArn:
+        "arn:aws:states:eu-west-1:216854468193:batch:submitJob.sync",
+      rateComputationMethod: RateComputationMethod.PER_SECOND,
+    },
+  );
+
+  const rate = metricFactory.metricServiceIntegrationsFailedRate();
+
+  expect(rate).toBeInstanceOf(MathExpression);
+  expect((rate as MathExpression).expression).toEqual(
+    "faults / PERIOD(faults)",
+  );
 });
