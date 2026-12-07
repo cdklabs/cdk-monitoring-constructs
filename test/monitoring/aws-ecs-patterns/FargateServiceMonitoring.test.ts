@@ -1,5 +1,6 @@
 import { Stack } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
+import { Metric } from "aws-cdk-lib/aws-cloudwatch";
 import { Repository } from "aws-cdk-lib/aws-ecr";
 import {
   Cluster,
@@ -593,4 +594,47 @@ test("snapshot test: with imported NLB", () => {
 
   addMonitoringDashboardsToStack(stack, monitoring);
   expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+test("metrics use the region and account props", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const cluster = new Cluster(stack, "Cluster");
+  const image = new EcrImage(new Repository(stack, "Repository"), "DummyImage");
+  const taskDefinition = new FargateTaskDefinition(stack, "TaskDef", {});
+
+  taskDefinition
+    .addContainer("Container", { image })
+    .addPortMappings({ containerPort: 8080 });
+
+  const fargateService = new FargateService(stack, "Service", {
+    cluster,
+    taskDefinition,
+  });
+  const networkLoadBalancer = new NetworkLoadBalancer(stack, "NLB", {
+    vpc: cluster.vpc,
+  });
+  const networkTargetGroup = networkLoadBalancer
+    .addListener("Listener", { port: 80 })
+    .addTargets("Target", { port: 80, targets: [fargateService] });
+
+  const monitoring = new FargateServiceMonitoring(scope, {
+    fargateService,
+    loadBalancer: networkLoadBalancer,
+    targetGroup: networkTargetGroup,
+    alarmFriendlyName: "DummyFargateService",
+    region: "us-west-2",
+    account: "123456789012",
+  });
+
+  for (const metric of [
+    monitoring.cpuUtilisationMetric,
+    monitoring.healthyTaskCountMetric,
+  ]) {
+    expect(metric).toBeInstanceOf(Metric);
+    expect((metric as Metric).region).toEqual("us-west-2");
+    expect((metric as Metric).account).toEqual("123456789012");
+  }
 });
