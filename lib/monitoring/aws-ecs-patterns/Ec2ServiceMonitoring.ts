@@ -207,7 +207,11 @@ export class Ec2ServiceMonitoring extends Monitoring {
     this.metricFactory = scope.createMetricFactory();
     this.baseServiceMetricFactory = new BaseServiceMetricFactory(
       this.metricFactory,
-      { service: props.ec2Service },
+      {
+        region: props.region,
+        account: props.account,
+        service: props.ec2Service,
+      },
     );
     if (this.hasLoadBalancer) {
       this.loadBalancerMetricFactory = createLoadBalancerMetricFactory(
@@ -215,6 +219,7 @@ export class Ec2ServiceMonitoring extends Monitoring {
         props.loadBalancer!,
         props.targetGroup!,
         props.invertLoadBalancerTaskCountMetricsStatistics,
+        { region: props.region, account: props.account },
       );
       this.healthyTaskCountMetric =
         this.loadBalancerMetricFactory.metricHealthyTaskCount();
