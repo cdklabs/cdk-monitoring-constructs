@@ -1,8 +1,10 @@
-import { Duration } from "aws-cdk-lib";
+import { Duration, Token } from "aws-cdk-lib";
 import {
+  Alarm,
   AlarmBase,
   AlarmRule,
   AlarmState,
+  CfnAlarm,
   ComparisonOperator,
   CompositeAlarm,
   HorizontalAnnotation,
@@ -17,6 +19,7 @@ import { Construct } from "constructs";
 
 import { IAlarmActionStrategy, noopAction } from "./action";
 import { AlarmNamingStrategy } from "./AlarmNamingStrategy";
+import { AlarmWarmUpProps } from "./AlarmWarmUp";
 import {
   AlarmAnnotationStrategyProps,
   DefaultAlarmAnnotationStrategy,
@@ -36,6 +39,8 @@ import {
 } from "../metric";
 
 const DefaultDatapointsToAlarm = 3;
+const MinWarmUpMinutes = 1;
+const MaxWarmUpMinutes = 2880;
 
 /**
  * Commonly used disambiguators.
@@ -280,6 +285,14 @@ export interface AddAlarmProps {
    * @default - no adjuster
    */
   readonly metricAdjuster?: IMetricAdjuster;
+
+  /**
+   * Warm-up for the alarm once it is created, for example so that an alarm treating missing data
+   * as breaching does not fire before the first datapoint arrives.
+   *
+   * @default - no warm-up
+   */
+  readonly warmUpConfiguration?: AlarmWarmUpProps;
 }
 
 /**
@@ -717,6 +730,10 @@ export class AlarmFactory {
       actionsEnabled,
     });
 
+    if (props.warmUpConfiguration) {
+      this.applyWarmUp(primaryAlarm, props.warmUpConfiguration);
+    }
+
     let alarm: AlarmBase = primaryAlarm;
 
     // create composite alarm for min metric samples (if defined)
@@ -961,5 +978,29 @@ export class AlarmFactory {
       this.globalAlarmDefaults.annotationStrategy ??
       new DefaultAlarmAnnotationStrategy();
     return strategy.createAnnotation(props);
+  }
+
+  /**
+   * Sets the warm-up on the alarm's CloudFormation resource.
+   *
+   * aws-cdk-lib types WarmUpConfiguration only from 2.278.0 (CfnAlarm) and 2.279.0 (Alarm), newer
+   * than this library's aws-cdk-lib floor, so it is written as a property override.
+   */
+  protected applyWarmUp(alarm: Alarm, warmUp: AlarmWarmUpProps) {
+    const minutes = warmUp.warmUpPeriod.toMinutes();
+    if (
+      !Token.isUnresolved(minutes) &&
+      (minutes < MinWarmUpMinutes || minutes > MaxWarmUpMinutes)
+    ) {
+      throw new Error(
+        `warmUpPeriod must be between ${MinWarmUpMinutes} and ${MaxWarmUpMinutes} minutes, got ${minutes} for ${alarm.node.path}`,
+      );
+    }
+    const resource = alarm.node.defaultChild as CfnAlarm;
+    resource.addPropertyOverride("WarmUpConfiguration", {
+      WarmUpPeriodDurationInMinutes: minutes,
+      OnlyStartEvaluatingAfterWarmUpPeriodEnds:
+        warmUp.onlyStartEvaluatingAfterWarmUpPeriodEnds,
+    });
   }
 }

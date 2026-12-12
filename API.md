@@ -2903,6 +2903,7 @@ const addAlarmProps: AddAlarmProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.AddAlarmProps.property.period">period</a></code> | <code>aws-cdk-lib.Duration</code> | Period override for the metric to alarm on. |
 | <code><a href="#cdk-monitoring-constructs.AddAlarmProps.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.AddAlarmProps.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
+| <code><a href="#cdk-monitoring-constructs.AddAlarmProps.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 
 ---
 
@@ -3292,6 +3293,19 @@ This property is required in the following situation: <ol>     <li><code>minSamp
 In this situation, this property indicates the metric Id in the MathExpression’s <code>usingMetrics</code>
 property that should be used as the sampleCount metric for the new MathExpression as described in the documentation
 for <code>minSampleCountToEvaluateDatapoint</code>.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.AddAlarmProps.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -4579,6 +4593,61 @@ public readonly alarmArns: string[];
 
 ---
 
+### AlarmWarmUpProps <a name="AlarmWarmUpProps" id="cdk-monitoring-constructs.AlarmWarmUpProps"></a>
+
+Warm-up for a newly created alarm.
+
+A warm-up period keeps a newly created alarm in INSUFFICIENT_DATA, without performing alarm
+actions, until the period ends or enough metric data is available. Warm-up applies once, when the
+alarm is created; changing the configuration while the alarm is still warming up changes or ends
+the warm-up, and changing it after the warm-up has ended does not start a new one.
+
+Its fields match aws-cdk-lib's `AlarmWarmUpConfiguration` (aws-cdk-lib 2.279.0 and later).
+
+> [https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-warm-up.html](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-warm-up.html)
+
+#### Initializer <a name="Initializer" id="cdk-monitoring-constructs.AlarmWarmUpProps.Initializer"></a>
+
+```typescript
+import { AlarmWarmUpProps } from 'cdk-monitoring-constructs'
+
+const alarmWarmUpProps: AlarmWarmUpProps = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps.property.warmUpPeriod">warmUpPeriod</a></code> | <code>aws-cdk-lib.Duration</code> | How long the alarm stays in warm-up after it is created, between 1 minute and 2 days. |
+| <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps.property.onlyStartEvaluatingAfterWarmUpPeriodEnds">onlyStartEvaluatingAfterWarmUpPeriodEnds</a></code> | <code>boolean</code> | Whether the alarm waits for the whole warm-up period before it starts evaluating, even if enough metric data arrives sooner. |
+
+---
+
+##### `warmUpPeriod`<sup>Required</sup> <a name="warmUpPeriod" id="cdk-monitoring-constructs.AlarmWarmUpProps.property.warmUpPeriod"></a>
+
+```typescript
+public readonly warmUpPeriod: Duration;
+```
+
+- *Type:* aws-cdk-lib.Duration
+
+How long the alarm stays in warm-up after it is created, between 1 minute and 2 days.
+
+---
+
+##### `onlyStartEvaluatingAfterWarmUpPeriodEnds`<sup>Optional</sup> <a name="onlyStartEvaluatingAfterWarmUpPeriodEnds" id="cdk-monitoring-constructs.AlarmWarmUpProps.property.onlyStartEvaluatingAfterWarmUpPeriodEnds"></a>
+
+```typescript
+public readonly onlyStartEvaluatingAfterWarmUpPeriodEnds: boolean;
+```
+
+- *Type:* boolean
+- *Default:* CloudWatch default (the alarm starts evaluating once it has enough data)
+
+Whether the alarm waits for the whole warm-up period before it starts evaluating, even if enough metric data arrives sooner.
+
+---
+
 ### AlarmWithAnnotation <a name="AlarmWithAnnotation" id="cdk-monitoring-constructs.AlarmWithAnnotation"></a>
 
 Representation of an alarm with additional information.
@@ -4801,6 +4870,7 @@ const anomalyDetectionThreshold: AnomalyDetectionThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.AnomalyDetectionThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.AnomalyDetectionThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.AnomalyDetectionThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.AnomalyDetectionThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.AnomalyDetectionThreshold.property.alarmWhenAboveTheBand">alarmWhenAboveTheBand</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.AnomalyDetectionThreshold.property.alarmWhenBelowTheBand">alarmWhenBelowTheBand</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.AnomalyDetectionThreshold.property.standardDeviationForAlarm">standardDeviationForAlarm</a></code> | <code>number</code> | *No description.* |
@@ -5146,6 +5216,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.AnomalyDetectionThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -9636,6 +9719,7 @@ const availabilityThreshold: AvailabilityThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.AvailabilityThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.AvailabilityThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.AvailabilityThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.AvailabilityThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.AvailabilityThreshold.property.minAvailabilityPercent">minAvailabilityPercent</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -9978,6 +10062,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.AvailabilityThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -12343,6 +12440,7 @@ const changeInSecretCountThreshold: ChangeInSecretCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.ChangeInSecretCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.ChangeInSecretCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.ChangeInSecretCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.ChangeInSecretCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.ChangeInSecretCountThreshold.property.alarmWhenDecreased">alarmWhenDecreased</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.ChangeInSecretCountThreshold.property.alarmWhenIncreased">alarmWhenIncreased</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.ChangeInSecretCountThreshold.property.requiredSecretCount">requiredSecretCount</a></code> | <code>number</code> | *No description.* |
@@ -12688,6 +12786,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.ChangeInSecretCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -13955,6 +14066,7 @@ const consumedCapacityThreshold: ConsumedCapacityThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.ConsumedCapacityThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.ConsumedCapacityThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.ConsumedCapacityThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.ConsumedCapacityThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.ConsumedCapacityThreshold.property.maxConsumedCapacityUnits">maxConsumedCapacityUnits</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -14300,6 +14412,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.ConsumedCapacityThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxConsumedCapacityUnits`<sup>Required</sup> <a name="maxConsumedCapacityUnits" id="cdk-monitoring-constructs.ConsumedCapacityThreshold.property.maxConsumedCapacityUnits"></a>
 
 ```typescript
@@ -14348,6 +14473,7 @@ const consumerRateExceededThreshold: ConsumerRateExceededThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.ConsumerRateExceededThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.ConsumerRateExceededThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.ConsumerRateExceededThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.ConsumerRateExceededThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.ConsumerRateExceededThreshold.property.maxRateExceeded">maxRateExceeded</a></code> | <code>number</code> | Threshold for SubscribeToShard.RateExceeded average (0.0–1.0). |
 
 ---
@@ -14693,6 +14819,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.ConsumerRateExceededThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxRateExceeded`<sup>Required</sup> <a name="maxRateExceeded" id="cdk-monitoring-constructs.ConsumerRateExceededThreshold.property.maxRateExceeded"></a>
 
 ```typescript
@@ -14745,6 +14884,7 @@ const customAlarmThreshold: CustomAlarmThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.CustomAlarmThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.CustomAlarmThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.CustomAlarmThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.CustomAlarmThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 
 ---
 
@@ -15086,6 +15226,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.CustomAlarmThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -16613,6 +16766,7 @@ const customThreshold: CustomThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.CustomThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.CustomThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.CustomThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.CustomThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.CustomThreshold.property.comparisonOperator">comparisonOperator</a></code> | <code>aws-cdk-lib.aws_cloudwatch.ComparisonOperator</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.CustomThreshold.property.threshold">threshold</a></code> | <code>number</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.CustomThreshold.property.additionalDescription">additionalDescription</a></code> | <code>string</code> | *No description.* |
@@ -16961,6 +17115,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.CustomThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `comparisonOperator`<sup>Required</sup> <a name="comparisonOperator" id="cdk-monitoring-constructs.CustomThreshold.property.comparisonOperator"></a>
 
 ```typescript
@@ -17177,6 +17344,7 @@ const daysSinceUpdateThreshold: DaysSinceUpdateThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.DaysSinceUpdateThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.DaysSinceUpdateThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.DaysSinceUpdateThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.DaysSinceUpdateThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.DaysSinceUpdateThreshold.property.maxDaysSinceUpdate">maxDaysSinceUpdate</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -17522,6 +17690,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.DaysSinceUpdateThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxDaysSinceUpdate`<sup>Required</sup> <a name="maxDaysSinceUpdate" id="cdk-monitoring-constructs.DaysSinceUpdateThreshold.property.maxDaysSinceUpdate"></a>
 
 ```typescript
@@ -17570,6 +17751,7 @@ const daysToExpiryThreshold: DaysToExpiryThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.DaysToExpiryThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.DaysToExpiryThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.DaysToExpiryThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.DaysToExpiryThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.DaysToExpiryThreshold.property.minDaysToExpiry">minDaysToExpiry</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -17912,6 +18094,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.DaysToExpiryThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -18537,6 +18732,7 @@ const durationThreshold: DurationThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.DurationThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.DurationThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.DurationThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.DurationThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.DurationThreshold.property.maxDuration">maxDuration</a></code> | <code>aws-cdk-lib.Duration</code> | *No description.* |
 
 ---
@@ -18879,6 +19075,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.DurationThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -22878,6 +23087,7 @@ const errorCountThreshold: ErrorCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.ErrorCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.ErrorCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.ErrorCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.ErrorCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.ErrorCountThreshold.property.maxErrorCount">maxErrorCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -23223,6 +23433,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.ErrorCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxErrorCount`<sup>Required</sup> <a name="maxErrorCount" id="cdk-monitoring-constructs.ErrorCountThreshold.property.maxErrorCount"></a>
 
 ```typescript
@@ -23271,6 +23494,7 @@ const errorRateThreshold: ErrorRateThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.ErrorRateThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.ErrorRateThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.ErrorRateThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.ErrorRateThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.ErrorRateThreshold.property.maxErrorRate">maxErrorRate</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -23613,6 +23837,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.ErrorRateThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -24788,6 +25025,7 @@ const firehoseStreamLimitThreshold: FirehoseStreamLimitThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.FirehoseStreamLimitThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.FirehoseStreamLimitThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.FirehoseStreamLimitThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.FirehoseStreamLimitThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.FirehoseStreamLimitThreshold.property.safetyThresholdLimit">safetyThresholdLimit</a></code> | <code>number</code> | Threshold value between [0.0, 1.0) for when the alarm should be triggered. |
 
 ---
@@ -25133,6 +25371,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.FirehoseStreamLimitThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `safetyThresholdLimit`<sup>Required</sup> <a name="safetyThresholdLimit" id="cdk-monitoring-constructs.FirehoseStreamLimitThreshold.property.safetyThresholdLimit"></a>
 
 ```typescript
@@ -25443,6 +25694,7 @@ const fullRestartCountThreshold: FullRestartCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.FullRestartCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.FullRestartCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.FullRestartCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.FullRestartCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.FullRestartCountThreshold.property.maxFullRestartCount">maxFullRestartCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -25785,6 +26037,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.FullRestartCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -26436,6 +26701,7 @@ const healthyTaskCountThreshold: HealthyTaskCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.HealthyTaskCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.HealthyTaskCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.HealthyTaskCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.HealthyTaskCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.HealthyTaskCountThreshold.property.minHealthyTasks">minHealthyTasks</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -26781,6 +27047,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.HealthyTaskCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minHealthyTasks`<sup>Required</sup> <a name="minHealthyTasks" id="cdk-monitoring-constructs.HealthyTaskCountThreshold.property.minHealthyTasks"></a>
 
 ```typescript
@@ -26829,6 +27108,7 @@ const healthyTaskPercentThreshold: HealthyTaskPercentThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.HealthyTaskPercentThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.HealthyTaskPercentThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.HealthyTaskPercentThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.HealthyTaskPercentThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.HealthyTaskPercentThreshold.property.minHealthyTaskPercent">minHealthyTaskPercent</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -27174,6 +27454,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.HealthyTaskPercentThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minHealthyTaskPercent`<sup>Required</sup> <a name="minHealthyTaskPercent" id="cdk-monitoring-constructs.HealthyTaskPercentThreshold.property.minHealthyTaskPercent"></a>
 
 ```typescript
@@ -27222,6 +27515,7 @@ const highConnectionCountThreshold: HighConnectionCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.HighConnectionCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.HighConnectionCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.HighConnectionCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.HighConnectionCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.HighConnectionCountThreshold.property.maxConnectionCount">maxConnectionCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -27567,6 +27861,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.HighConnectionCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxConnectionCount`<sup>Required</sup> <a name="maxConnectionCount" id="cdk-monitoring-constructs.HighConnectionCountThreshold.property.maxConnectionCount"></a>
 
 ```typescript
@@ -27615,6 +27922,7 @@ const highMessagesPublishedThreshold: HighMessagesPublishedThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.HighMessagesPublishedThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.HighMessagesPublishedThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.HighMessagesPublishedThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.HighMessagesPublishedThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.HighMessagesPublishedThreshold.property.maxMessagesPublishedCount">maxMessagesPublishedCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -27960,6 +28268,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.HighMessagesPublishedThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxMessagesPublishedCount`<sup>Required</sup> <a name="maxMessagesPublishedCount" id="cdk-monitoring-constructs.HighMessagesPublishedThreshold.property.maxMessagesPublishedCount"></a>
 
 ```typescript
@@ -28008,6 +28329,7 @@ const highServerlessDatabaseCapacityThreshold: HighServerlessDatabaseCapacityThr
 | <code><a href="#cdk-monitoring-constructs.HighServerlessDatabaseCapacityThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.HighServerlessDatabaseCapacityThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.HighServerlessDatabaseCapacityThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.HighServerlessDatabaseCapacityThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.HighServerlessDatabaseCapacityThreshold.property.maxServerlessDatabaseCapacity">maxServerlessDatabaseCapacity</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -28353,6 +28675,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.HighServerlessDatabaseCapacityThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxServerlessDatabaseCapacity`<sup>Required</sup> <a name="maxServerlessDatabaseCapacity" id="cdk-monitoring-constructs.HighServerlessDatabaseCapacityThreshold.property.maxServerlessDatabaseCapacity"></a>
 
 ```typescript
@@ -28401,6 +28736,7 @@ const highTpsThreshold: HighTpsThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.HighTpsThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.HighTpsThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.HighTpsThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.HighTpsThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.HighTpsThreshold.property.maxTps">maxTps</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -28743,6 +29079,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.HighTpsThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -32352,6 +32701,7 @@ const latencyThreshold: LatencyThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.LatencyThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.LatencyThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.LatencyThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.LatencyThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.LatencyThreshold.property.maxLatency">maxLatency</a></code> | <code>aws-cdk-lib.Duration</code> | *No description.* |
 
 ---
@@ -32697,6 +33047,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.LatencyThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxLatency`<sup>Required</sup> <a name="maxLatency" id="cdk-monitoring-constructs.LatencyThreshold.property.maxLatency"></a>
 
 ```typescript
@@ -32745,6 +33108,7 @@ const latencyTimeoutPercentageThreshold: LatencyTimeoutPercentageThreshold = { .
 | <code><a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold.property.maxLatencyPercentageOfTimeout">maxLatencyPercentageOfTimeout</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -33090,6 +33454,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxLatencyPercentageOfTimeout`<sup>Required</sup> <a name="maxLatencyPercentageOfTimeout" id="cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold.property.maxLatencyPercentageOfTimeout"></a>
 
 ```typescript
@@ -33180,6 +33557,7 @@ const logLevelCountThreshold: LogLevelCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.LogLevelCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.LogLevelCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.LogLevelCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.LogLevelCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.LogLevelCountThreshold.property.maxLogCount">maxLogCount</a></code> | <code>number</code> | Threshold for the number of logs to alarm on. |
 
 ---
@@ -33525,6 +33903,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.LogLevelCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxLogCount`<sup>Required</sup> <a name="maxLogCount" id="cdk-monitoring-constructs.LogLevelCountThreshold.property.maxLogCount"></a>
 
 ```typescript
@@ -33829,6 +34220,7 @@ const lowConnectionCountThreshold: LowConnectionCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.LowConnectionCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.LowConnectionCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.LowConnectionCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.LowConnectionCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.LowConnectionCountThreshold.property.minConnectionCount">minConnectionCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -34174,6 +34566,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.LowConnectionCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minConnectionCount`<sup>Required</sup> <a name="minConnectionCount" id="cdk-monitoring-constructs.LowConnectionCountThreshold.property.minConnectionCount"></a>
 
 ```typescript
@@ -34222,6 +34627,7 @@ const lowMessagesPublishedThreshold: LowMessagesPublishedThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.LowMessagesPublishedThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.LowMessagesPublishedThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.LowMessagesPublishedThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.LowMessagesPublishedThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.LowMessagesPublishedThreshold.property.minMessagesPublishedCount">minMessagesPublishedCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -34567,6 +34973,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.LowMessagesPublishedThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minMessagesPublishedCount`<sup>Required</sup> <a name="minMessagesPublishedCount" id="cdk-monitoring-constructs.LowMessagesPublishedThreshold.property.minMessagesPublishedCount"></a>
 
 ```typescript
@@ -34615,6 +35034,7 @@ const lowTpsThreshold: LowTpsThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.LowTpsThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.LowTpsThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.LowTpsThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.LowTpsThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.LowTpsThreshold.property.minTps">minTps</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -34960,6 +35380,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.LowTpsThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minTps`<sup>Required</sup> <a name="minTps" id="cdk-monitoring-constructs.LowTpsThreshold.property.minTps"></a>
 
 ```typescript
@@ -35008,6 +35441,7 @@ const maxAgeThreshold: MaxAgeThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxAgeThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxAgeThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxAgeThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxAgeThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxAgeThreshold.property.maxAgeInMillis">maxAgeInMillis</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -35353,6 +35787,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxAgeThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxAgeInMillis`<sup>Required</sup> <a name="maxAgeInMillis" id="cdk-monitoring-constructs.MaxAgeThreshold.property.maxAgeInMillis"></a>
 
 ```typescript
@@ -35401,6 +35848,7 @@ const maxBackPressuredTimeMsPerSecondThreshold: MaxBackPressuredTimeMsPerSecondT
 | <code><a href="#cdk-monitoring-constructs.MaxBackPressuredTimeMsPerSecondThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxBackPressuredTimeMsPerSecondThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxBackPressuredTimeMsPerSecondThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxBackPressuredTimeMsPerSecondThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxBackPressuredTimeMsPerSecondThreshold.property.maxBackPressuredTimeMsPerSecond">maxBackPressuredTimeMsPerSecond</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -35746,6 +36194,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxBackPressuredTimeMsPerSecondThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxBackPressuredTimeMsPerSecond`<sup>Required</sup> <a name="maxBackPressuredTimeMsPerSecond" id="cdk-monitoring-constructs.MaxBackPressuredTimeMsPerSecondThreshold.property.maxBackPressuredTimeMsPerSecond"></a>
 
 ```typescript
@@ -35794,6 +36255,7 @@ const maxDowntimeThreshold: MaxDowntimeThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxDowntimeThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxDowntimeThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxDowntimeThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxDowntimeThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxDowntimeThreshold.property.maxDowntimeInMillis">maxDowntimeInMillis</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -36139,6 +36601,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxDowntimeThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxDowntimeInMillis`<sup>Required</sup> <a name="maxDowntimeInMillis" id="cdk-monitoring-constructs.MaxDowntimeThreshold.property.maxDowntimeInMillis"></a>
 
 ```typescript
@@ -36187,6 +36662,7 @@ const maxIncomingMessagesCountThreshold: MaxIncomingMessagesCountThreshold = { .
 | <code><a href="#cdk-monitoring-constructs.MaxIncomingMessagesCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxIncomingMessagesCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxIncomingMessagesCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxIncomingMessagesCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxIncomingMessagesCountThreshold.property.maxIncomingMessagesCount">maxIncomingMessagesCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -36532,6 +37008,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxIncomingMessagesCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxIncomingMessagesCount`<sup>Required</sup> <a name="maxIncomingMessagesCount" id="cdk-monitoring-constructs.MaxIncomingMessagesCountThreshold.property.maxIncomingMessagesCount"></a>
 
 ```typescript
@@ -36580,6 +37069,7 @@ const maxItemsCountThreshold: MaxItemsCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxItemsCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxItemsCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxItemsCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxItemsCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxItemsCountThreshold.property.maxItemsCount">maxItemsCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -36925,6 +37415,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxItemsCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxItemsCount`<sup>Required</sup> <a name="maxItemsCount" id="cdk-monitoring-constructs.MaxItemsCountThreshold.property.maxItemsCount"></a>
 
 ```typescript
@@ -36973,6 +37476,7 @@ const maxIteratorAgeThreshold: MaxIteratorAgeThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold.property.maxAgeInMillis">maxAgeInMillis</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -37318,6 +37822,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxIteratorAgeThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxAgeInMillis`<sup>Required</sup> <a name="maxAgeInMillis" id="cdk-monitoring-constructs.MaxIteratorAgeThreshold.property.maxAgeInMillis"></a>
 
 ```typescript
@@ -37366,6 +37883,7 @@ const maxMessageAgeThreshold: MaxMessageAgeThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxMessageAgeThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxMessageAgeThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxMessageAgeThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxMessageAgeThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxMessageAgeThreshold.property.maxAgeInSeconds">maxAgeInSeconds</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -37711,6 +38229,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxMessageAgeThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxAgeInSeconds`<sup>Required</sup> <a name="maxAgeInSeconds" id="cdk-monitoring-constructs.MaxMessageAgeThreshold.property.maxAgeInSeconds"></a>
 
 ```typescript
@@ -37759,6 +38290,7 @@ const maxMessageCountThreshold: MaxMessageCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxMessageCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxMessageCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxMessageCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxMessageCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxMessageCountThreshold.property.maxMessageCount">maxMessageCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -38104,6 +38636,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxMessageCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxMessageCount`<sup>Required</sup> <a name="maxMessageCount" id="cdk-monitoring-constructs.MaxMessageCountThreshold.property.maxMessageCount"></a>
 
 ```typescript
@@ -38152,6 +38697,7 @@ const maxOffsetLagThreshold: MaxOffsetLagThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold.property.maxOffsetLag">maxOffsetLag</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -38497,6 +39043,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxOffsetLagThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxOffsetLag`<sup>Required</sup> <a name="maxOffsetLag" id="cdk-monitoring-constructs.MaxOffsetLagThreshold.property.maxOffsetLag"></a>
 
 ```typescript
@@ -38545,6 +39104,7 @@ const maxSecretCountThreshold: MaxSecretCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxSecretCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxSecretCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxSecretCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxSecretCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxSecretCountThreshold.property.maxSecretCount">maxSecretCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -38890,6 +39450,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxSecretCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxSecretCount`<sup>Required</sup> <a name="maxSecretCount" id="cdk-monitoring-constructs.MaxSecretCountThreshold.property.maxSecretCount"></a>
 
 ```typescript
@@ -38938,6 +39511,7 @@ const maxThrottleRateThreshold: MaxThrottleRateThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxThrottleRateThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxThrottleRateThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxThrottleRateThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxThrottleRateThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxThrottleRateThreshold.property.maxThrottleRatePercent">maxThrottleRatePercent</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -39283,6 +39857,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxThrottleRateThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxThrottleRatePercent`<sup>Required</sup> <a name="maxThrottleRatePercent" id="cdk-monitoring-constructs.MaxThrottleRateThreshold.property.maxThrottleRatePercent"></a>
 
 ```typescript
@@ -39331,6 +39918,7 @@ const maxTimeToDrainThreshold: MaxTimeToDrainThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxTimeToDrainThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxTimeToDrainThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxTimeToDrainThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxTimeToDrainThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxTimeToDrainThreshold.property.maxTimeToDrain">maxTimeToDrain</a></code> | <code>aws-cdk-lib.Duration</code> | *No description.* |
 
 ---
@@ -39676,6 +40264,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxTimeToDrainThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxTimeToDrain`<sup>Required</sup> <a name="maxTimeToDrain" id="cdk-monitoring-constructs.MaxTimeToDrainThreshold.property.maxTimeToDrain"></a>
 
 ```typescript
@@ -39724,6 +40325,7 @@ const maxUsageCountThreshold: MaxUsageCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxUsageCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxUsageCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxUsageCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxUsageCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxUsageCountThreshold.property.maxCount">maxCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -40069,6 +40671,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxUsageCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxCount`<sup>Required</sup> <a name="maxCount" id="cdk-monitoring-constructs.MaxUsageCountThreshold.property.maxCount"></a>
 
 ```typescript
@@ -40117,6 +40732,7 @@ const maxUsedSwapMemoryThreshold: MaxUsedSwapMemoryThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MaxUsedSwapMemoryThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MaxUsedSwapMemoryThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MaxUsedSwapMemoryThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MaxUsedSwapMemoryThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MaxUsedSwapMemoryThreshold.property.maxUsedSwapMemoryInBytes">maxUsedSwapMemoryInBytes</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -40462,6 +41078,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MaxUsedSwapMemoryThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxUsedSwapMemoryInBytes`<sup>Required</sup> <a name="maxUsedSwapMemoryInBytes" id="cdk-monitoring-constructs.MaxUsedSwapMemoryThreshold.property.maxUsedSwapMemoryInBytes"></a>
 
 ```typescript
@@ -40622,6 +41251,7 @@ const minConsumerSubscribeToShardSuccessThreshold: MinConsumerSubscribeToShardSu
 | <code><a href="#cdk-monitoring-constructs.MinConsumerSubscribeToShardSuccessThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinConsumerSubscribeToShardSuccessThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinConsumerSubscribeToShardSuccessThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinConsumerSubscribeToShardSuccessThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinConsumerSubscribeToShardSuccessThreshold.property.minSuccessRate">minSuccessRate</a></code> | <code>number</code> | Minimum acceptable SubscribeToShard.Success average (0.0–1.0). |
 
 ---
@@ -40967,6 +41597,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinConsumerSubscribeToShardSuccessThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minSuccessRate`<sup>Required</sup> <a name="minSuccessRate" id="cdk-monitoring-constructs.MinConsumerSubscribeToShardSuccessThreshold.property.minSuccessRate"></a>
 
 ```typescript
@@ -41017,6 +41660,7 @@ const minFreeableMemoryThreshold: MinFreeableMemoryThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MinFreeableMemoryThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinFreeableMemoryThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinFreeableMemoryThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinFreeableMemoryThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinFreeableMemoryThreshold.property.minFreeableMemoryInBytes">minFreeableMemoryInBytes</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -41362,6 +42006,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinFreeableMemoryThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minFreeableMemoryInBytes`<sup>Required</sup> <a name="minFreeableMemoryInBytes" id="cdk-monitoring-constructs.MinFreeableMemoryThreshold.property.minFreeableMemoryInBytes"></a>
 
 ```typescript
@@ -41410,6 +42067,7 @@ const minHitRateThreshold: MinHitRateThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MinHitRateThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinHitRateThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinHitRateThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinHitRateThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinHitRateThreshold.property.minHitRatePercent">minHitRatePercent</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -41755,6 +42413,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinHitRateThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minHitRatePercent`<sup>Required</sup> <a name="minHitRatePercent" id="cdk-monitoring-constructs.MinHitRateThreshold.property.minHitRatePercent"></a>
 
 ```typescript
@@ -41803,6 +42474,7 @@ const minIncomingMessagesCountThreshold: MinIncomingMessagesCountThreshold = { .
 | <code><a href="#cdk-monitoring-constructs.MinIncomingMessagesCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinIncomingMessagesCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinIncomingMessagesCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinIncomingMessagesCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinIncomingMessagesCountThreshold.property.minIncomingMessagesCount">minIncomingMessagesCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -42148,6 +42820,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinIncomingMessagesCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minIncomingMessagesCount`<sup>Required</sup> <a name="minIncomingMessagesCount" id="cdk-monitoring-constructs.MinIncomingMessagesCountThreshold.property.minIncomingMessagesCount"></a>
 
 ```typescript
@@ -42196,6 +42881,7 @@ const minMessageCountThreshold: MinMessageCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MinMessageCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinMessageCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinMessageCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinMessageCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinMessageCountThreshold.property.minMessageCount">minMessageCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -42541,6 +43227,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinMessageCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minMessageCount`<sup>Required</sup> <a name="minMessageCount" id="cdk-monitoring-constructs.MinMessageCountThreshold.property.minMessageCount"></a>
 
 ```typescript
@@ -42589,6 +43288,7 @@ const minProcessedBytesThreshold: MinProcessedBytesThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MinProcessedBytesThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinProcessedBytesThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinProcessedBytesThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinProcessedBytesThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinProcessedBytesThreshold.property.minProcessedBytes">minProcessedBytes</a></code> | <code>number</code> | Threshold for the least number of bytes processed. |
 
 ---
@@ -42934,6 +43634,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinProcessedBytesThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minProcessedBytes`<sup>Required</sup> <a name="minProcessedBytes" id="cdk-monitoring-constructs.MinProcessedBytesThreshold.property.minProcessedBytes"></a>
 
 ```typescript
@@ -42984,6 +43697,7 @@ const minRunningTaskCountThreshold: MinRunningTaskCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MinRunningTaskCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinRunningTaskCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinRunningTaskCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinRunningTaskCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinRunningTaskCountThreshold.property.minRunningTasks">minRunningTasks</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -43329,6 +44043,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinRunningTaskCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minRunningTasks`<sup>Required</sup> <a name="minRunningTasks" id="cdk-monitoring-constructs.MinRunningTaskCountThreshold.property.minRunningTasks"></a>
 
 ```typescript
@@ -43377,6 +44104,7 @@ const minSecretCountThreshold: MinSecretCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MinSecretCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinSecretCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinSecretCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinSecretCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinSecretCountThreshold.property.minSecretCount">minSecretCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -43722,6 +44450,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinSecretCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minSecretCount`<sup>Required</sup> <a name="minSecretCount" id="cdk-monitoring-constructs.MinSecretCountThreshold.property.minSecretCount"></a>
 
 ```typescript
@@ -43770,6 +44511,7 @@ const minUsageCountThreshold: MinUsageCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.MinUsageCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.MinUsageCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.MinUsageCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.MinUsageCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.MinUsageCountThreshold.property.minCount">minCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -44112,6 +44854,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.MinUsageCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -45055,6 +45810,7 @@ const networkInThreshold: NetworkInThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.NetworkInThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.NetworkInThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.NetworkInThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.NetworkInThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.NetworkInThreshold.property.maxNetworkInBytes">maxNetworkInBytes</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -45397,6 +46153,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.NetworkInThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -45815,6 +46584,7 @@ const networkOutThreshold: NetworkOutThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.NetworkOutThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.NetworkOutThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.NetworkOutThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.NetworkOutThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.NetworkOutThreshold.property.maxNetworkOutBytes">maxNetworkOutBytes</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -46160,6 +46930,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.NetworkOutThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxNetworkOutBytes`<sup>Required</sup> <a name="maxNetworkOutBytes" id="cdk-monitoring-constructs.NetworkOutThreshold.property.maxNetworkOutBytes"></a>
 
 ```typescript
@@ -46208,6 +46991,7 @@ const notificationsFailedThreshold: NotificationsFailedThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.NotificationsFailedThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.NotificationsFailedThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.NotificationsFailedThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.NotificationsFailedThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.NotificationsFailedThreshold.property.maxNotificationsFailedCount">maxNotificationsFailedCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -46553,6 +47337,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.NotificationsFailedThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxNotificationsFailedCount`<sup>Required</sup> <a name="maxNotificationsFailedCount" id="cdk-monitoring-constructs.NotificationsFailedThreshold.property.maxNotificationsFailedCount"></a>
 
 ```typescript
@@ -46643,6 +47440,7 @@ const openSearchClusterAutomatedSnapshotFailureThreshold: OpenSearchClusterAutom
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterAutomatedSnapshotFailureThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterAutomatedSnapshotFailureThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterAutomatedSnapshotFailureThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.OpenSearchClusterAutomatedSnapshotFailureThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterAutomatedSnapshotFailureThreshold.property.maxFailures">maxFailures</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -46988,6 +47786,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.OpenSearchClusterAutomatedSnapshotFailureThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxFailures`<sup>Required</sup> <a name="maxFailures" id="cdk-monitoring-constructs.OpenSearchClusterAutomatedSnapshotFailureThreshold.property.maxFailures"></a>
 
 ```typescript
@@ -47036,6 +47847,7 @@ const openSearchClusterIndexWritesBlockedThreshold: OpenSearchClusterIndexWrites
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterIndexWritesBlockedThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterIndexWritesBlockedThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterIndexWritesBlockedThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.OpenSearchClusterIndexWritesBlockedThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterIndexWritesBlockedThreshold.property.maxBlockedWrites">maxBlockedWrites</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -47378,6 +48190,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.OpenSearchClusterIndexWritesBlockedThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -48230,6 +49055,7 @@ const openSearchClusterNodesThreshold: OpenSearchClusterNodesThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterNodesThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterNodesThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterNodesThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.OpenSearchClusterNodesThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterNodesThreshold.property.minNodes">minNodes</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -48575,6 +49401,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.OpenSearchClusterNodesThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `minNodes`<sup>Required</sup> <a name="minNodes" id="cdk-monitoring-constructs.OpenSearchClusterNodesThreshold.property.minNodes"></a>
 
 ```typescript
@@ -48623,6 +49462,7 @@ const openSearchClusterStatusCustomization: OpenSearchClusterStatusCustomization
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterStatusCustomization.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterStatusCustomization.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterStatusCustomization.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.OpenSearchClusterStatusCustomization.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterStatusCustomization.property.status">status</a></code> | <code><a href="#cdk-monitoring-constructs.OpenSearchClusterStatus">OpenSearchClusterStatus</a> \| <a href="#cdk-monitoring-constructs.ElasticsearchClusterStatus">ElasticsearchClusterStatus</a></code> | *No description.* |
 
 ---
@@ -48965,6 +49805,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.OpenSearchClusterStatusCustomization.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -49483,6 +50336,7 @@ const openSearchKmsKeyErrorThreshold: OpenSearchKmsKeyErrorThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyErrorThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyErrorThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyErrorThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyErrorThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyErrorThreshold.property.maxErrors">maxErrors</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -49828,6 +50682,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.OpenSearchKmsKeyErrorThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxErrors`<sup>Required</sup> <a name="maxErrors" id="cdk-monitoring-constructs.OpenSearchKmsKeyErrorThreshold.property.maxErrors"></a>
 
 ```typescript
@@ -49876,6 +50743,7 @@ const openSearchKmsKeyInaccessibleThreshold: OpenSearchKmsKeyInaccessibleThresho
 | <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyInaccessibleThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyInaccessibleThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyInaccessibleThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyInaccessibleThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.OpenSearchKmsKeyInaccessibleThreshold.property.maxAccessAttempts">maxAccessAttempts</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -50218,6 +51086,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.OpenSearchKmsKeyInaccessibleThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -53637,6 +54518,7 @@ const recordsFailedThreshold: RecordsFailedThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.RecordsFailedThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.RecordsFailedThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.RecordsFailedThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.RecordsFailedThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.RecordsFailedThreshold.property.maxRecordsFailedThreshold">maxRecordsFailedThreshold</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -53982,6 +54864,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.RecordsFailedThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxRecordsFailedThreshold`<sup>Required</sup> <a name="maxRecordsFailedThreshold" id="cdk-monitoring-constructs.RecordsFailedThreshold.property.maxRecordsFailedThreshold"></a>
 
 ```typescript
@@ -54030,6 +54925,7 @@ const recordsThrottledThreshold: RecordsThrottledThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.RecordsThrottledThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.RecordsThrottledThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.RecordsThrottledThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.RecordsThrottledThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.RecordsThrottledThreshold.property.maxRecordsThrottledThreshold">maxRecordsThrottledThreshold</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -54372,6 +55268,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.RecordsThrottledThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -54954,6 +55863,7 @@ const runningTaskCountThreshold: RunningTaskCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.RunningTaskCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.RunningTaskCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.RunningTaskCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.RunningTaskCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.RunningTaskCountThreshold.property.maxRunningTasks">maxRunningTasks</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -55299,6 +56209,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.RunningTaskCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxRunningTasks`<sup>Required</sup> <a name="maxRunningTasks" id="cdk-monitoring-constructs.RunningTaskCountThreshold.property.maxRunningTasks"></a>
 
 ```typescript
@@ -55347,6 +56270,7 @@ const runningTaskRateThreshold: RunningTaskRateThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.RunningTaskRateThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.RunningTaskRateThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.RunningTaskRateThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.RunningTaskRateThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.RunningTaskRateThreshold.property.maxRunningTaskRate">maxRunningTaskRate</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -55689,6 +56613,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.RunningTaskRateThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
@@ -61329,6 +62266,7 @@ const throttledEventsThreshold: ThrottledEventsThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.ThrottledEventsThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.ThrottledEventsThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.ThrottledEventsThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.ThrottledEventsThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.ThrottledEventsThreshold.property.maxThrottledEventsThreshold">maxThrottledEventsThreshold</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -61674,6 +62612,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.ThrottledEventsThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxThrottledEventsThreshold`<sup>Required</sup> <a name="maxThrottledEventsThreshold" id="cdk-monitoring-constructs.ThrottledEventsThreshold.property.maxThrottledEventsThreshold"></a>
 
 ```typescript
@@ -61722,6 +62673,7 @@ const unhealthyTaskCountThreshold: UnhealthyTaskCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.UnhealthyTaskCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.UnhealthyTaskCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.UnhealthyTaskCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.UnhealthyTaskCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.UnhealthyTaskCountThreshold.property.maxUnhealthyTasks">maxUnhealthyTasks</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -62067,6 +63019,19 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.UnhealthyTaskCountThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### `maxUnhealthyTasks`<sup>Required</sup> <a name="maxUnhealthyTasks" id="cdk-monitoring-constructs.UnhealthyTaskCountThreshold.property.maxUnhealthyTasks"></a>
 
 ```typescript
@@ -62115,6 +63080,7 @@ const usageCountThreshold: UsageCountThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.UsageCountThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.UsageCountThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.UsageCountThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.UsageCountThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.UsageCountThreshold.property.maxUsageCount">maxUsageCount</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -62506,6 +63472,21 @@ Behaviour in case the metric data is missing.
 
 ---
 
+##### ~~`warmUpConfiguration`~~<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.UsageCountThreshold.property.warmUpConfiguration"></a>
+
+- *Deprecated:* Use MaxUsageCountThreshold instead.
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
+
+---
+
 ##### ~~`maxUsageCount`~~<sup>Required</sup> <a name="maxUsageCount" id="cdk-monitoring-constructs.UsageCountThreshold.property.maxUsageCount"></a>
 
 - *Deprecated:* Use MaxUsageCountThreshold instead.
@@ -62556,6 +63537,7 @@ const usageThreshold: UsageThreshold = { ... }
 | <code><a href="#cdk-monitoring-constructs.UsageThreshold.property.runbookLink">runbookLink</a></code> | <code>string</code> | An optional link included in the generated ticket description body. |
 | <code><a href="#cdk-monitoring-constructs.UsageThreshold.property.sampleCountMetricId">sampleCountMetricId</a></code> | <code>string</code> | This property is required in the following situation: <ol>     <li><code>minSampleCountToEvaluateDatapoint</code> is specified</li>     <li>the metric used for the alarm is a <code>MathExpression</code></li>     <li>the <code>MathExpression</code> is composed of more than one metric</li> </ol>. |
 | <code><a href="#cdk-monitoring-constructs.UsageThreshold.property.treatMissingDataOverride">treatMissingDataOverride</a></code> | <code>aws-cdk-lib.aws_cloudwatch.TreatMissingData</code> | Behaviour in case the metric data is missing. |
+| <code><a href="#cdk-monitoring-constructs.UsageThreshold.property.warmUpConfiguration">warmUpConfiguration</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a></code> | Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives. |
 | <code><a href="#cdk-monitoring-constructs.UsageThreshold.property.maxUsagePercent">maxUsagePercent</a></code> | <code>number</code> | *No description.* |
 
 ---
@@ -62898,6 +63880,19 @@ public readonly treatMissingDataOverride: TreatMissingData;
 - *Default:* alarm-specific default
 
 Behaviour in case the metric data is missing.
+
+---
+
+##### `warmUpConfiguration`<sup>Optional</sup> <a name="warmUpConfiguration" id="cdk-monitoring-constructs.UsageThreshold.property.warmUpConfiguration"></a>
+
+```typescript
+public readonly warmUpConfiguration: AlarmWarmUpProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.AlarmWarmUpProps">AlarmWarmUpProps</a>
+- *Default:* no warm-up
+
+Warm-up for the alarm once it is created, for example so that an alarm treating missing data as breaching does not fire before the first datapoint arrives.
 
 ---
 
