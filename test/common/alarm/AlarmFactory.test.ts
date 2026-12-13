@@ -1,4 +1,4 @@
-import { Duration, Stack } from "aws-cdk-lib";
+import { CfnParameter, Duration, Stack } from "aws-cdk-lib";
 import { Capture, Match, Template } from "aws-cdk-lib/assertions";
 import {
   Alarm,
@@ -210,6 +210,90 @@ test("addAlarm: evaluateLowSampleCountPercentile can be overridden", () => {
   });
 
   expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+test("addAlarm: warm-up configuration is propagated to the alarm", () => {
+  const stack = new Stack();
+  const factory = new AlarmFactory(stack, {
+    globalMetricDefaults,
+    globalAlarmDefaults,
+    localAlarmNamePrefix: "prefix",
+  });
+  factory.addAlarm(metric, {
+    ...props,
+    alarmNameSuffix: "WarmUp",
+    warmUpConfiguration: {
+      warmUpPeriod: Duration.minutes(20),
+      onlyStartEvaluatingAfterWarmUpPeriodEnds: true,
+    },
+  });
+
+  Template.fromStack(stack).hasResourceProperties("AWS::CloudWatch::Alarm", {
+    AlarmName: "DummyServiceAlarms-prefix-WarmUp",
+    WarmUpConfiguration: {
+      WarmUpPeriodDurationInMinutes: 20,
+      OnlyStartEvaluatingAfterWarmUpPeriodEnds: true,
+    },
+  });
+});
+
+test("addAlarm: warm-up period over 2 days throws error", () => {
+  const stack = new Stack();
+  const factory = new AlarmFactory(stack, {
+    globalMetricDefaults,
+    globalAlarmDefaults,
+    localAlarmNamePrefix: "prefix",
+  });
+
+  expect(() =>
+    factory.addAlarm(metric, {
+      ...props,
+      alarmNameSuffix: "TooLong",
+      warmUpConfiguration: { warmUpPeriod: Duration.days(3) },
+    }),
+  ).toThrow("warmUpPeriod must be between 1 and 2880 minutes, got 4320");
+});
+
+test("addAlarm: warm-up period under 1 minute throws error", () => {
+  const stack = new Stack();
+  const factory = new AlarmFactory(stack, {
+    globalMetricDefaults,
+    globalAlarmDefaults,
+    localAlarmNamePrefix: "prefix",
+  });
+
+  expect(() =>
+    factory.addAlarm(metric, {
+      ...props,
+      alarmNameSuffix: "TooShort",
+      warmUpConfiguration: { warmUpPeriod: Duration.minutes(0) },
+    }),
+  ).toThrow("warmUpPeriod must be between 1 and 2880 minutes, got 0");
+});
+
+test("addAlarm: warm-up period given as a token is not range-checked", () => {
+  const stack = new Stack();
+  const factory = new AlarmFactory(stack, {
+    globalMetricDefaults,
+    globalAlarmDefaults,
+    localAlarmNamePrefix: "prefix",
+  });
+  const minutes = new CfnParameter(stack, "WarmUpMinutes", { type: "Number" });
+
+  factory.addAlarm(metric, {
+    ...props,
+    alarmNameSuffix: "TokenWarmUp",
+    warmUpConfiguration: {
+      warmUpPeriod: Duration.minutes(minutes.valueAsNumber),
+    },
+  });
+
+  Template.fromStack(stack).hasResourceProperties("AWS::CloudWatch::Alarm", {
+    AlarmName: "DummyServiceAlarms-prefix-TokenWarmUp",
+    WarmUpConfiguration: Match.objectEquals({
+      WarmUpPeriodDurationInMinutes: { Ref: "WarmUpMinutes" },
+    }),
+  });
 });
 
 test("addAlarm: period override is propagated to alarm metric", () => {

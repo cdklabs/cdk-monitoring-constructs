@@ -5,6 +5,7 @@ import {
 } from "aws-cdk-lib/aws-cloudwatch";
 
 import { IAlarmActionStrategy } from "./action";
+import { AlarmWarmUpProps } from "./AlarmWarmUp";
 import { IMetricAdjuster } from "./metric-adjuster";
 
 /**
@@ -125,6 +126,14 @@ export interface CustomAlarmThreshold {
    * @default - true
    */
   readonly evaluateLowSampleCountPercentile?: boolean;
+
+  /**
+   * Warm-up for the alarm once it is created, for example so that an alarm treating missing data
+   * as breaching does not fire before the first datapoint arrives.
+   *
+   * @default - no warm-up
+   */
+  readonly warmUpConfiguration?: AlarmWarmUpProps;
 
   /**
    * Enables the configured CloudWatch alarm ticketing actions.
