@@ -19,6 +19,7 @@ import {
   KinesisDataAnalyticsAlarmFactory,
   MaxBackPressuredTimeMsPerSecondThreshold,
   MaxDowntimeThreshold,
+  MaxIteratorAgeThreshold,
   MetricWithAlarmSupport,
   Monitoring,
   MonitoringScope,
@@ -49,6 +50,23 @@ export interface KinesisDataAnalyticsMonitoringOptions
   readonly addCheckpointFailureCountAlarm?: Record<string, ErrorCountThreshold>;
 
   readonly addCheckpointFailureRateAlarm?: Record<string, ErrorRateThreshold>;
+
+  /**
+   * Alarms when the Kinesis source that is furthest behind exceeds the threshold (millisBehindLatest, Maximum).
+   * One alarm covers every Kinesis source of the application; no stream name or Id is needed.
+   * Missing data is treated as missing by default, since no data means no source is reporting.
+   *
+   * Each alarm (each severity, such as Warning and Critical) is one Metrics Insights alarm.
+   * CloudWatch allows at most 200 Metrics Insights alarms per account and Region, and this quota cannot be raised,
+   * so enabling two severities on more than 100 applications in one account fails at deploy.
+   * Metrics Insights alarms are priced per metric they read.
+   * The alarm must be in the same Region as the metrics.
+   *
+   * @see https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html
+   * @see https://aws.amazon.com/cloudwatch/pricing/
+   * @see KinesisDataAnalyticsMetricFactory.metricMaxMillisBehindLatestMaxMs
+   */
+  readonly addMillisBehindLatestAlarm?: Record<string, MaxIteratorAgeThreshold>;
 }
 
 export interface KinesisDataAnalyticsMonitoringProps
@@ -66,6 +84,7 @@ export class KinesisDataAnalyticsMonitoring extends Monitoring {
   readonly backPressuredTimeMsPerSecondAnnotations: HorizontalAnnotation[];
   readonly checkpointFailureCountAnnotations: HorizontalAnnotation[];
   readonly checkpointFailureRateAnnotations: HorizontalAnnotation[];
+  readonly millisBehindLatestAnnotations: HorizontalAnnotation[];
 
   readonly cpuUtilizationPercentMetric: MetricWithAlarmSupport;
   readonly downtimeMsMetric: MetricWithAlarmSupport;
@@ -80,6 +99,8 @@ export class KinesisDataAnalyticsMonitoring extends Monitoring {
   readonly checkpointFailureRateMetric: MetricWithAlarmSupport;
   readonly fullRestartRateMetric: MetricWithAlarmSupport;
   readonly backPressuredTimeMsPerSecondMetric: MetricWithAlarmSupport;
+  readonly millisBehindLatestPerSourceMetric: MetricWithAlarmSupport;
+  readonly maxMillisBehindLatestMetric: MetricWithAlarmSupport;
 
   constructor(
     scope: MonitoringScope,
@@ -106,6 +127,7 @@ export class KinesisDataAnalyticsMonitoring extends Monitoring {
     this.backPressuredTimeMsPerSecondAnnotations = [];
     this.checkpointFailureCountAnnotations = [];
     this.checkpointFailureRateAnnotations = [];
+    this.millisBehindLatestAnnotations = [];
 
     const metricFactory = new KinesisDataAnalyticsMetricFactory(
       scope.createMetricFactory(),
@@ -134,6 +156,10 @@ export class KinesisDataAnalyticsMonitoring extends Monitoring {
     this.fullRestartRateMetric = metricFactory.metricFullRestartRate();
     this.backPressuredTimeMsPerSecondMetric =
       metricFactory.metricBackPressuredTimeMsPerSecond();
+    this.millisBehindLatestPerSourceMetric =
+      metricFactory.metricMillisBehindLatestMaxMsPerSource();
+    this.maxMillisBehindLatestMetric =
+      metricFactory.metricMaxMillisBehindLatestMaxMs();
 
     for (const disambiguator in props.addDowntimeAlarm) {
       const alarmProps = props.addDowntimeAlarm[disambiguator];
@@ -202,6 +228,27 @@ export class KinesisDataAnalyticsMonitoring extends Monitoring {
         disambiguator,
       );
       this.checkpointFailureRateAnnotations.push(createdAlarm.annotation);
+      this.addAlarm(createdAlarm);
+    }
+
+    if (
+      props.addMillisBehindLatestAlarm &&
+      Object.keys(props.addMillisBehindLatestAlarm).length > 0 &&
+      this.millisBehindLatestPerSourceMetric.toMetricConfig().mathExpression
+        ?.searchRegion
+    ) {
+      throw new Error(
+        "addMillisBehindLatestAlarm requires the metrics to be in the stack's Region, because a Metrics Insights alarm reads only its own Region",
+      );
+    }
+    for (const disambiguator in props.addMillisBehindLatestAlarm) {
+      const alarmProps = props.addMillisBehindLatestAlarm[disambiguator];
+      const createdAlarm = this.kdaAlarmFactory.addMillisBehindLatestAlarm(
+        this.maxMillisBehindLatestMetric,
+        alarmProps,
+        disambiguator,
+      );
+      this.millisBehindLatestAnnotations.push(createdAlarm.annotation);
       this.addAlarm(createdAlarm);
     }
 
@@ -290,6 +337,17 @@ export class KinesisDataAnalyticsMonitoring extends Monitoring {
     });
   }
 
+  createMillisBehindLatestWidget(width: number, height: number) {
+    return new GraphWidget({
+      width,
+      height,
+      title: "Millis Behind Latest",
+      left: [this.millisBehindLatestPerSourceMetric],
+      leftYAxis: TimeAxisMillisFromZero,
+      leftAnnotations: this.millisBehindLatestAnnotations,
+    });
+  }
+
   createNumberOfFailedCheckpointsWidget(width: number, height: number) {
     return new GraphWidget({
       width,
@@ -353,6 +411,11 @@ export class KinesisDataAnalyticsMonitoring extends Monitoring {
     return [
       // Back Pressure
       this.createBackPressuredTimeWidget(
+        QuarterWidth,
+        DefaultGraphWidgetHeight,
+      ),
+      // Kinesis Source Lag
+      this.createMillisBehindLatestWidget(
         QuarterWidth,
         DefaultGraphWidgetHeight,
       ),
