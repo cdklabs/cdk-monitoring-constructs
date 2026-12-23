@@ -71,3 +71,40 @@ test.each([createRdsInstance])("snapshot test: all alarms - %#", (factory) => {
   expect(numAlarmsCreated).toStrictEqual(4);
   expect(Template.fromStack(stack)).toMatchSnapshot();
 });
+
+test("freeable memory metric is labelled as freeable memory", () => {
+  const { stack, instance } = createRdsInstance();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+  const monitoring = new RdsInstanceMonitoring(scope, { instance });
+
+  expect(monitoring.freeableMemoryMetric).toMatchObject({
+    metricName: "FreeableMemory",
+    label: "FreeableMemory: Average",
+  });
+});
+
+test("query duration widget contains each read and write metric once", () => {
+  const { stack, instance } = createRdsInstance();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+  const monitoring = new RdsInstanceMonitoring(scope, { instance });
+
+  for (const widgets of [monitoring.widgets(), monitoring.summaryWidgets()]) {
+    const { properties } = stack
+      .resolve(widgets.flatMap((widget) => widget.toJson()))
+      .find((widget: any) => widget.properties.title === "Query Duration");
+    const metricNames = properties.metrics.map(
+      ([, metricName]: string[]) => metricName,
+    );
+
+    expect(metricNames).toStrictEqual([
+      "ReadLatency",
+      "ReadThroughput",
+      "ReadIOPS",
+      "WriteLatency",
+      "WriteThroughput",
+      "WriteIOPS",
+    ]);
+  }
+});
