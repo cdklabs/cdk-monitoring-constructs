@@ -222,7 +222,7 @@ export class RdsInstanceMonitoring extends Monitoring {
         this.readThroughputMetric,
         this.readIopsMetric,
         this.writeLatencyMetric,
-        this.writeLatencyMetric,
+        this.writeThroughputMetric,
         this.writeIopsMetric,
       ],
       leftYAxis: TimeAxisMillisFromZero,

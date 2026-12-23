@@ -207,7 +207,7 @@ Object {
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
-              "\\",{\\"label\\":\\"FreeStorageSpace: Average\\"}]],\\"annotations\\":{\\"horizontal\\":[{\\"label\\":\\"FreeStorageSpace: MAX < 20 for 3 datapoints within 15 minutes\\",\\"value\\":20,\\"yAxis\\":\\"left\\"},{\\"label\\":\\"CPU Usage > 70 for 3 datapoints within 15 minutes\\",\\"value\\":70,\\"yAxis\\":\\"left\\"}]},\\"yAxis\\":{\\"left\\":{\\"min\\":0,\\"max\\":100,\\"label\\":\\"%\\",\\"showUnits\\":false}}}},{\\"type\\":\\"metric\\",\\"width\\":6,\\"height\\":5,\\"x\\":6,\\"y\\":1,\\"properties\\":{\\"view\\":\\"timeSeries\\",\\"title\\":\\"Connections\\",\\"region\\":\\"",
+              "\\",{\\"label\\":\\"FreeableMemory: Average\\"}]],\\"annotations\\":{\\"horizontal\\":[{\\"label\\":\\"FreeStorageSpace: MAX < 20 for 3 datapoints within 15 minutes\\",\\"value\\":20,\\"yAxis\\":\\"left\\"},{\\"label\\":\\"CPU Usage > 70 for 3 datapoints within 15 minutes\\",\\"value\\":70,\\"yAxis\\":\\"left\\"}]},\\"yAxis\\":{\\"left\\":{\\"min\\":0,\\"max\\":100,\\"label\\":\\"%\\",\\"showUnits\\":false}}}},{\\"type\\":\\"metric\\",\\"width\\":6,\\"height\\":5,\\"x\\":6,\\"y\\":1,\\"properties\\":{\\"view\\":\\"timeSeries\\",\\"title\\":\\"Connections\\",\\"region\\":\\"",
               Object {
                 "Ref": "AWS::Region",
               },
@@ -235,7 +235,11 @@ Object {
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
-              "\\",{\\"label\\":\\"WriteLatency P90 (avg: \${AVG})\\",\\"stat\\":\\"p90\\"}],[\\"AWS/RDS\\",\\"WriteIOPS\\",\\"DBInstanceIdentifier\\",\\"",
+              "\\",{\\"label\\":\\"WriteLatency P90 (avg: \${AVG})\\",\\"stat\\":\\"p90\\"}],[\\"AWS/RDS\\",\\"WriteThroughput\\",\\"DBInstanceIdentifier\\",\\"",
+              Object {
+                "Ref": "DatabaseInstance24D16791",
+              },
+              "\\",{\\"label\\":\\"WriteThroughput: Average\\"}],[\\"AWS/RDS\\",\\"WriteIOPS\\",\\"DBInstanceIdentifier\\",\\"",
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
@@ -416,7 +420,7 @@ Object {
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
-              "\\",{\\"label\\":\\"FreeStorageSpace: Average\\"}]],\\"annotations\\":{\\"horizontal\\":[{\\"label\\":\\"FreeStorageSpace: MAX < 20 for 3 datapoints within 15 minutes\\",\\"value\\":20,\\"yAxis\\":\\"left\\"},{\\"label\\":\\"CPU Usage > 70 for 3 datapoints within 15 minutes\\",\\"value\\":70,\\"yAxis\\":\\"left\\"}]},\\"yAxis\\":{\\"left\\":{\\"min\\":0,\\"max\\":100,\\"label\\":\\"%\\",\\"showUnits\\":false}}}},{\\"type\\":\\"metric\\",\\"width\\":8,\\"height\\":6,\\"x\\":8,\\"y\\":1,\\"properties\\":{\\"view\\":\\"timeSeries\\",\\"title\\":\\"Connections\\",\\"region\\":\\"",
+              "\\",{\\"label\\":\\"FreeableMemory: Average\\"}]],\\"annotations\\":{\\"horizontal\\":[{\\"label\\":\\"FreeStorageSpace: MAX < 20 for 3 datapoints within 15 minutes\\",\\"value\\":20,\\"yAxis\\":\\"left\\"},{\\"label\\":\\"CPU Usage > 70 for 3 datapoints within 15 minutes\\",\\"value\\":70,\\"yAxis\\":\\"left\\"}]},\\"yAxis\\":{\\"left\\":{\\"min\\":0,\\"max\\":100,\\"label\\":\\"%\\",\\"showUnits\\":false}}}},{\\"type\\":\\"metric\\",\\"width\\":8,\\"height\\":6,\\"x\\":8,\\"y\\":1,\\"properties\\":{\\"view\\":\\"timeSeries\\",\\"title\\":\\"Connections\\",\\"region\\":\\"",
               Object {
                 "Ref": "AWS::Region",
               },
@@ -444,7 +448,11 @@ Object {
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
-              "\\",{\\"label\\":\\"WriteLatency P90 (avg: \${AVG})\\",\\"stat\\":\\"p90\\"}],[\\"AWS/RDS\\",\\"WriteIOPS\\",\\"DBInstanceIdentifier\\",\\"",
+              "\\",{\\"label\\":\\"WriteLatency P90 (avg: \${AVG})\\",\\"stat\\":\\"p90\\"}],[\\"AWS/RDS\\",\\"WriteThroughput\\",\\"DBInstanceIdentifier\\",\\"",
+              Object {
+                "Ref": "DatabaseInstance24D16791",
+              },
+              "\\",{\\"label\\":\\"WriteThroughput: Average\\"}],[\\"AWS/RDS\\",\\"WriteIOPS\\",\\"DBInstanceIdentifier\\",\\"",
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
@@ -1033,7 +1041,7 @@ Object {
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
-              "\\",{\\"label\\":\\"FreeStorageSpace: Average\\"}]],\\"yAxis\\":{\\"left\\":{\\"min\\":0,\\"max\\":100,\\"label\\":\\"%\\",\\"showUnits\\":false}}}},{\\"type\\":\\"metric\\",\\"width\\":6,\\"height\\":5,\\"x\\":6,\\"y\\":1,\\"properties\\":{\\"view\\":\\"timeSeries\\",\\"title\\":\\"Connections\\",\\"region\\":\\"",
+              "\\",{\\"label\\":\\"FreeableMemory: Average\\"}]],\\"yAxis\\":{\\"left\\":{\\"min\\":0,\\"max\\":100,\\"label\\":\\"%\\",\\"showUnits\\":false}}}},{\\"type\\":\\"metric\\",\\"width\\":6,\\"height\\":5,\\"x\\":6,\\"y\\":1,\\"properties\\":{\\"view\\":\\"timeSeries\\",\\"title\\":\\"Connections\\",\\"region\\":\\"",
               Object {
                 "Ref": "AWS::Region",
               },
@@ -1061,7 +1069,11 @@ Object {
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
-              "\\",{\\"label\\":\\"WriteLatency P90 (avg: \${AVG})\\",\\"stat\\":\\"p90\\"}],[\\"AWS/RDS\\",\\"WriteIOPS\\",\\"DBInstanceIdentifier\\",\\"",
+              "\\",{\\"label\\":\\"WriteLatency P90 (avg: \${AVG})\\",\\"stat\\":\\"p90\\"}],[\\"AWS/RDS\\",\\"WriteThroughput\\",\\"DBInstanceIdentifier\\",\\"",
+              Object {
+                "Ref": "DatabaseInstance24D16791",
+              },
+              "\\",{\\"label\\":\\"WriteThroughput: Average\\"}],[\\"AWS/RDS\\",\\"WriteIOPS\\",\\"DBInstanceIdentifier\\",\\"",
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
@@ -1098,7 +1110,7 @@ Object {
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
-              "\\",{\\"label\\":\\"FreeStorageSpace: Average\\"}]],\\"yAxis\\":{\\"left\\":{\\"min\\":0,\\"max\\":100,\\"label\\":\\"%\\",\\"showUnits\\":false}}}},{\\"type\\":\\"metric\\",\\"width\\":8,\\"height\\":6,\\"x\\":8,\\"y\\":1,\\"properties\\":{\\"view\\":\\"timeSeries\\",\\"title\\":\\"Connections\\",\\"region\\":\\"",
+              "\\",{\\"label\\":\\"FreeableMemory: Average\\"}]],\\"yAxis\\":{\\"left\\":{\\"min\\":0,\\"max\\":100,\\"label\\":\\"%\\",\\"showUnits\\":false}}}},{\\"type\\":\\"metric\\",\\"width\\":8,\\"height\\":6,\\"x\\":8,\\"y\\":1,\\"properties\\":{\\"view\\":\\"timeSeries\\",\\"title\\":\\"Connections\\",\\"region\\":\\"",
               Object {
                 "Ref": "AWS::Region",
               },
@@ -1126,7 +1138,11 @@ Object {
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
-              "\\",{\\"label\\":\\"WriteLatency P90 (avg: \${AVG})\\",\\"stat\\":\\"p90\\"}],[\\"AWS/RDS\\",\\"WriteIOPS\\",\\"DBInstanceIdentifier\\",\\"",
+              "\\",{\\"label\\":\\"WriteLatency P90 (avg: \${AVG})\\",\\"stat\\":\\"p90\\"}],[\\"AWS/RDS\\",\\"WriteThroughput\\",\\"DBInstanceIdentifier\\",\\"",
+              Object {
+                "Ref": "DatabaseInstance24D16791",
+              },
+              "\\",{\\"label\\":\\"WriteThroughput: Average\\"}],[\\"AWS/RDS\\",\\"WriteIOPS\\",\\"DBInstanceIdentifier\\",\\"",
               Object {
                 "Ref": "DatabaseInstance24D16791",
               },
