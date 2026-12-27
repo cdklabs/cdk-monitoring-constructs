@@ -78,6 +78,16 @@ export interface LambdaFunctionMonitoringOptions extends BaseMonitoringProps {
    * @default - false
    */
   readonly isOffsetLag?: boolean;
+  /**
+   * Indicates that the Lambda function is invoked asynchronously (e.g. by S3, SNS, EventBridge, or with InvocationType Event).
+   * This impacts what widgets are shown, as well as validates the ability to use the async alarms
+   * (addMaxAsyncEventAgeAlarm, addAsyncEventsDroppedCountAlarm, addDeadLetterErrorsCountAlarm, addDestinationDeliveryFailuresCountAlarm).
+   * Lambda also emits DestinationDeliveryFailures when a Kinesis or DynamoDB event source mapping cannot deliver to its on-failure destination.
+   * To alarm on it for such a function, set this option as well.
+   *
+   * @default - false
+   */
+  readonly isAsync?: boolean;
 
   readonly addLatencyP50Alarm?: Record<
     string,
@@ -160,6 +170,17 @@ export interface LambdaFunctionMonitoringOptions extends BaseMonitoringProps {
 
   readonly addMaxOffsetLagAlarm?: Record<string, MaxOffsetLagThreshold>;
 
+  readonly addMaxAsyncEventAgeAlarm?: Record<string, MaxAgeThreshold>;
+  readonly addAsyncEventsDroppedCountAlarm?: Record<
+    string,
+    ErrorCountThreshold
+  >;
+  readonly addDeadLetterErrorsCountAlarm?: Record<string, ErrorCountThreshold>;
+  readonly addDestinationDeliveryFailuresCountAlarm?: Record<
+    string,
+    ErrorCountThreshold
+  >;
+
   // Enhanced CPU metrics that are all time-based and not percent based
   readonly addEnhancedMonitoringMaxCpuTotalTimeAlarm?: Record<
     string,
@@ -231,6 +252,8 @@ export class LambdaFunctionMonitoring extends Monitoring {
   readonly memoryUsageAnnotations: HorizontalAnnotation[];
   readonly maxIteratorAgeAnnotations: HorizontalAnnotation[];
   readonly maxOffsetLagAnnotations: HorizontalAnnotation[];
+  readonly asyncEventCountAnnotations: HorizontalAnnotation[];
+  readonly maxAsyncEventAgeAnnotations: HorizontalAnnotation[];
   readonly initDurationAnnotations: HorizontalAnnotation[];
 
   readonly tpsMetric: MetricWithAlarmSupport;
@@ -254,6 +277,12 @@ export class LambdaFunctionMonitoring extends Monitoring {
   readonly maxIteratorAgeMetric: MetricWithAlarmSupport;
   readonly isOffsetLag: boolean;
   readonly maxOffsetLagMetric: MetricWithAlarmSupport;
+  readonly isAsync: boolean;
+  readonly asyncEventsReceivedCountMetric: MetricWithAlarmSupport;
+  readonly asyncEventsDroppedCountMetric: MetricWithAlarmSupport;
+  readonly deadLetterErrorsCountMetric: MetricWithAlarmSupport;
+  readonly destinationDeliveryFailuresCountMetric: MetricWithAlarmSupport;
+  readonly maxAsyncEventAgeMetric: MetricWithAlarmSupport;
 
   readonly lambdaInsightsEnabled: boolean;
   readonly enhancedMetricFactory?: LambdaFunctionEnhancedMetricFactory;
@@ -302,6 +331,8 @@ export class LambdaFunctionMonitoring extends Monitoring {
     this.memoryUsageAnnotations = [];
     this.maxIteratorAgeAnnotations = [];
     this.maxOffsetLagAnnotations = [];
+    this.asyncEventCountAnnotations = [];
+    this.maxAsyncEventAgeAnnotations = [];
     this.initDurationAnnotations = [];
 
     this.metricFactory = new LambdaFunctionMetricFactory(
@@ -341,6 +372,17 @@ export class LambdaFunctionMonitoring extends Monitoring {
     this.isOffsetLag = props.isOffsetLag ?? false;
     this.maxOffsetLagMetric =
       this.metricFactory.metricMaxOffsetLagInNumberOfRecords();
+    this.isAsync = props.isAsync ?? false;
+    this.asyncEventsReceivedCountMetric =
+      this.metricFactory.metricAsyncEventsReceivedCount();
+    this.asyncEventsDroppedCountMetric =
+      this.metricFactory.metricAsyncEventsDroppedCount();
+    this.deadLetterErrorsCountMetric =
+      this.metricFactory.metricDeadLetterErrorsCount();
+    this.destinationDeliveryFailuresCountMetric =
+      this.metricFactory.metricDestinationDeliveryFailuresCount();
+    this.maxAsyncEventAgeMetric =
+      this.metricFactory.metricMaxAsyncEventAgeInMillis();
 
     this.lambdaInsightsEnabled = props.lambdaInsightsEnabled ?? false;
     if (props.lambdaInsightsEnabled) {
@@ -672,6 +714,66 @@ export class LambdaFunctionMonitoring extends Monitoring {
       this.maxOffsetLagAnnotations.push(createdAlarm.annotation);
       this.addAlarm(createdAlarm);
     }
+    for (const disambiguator in props.addMaxAsyncEventAgeAlarm) {
+      if (!this.isAsync) {
+        throw new Error(
+          "addMaxAsyncEventAgeAlarm is not applicable if isAsync is not true",
+        );
+      }
+
+      const alarmProps = props.addMaxAsyncEventAgeAlarm[disambiguator];
+      const createdAlarm = this.ageAlarmFactory.addAsyncEventMaxAgeAlarm(
+        this.maxAsyncEventAgeMetric,
+        alarmProps,
+        disambiguator,
+      );
+      this.maxAsyncEventAgeAnnotations.push(createdAlarm.annotation);
+      this.addAlarm(createdAlarm);
+    }
+    const asyncEventCountAlarmDefinitions = [
+      {
+        propName: "addAsyncEventsDroppedCountAlarm",
+        alarms: props.addAsyncEventsDroppedCountAlarm,
+        metric: this.asyncEventsDroppedCountMetric,
+        errorType: "AsyncEventsDropped",
+      },
+      {
+        propName: "addDeadLetterErrorsCountAlarm",
+        alarms: props.addDeadLetterErrorsCountAlarm,
+        metric: this.deadLetterErrorsCountMetric,
+        errorType: "DeadLetterErrors",
+      },
+      {
+        propName: "addDestinationDeliveryFailuresCountAlarm",
+        alarms: props.addDestinationDeliveryFailuresCountAlarm,
+        metric: this.destinationDeliveryFailuresCountMetric,
+        errorType: "DestinationDeliveryFailures",
+      },
+    ];
+    for (const {
+      propName,
+      alarms,
+      metric,
+      errorType,
+    } of asyncEventCountAlarmDefinitions) {
+      for (const disambiguator in alarms) {
+        if (!this.isAsync) {
+          throw new Error(
+            `${propName} is not applicable if isAsync is not true`,
+          );
+        }
+
+        const alarmProps = alarms[disambiguator];
+        const createdAlarm = this.errorAlarmFactory.addErrorCountAlarm(
+          metric,
+          errorType,
+          alarmProps,
+          disambiguator,
+        );
+        this.asyncEventCountAnnotations.push(createdAlarm.annotation);
+        this.addAlarm(createdAlarm);
+      }
+    }
 
     props.useCreatedAlarms?.consume(this.createdAlarms());
   }
@@ -750,6 +852,15 @@ export class LambdaFunctionMonitoring extends Monitoring {
       );
     }
     widgets.push(secondRow);
+
+    if (this.isAsync) {
+      widgets.push(
+        new Row(
+          this.createAsyncEventCountWidget(HalfWidth, DefaultGraphWidgetHeight),
+          this.createAsyncEventAgeWidget(HalfWidth, DefaultGraphWidgetHeight),
+        ),
+      );
+    }
 
     if (this.lambdaInsightsEnabled) {
       widgets.push(
@@ -882,6 +993,33 @@ export class LambdaFunctionMonitoring extends Monitoring {
       left: [this.maxOffsetLagMetric],
       leftYAxis: CountAxisFromZero,
       leftAnnotations: this.maxOffsetLagAnnotations,
+    });
+  }
+
+  createAsyncEventCountWidget(width: number, height: number) {
+    return new GraphWidget({
+      width,
+      height,
+      title: "Async Events",
+      left: [
+        this.asyncEventsReceivedCountMetric,
+        this.asyncEventsDroppedCountMetric,
+        this.deadLetterErrorsCountMetric,
+        this.destinationDeliveryFailuresCountMetric,
+      ],
+      leftYAxis: CountAxisFromZero,
+      leftAnnotations: this.asyncEventCountAnnotations,
+    });
+  }
+
+  createAsyncEventAgeWidget(width: number, height: number) {
+    return new GraphWidget({
+      width,
+      height,
+      title: "Async Event Age",
+      left: [this.maxAsyncEventAgeMetric],
+      leftYAxis: TimeAxisMillisFromZero,
+      leftAnnotations: this.maxAsyncEventAgeAnnotations,
     });
   }
 

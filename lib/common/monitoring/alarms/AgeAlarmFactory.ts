@@ -69,6 +69,27 @@ export class AgeAlarmFactory {
     });
   }
 
+  addAsyncEventMaxAgeAlarm(
+    metric: MetricWithAlarmSupport,
+    props: MaxAgeThreshold,
+    disambiguator?: string,
+  ) {
+    return this.alarmFactory.addAlarm(metric, {
+      treatMissingData:
+        props.treatMissingDataOverride ?? TreatMissingData.MISSING,
+      comparisonOperator:
+        props.comparisonOperatorOverride ??
+        ComparisonOperator.GREATER_THAN_THRESHOLD,
+      ...props,
+      disambiguator,
+      threshold: props.maxAgeInMillis,
+      alarmNameSuffix: "Async-Event-Age-Max",
+      alarmDescription: "Async Event Max Age is too high.",
+      // Dedupe all async event max age to the same ticket
+      alarmDedupeStringSuffix: "AnyAsyncEventMaxAge",
+    });
+  }
+
   addMaxOffsetLagAlarm(
     metric: MetricWithAlarmSupport,
     props: MaxOffsetLagThreshold,

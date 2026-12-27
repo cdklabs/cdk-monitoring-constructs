@@ -31181,7 +31181,10 @@ const lambdaFunctionMonitoringOptions: LambdaFunctionMonitoringOptions = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addToDetailDashboard">addToDetailDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to detailed dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addToSummaryDashboard">addToSummaryDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to summary dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.useCreatedAlarms">useCreatedAlarms</a></code> | <code><a href="#cdk-monitoring-constructs.IAlarmConsumer">IAlarmConsumer</a></code> | Calls provided function to process all alarms created. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addAsyncEventsDroppedCountAlarm">addAsyncEventsDroppedCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addConcurrentExecutionsCountAlarm">addConcurrentExecutionsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addDeadLetterErrorsCountAlarm">addDeadLetterErrorsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addDestinationDeliveryFailuresCountAlarm">addDestinationDeliveryFailuresCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringAvgCpuTotalTimeAlarm">addEnhancedMonitoringAvgCpuTotalTimeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringAvgInitDurationAlarm">addEnhancedMonitoringAvgInitDurationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringAvgMemoryUtilizationAlarm">addEnhancedMonitoringAvgMemoryUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | *No description.* |
@@ -31205,6 +31208,7 @@ const lambdaFunctionMonitoringOptions: LambdaFunctionMonitoringOptions = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addLatencyTM999Alarm">addLatencyTM999Alarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LatencyThreshold">LatencyThreshold</a> \| <a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold">LatencyTimeoutPercentageThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addLatencyTM99Alarm">addLatencyTM99Alarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LatencyThreshold">LatencyThreshold</a> \| <a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold">LatencyTimeoutPercentageThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addLowTpsAlarm">addLowTpsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LowTpsThreshold">LowTpsThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxAsyncEventAgeAlarm">addMaxAsyncEventAgeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxIteratorAgeAlarm">addMaxIteratorAgeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxLatencyAlarm">addMaxLatencyAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LatencyThreshold">LatencyThreshold</a> \| <a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold">LatencyTimeoutPercentageThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxOffsetLagAlarm">addMaxOffsetLagAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold">MaxOffsetLagThreshold</a>}</code> | *No description.* |
@@ -31213,6 +31217,7 @@ const lambdaFunctionMonitoringOptions: LambdaFunctionMonitoringOptions = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addProvisionedConcurrencySpilloverInvocationsRateAlarm">addProvisionedConcurrencySpilloverInvocationsRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskRateThreshold">RunningTaskRateThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addThrottlesCountAlarm">addThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addThrottlesRateAlarm">addThrottlesRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isAsync">isAsync</a></code> | <code>boolean</code> | Indicates that the Lambda function is invoked asynchronously (e.g. by S3, SNS, EventBridge, or with InvocationType Event). This impacts what widgets are shown, as well as validates the ability to use the async alarms (addMaxAsyncEventAgeAlarm, addAsyncEventsDroppedCountAlarm, addDeadLetterErrorsCountAlarm, addDestinationDeliveryFailuresCountAlarm). Lambda also emits DestinationDeliveryFailures when a Kinesis or DynamoDB event source mapping cannot deliver to its on-failure destination. To alarm on it for such a function, set this option as well. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isIterator">isIterator</a></code> | <code>boolean</code> | Indicates that the Lambda function handles an event source (e.g. DynamoDB event stream). This impacts what widgets are shown, as well as validates the ability to use addMaxIteratorAgeAlarm. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isOffsetLag">isOffsetLag</a></code> | <code>boolean</code> | Indicates that the Lambda function handles an event source which uses offsets for records (e.g. Kafka streams). This impacts what widgets are shown, as well as validates the ability to use addMaxOffsetLagAlarm. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.latencyTypesToRender">latencyTypesToRender</a></code> | <code><a href="#cdk-monitoring-constructs.LatencyType">LatencyType</a>[]</code> | You can specify what latency types you want to be rendered in the dashboards. |
@@ -31347,6 +31352,16 @@ Calls provided function to process all alarms created.
 
 ---
 
+##### `addAsyncEventsDroppedCountAlarm`<sup>Optional</sup> <a name="addAsyncEventsDroppedCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addAsyncEventsDroppedCountAlarm"></a>
+
+```typescript
+public readonly addAsyncEventsDroppedCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+---
+
 ##### `addConcurrentExecutionsCountAlarm`<sup>Optional</sup> <a name="addConcurrentExecutionsCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addConcurrentExecutionsCountAlarm"></a>
 
 ```typescript
@@ -31354,6 +31369,26 @@ public readonly addConcurrentExecutionsCountAlarm: {[ key: string ]: RunningTask
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}
+
+---
+
+##### `addDeadLetterErrorsCountAlarm`<sup>Optional</sup> <a name="addDeadLetterErrorsCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addDeadLetterErrorsCountAlarm"></a>
+
+```typescript
+public readonly addDeadLetterErrorsCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+---
+
+##### `addDestinationDeliveryFailuresCountAlarm`<sup>Optional</sup> <a name="addDestinationDeliveryFailuresCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addDestinationDeliveryFailuresCountAlarm"></a>
+
+```typescript
+public readonly addDestinationDeliveryFailuresCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
 
 ---
 
@@ -31587,6 +31622,16 @@ public readonly addLowTpsAlarm: {[ key: string ]: LowTpsThreshold};
 
 ---
 
+##### `addMaxAsyncEventAgeAlarm`<sup>Optional</sup> <a name="addMaxAsyncEventAgeAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxAsyncEventAgeAlarm"></a>
+
+```typescript
+public readonly addMaxAsyncEventAgeAlarm: {[ key: string ]: MaxAgeThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>}
+
+---
+
 ##### `addMaxIteratorAgeAlarm`<sup>Optional</sup> <a name="addMaxIteratorAgeAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxIteratorAgeAlarm"></a>
 
 ```typescript
@@ -31667,6 +31712,19 @@ public readonly addThrottlesRateAlarm: {[ key: string ]: ErrorRateThreshold};
 
 ---
 
+##### `isAsync`<sup>Optional</sup> <a name="isAsync" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isAsync"></a>
+
+```typescript
+public readonly isAsync: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Indicates that the Lambda function is invoked asynchronously (e.g. by S3, SNS, EventBridge, or with InvocationType Event). This impacts what widgets are shown, as well as validates the ability to use the async alarms (addMaxAsyncEventAgeAlarm, addAsyncEventsDroppedCountAlarm, addDeadLetterErrorsCountAlarm, addDestinationDeliveryFailuresCountAlarm). Lambda also emits DestinationDeliveryFailures when a Kinesis or DynamoDB event source mapping cannot deliver to its on-failure destination. To alarm on it for such a function, set this option as well.
+
+---
+
 ##### `isIterator`<sup>Optional</sup> <a name="isIterator" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isIterator"></a>
 
 ```typescript
@@ -31737,7 +31795,10 @@ const lambdaFunctionMonitoringProps: LambdaFunctionMonitoringProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addToDetailDashboard">addToDetailDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to detailed dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addToSummaryDashboard">addToSummaryDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to summary dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.useCreatedAlarms">useCreatedAlarms</a></code> | <code><a href="#cdk-monitoring-constructs.IAlarmConsumer">IAlarmConsumer</a></code> | Calls provided function to process all alarms created. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addAsyncEventsDroppedCountAlarm">addAsyncEventsDroppedCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addConcurrentExecutionsCountAlarm">addConcurrentExecutionsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addDeadLetterErrorsCountAlarm">addDeadLetterErrorsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addDestinationDeliveryFailuresCountAlarm">addDestinationDeliveryFailuresCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringAvgCpuTotalTimeAlarm">addEnhancedMonitoringAvgCpuTotalTimeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringAvgInitDurationAlarm">addEnhancedMonitoringAvgInitDurationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringAvgMemoryUtilizationAlarm">addEnhancedMonitoringAvgMemoryUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | *No description.* |
@@ -31761,6 +31822,7 @@ const lambdaFunctionMonitoringProps: LambdaFunctionMonitoringProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addLatencyTM999Alarm">addLatencyTM999Alarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LatencyThreshold">LatencyThreshold</a> \| <a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold">LatencyTimeoutPercentageThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addLatencyTM99Alarm">addLatencyTM99Alarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LatencyThreshold">LatencyThreshold</a> \| <a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold">LatencyTimeoutPercentageThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addLowTpsAlarm">addLowTpsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LowTpsThreshold">LowTpsThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxAsyncEventAgeAlarm">addMaxAsyncEventAgeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxIteratorAgeAlarm">addMaxIteratorAgeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxLatencyAlarm">addMaxLatencyAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LatencyThreshold">LatencyThreshold</a> \| <a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold">LatencyTimeoutPercentageThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxOffsetLagAlarm">addMaxOffsetLagAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold">MaxOffsetLagThreshold</a>}</code> | *No description.* |
@@ -31769,6 +31831,7 @@ const lambdaFunctionMonitoringProps: LambdaFunctionMonitoringProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addProvisionedConcurrencySpilloverInvocationsRateAlarm">addProvisionedConcurrencySpilloverInvocationsRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskRateThreshold">RunningTaskRateThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addThrottlesCountAlarm">addThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addThrottlesRateAlarm">addThrottlesRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.isAsync">isAsync</a></code> | <code>boolean</code> | Indicates that the Lambda function is invoked asynchronously (e.g. by S3, SNS, EventBridge, or with InvocationType Event). This impacts what widgets are shown, as well as validates the ability to use the async alarms (addMaxAsyncEventAgeAlarm, addAsyncEventsDroppedCountAlarm, addDeadLetterErrorsCountAlarm, addDestinationDeliveryFailuresCountAlarm). Lambda also emits DestinationDeliveryFailures when a Kinesis or DynamoDB event source mapping cannot deliver to its on-failure destination. To alarm on it for such a function, set this option as well. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.isIterator">isIterator</a></code> | <code>boolean</code> | Indicates that the Lambda function handles an event source (e.g. DynamoDB event stream). This impacts what widgets are shown, as well as validates the ability to use addMaxIteratorAgeAlarm. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.isOffsetLag">isOffsetLag</a></code> | <code>boolean</code> | Indicates that the Lambda function handles an event source which uses offsets for records (e.g. Kafka streams). This impacts what widgets are shown, as well as validates the ability to use addMaxOffsetLagAlarm. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.latencyTypesToRender">latencyTypesToRender</a></code> | <code><a href="#cdk-monitoring-constructs.LatencyType">LatencyType</a>[]</code> | You can specify what latency types you want to be rendered in the dashboards. |
@@ -31951,6 +32014,16 @@ Calls provided function to process all alarms created.
 
 ---
 
+##### `addAsyncEventsDroppedCountAlarm`<sup>Optional</sup> <a name="addAsyncEventsDroppedCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addAsyncEventsDroppedCountAlarm"></a>
+
+```typescript
+public readonly addAsyncEventsDroppedCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+---
+
 ##### `addConcurrentExecutionsCountAlarm`<sup>Optional</sup> <a name="addConcurrentExecutionsCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addConcurrentExecutionsCountAlarm"></a>
 
 ```typescript
@@ -31958,6 +32031,26 @@ public readonly addConcurrentExecutionsCountAlarm: {[ key: string ]: RunningTask
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}
+
+---
+
+##### `addDeadLetterErrorsCountAlarm`<sup>Optional</sup> <a name="addDeadLetterErrorsCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addDeadLetterErrorsCountAlarm"></a>
+
+```typescript
+public readonly addDeadLetterErrorsCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+---
+
+##### `addDestinationDeliveryFailuresCountAlarm`<sup>Optional</sup> <a name="addDestinationDeliveryFailuresCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addDestinationDeliveryFailuresCountAlarm"></a>
+
+```typescript
+public readonly addDestinationDeliveryFailuresCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
 
 ---
 
@@ -32191,6 +32284,16 @@ public readonly addLowTpsAlarm: {[ key: string ]: LowTpsThreshold};
 
 ---
 
+##### `addMaxAsyncEventAgeAlarm`<sup>Optional</sup> <a name="addMaxAsyncEventAgeAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxAsyncEventAgeAlarm"></a>
+
+```typescript
+public readonly addMaxAsyncEventAgeAlarm: {[ key: string ]: MaxAgeThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>}
+
+---
+
 ##### `addMaxIteratorAgeAlarm`<sup>Optional</sup> <a name="addMaxIteratorAgeAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxIteratorAgeAlarm"></a>
 
 ```typescript
@@ -32268,6 +32371,19 @@ public readonly addThrottlesRateAlarm: {[ key: string ]: ErrorRateThreshold};
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}
+
+---
+
+##### `isAsync`<sup>Optional</sup> <a name="isAsync" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.isAsync"></a>
+
+```typescript
+public readonly isAsync: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Indicates that the Lambda function is invoked asynchronously (e.g. by S3, SNS, EventBridge, or with InvocationType Event). This impacts what widgets are shown, as well as validates the ability to use the async alarms (addMaxAsyncEventAgeAlarm, addAsyncEventsDroppedCountAlarm, addDeadLetterErrorsCountAlarm, addDestinationDeliveryFailuresCountAlarm). Lambda also emits DestinationDeliveryFailures when a Kinesis or DynamoDB event source mapping cannot deliver to its on-failure destination. To alarm on it for such a function, set this option as well.
 
 ---
 
@@ -63475,10 +63591,35 @@ new AgeAlarmFactory(alarmFactory: AlarmFactory)
 
 | **Name** | **Description** |
 | --- | --- |
+| <code><a href="#cdk-monitoring-constructs.AgeAlarmFactory.addAsyncEventMaxAgeAlarm">addAsyncEventMaxAgeAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.AgeAlarmFactory.addDaysSinceUpdateAlarm">addDaysSinceUpdateAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.AgeAlarmFactory.addDaysToExpiryAlarm">addDaysToExpiryAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.AgeAlarmFactory.addIteratorMaxAgeAlarm">addIteratorMaxAgeAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.AgeAlarmFactory.addMaxOffsetLagAlarm">addMaxOffsetLagAlarm</a></code> | *No description.* |
+
+---
+
+##### `addAsyncEventMaxAgeAlarm` <a name="addAsyncEventMaxAgeAlarm" id="cdk-monitoring-constructs.AgeAlarmFactory.addAsyncEventMaxAgeAlarm"></a>
+
+```typescript
+public addAsyncEventMaxAgeAlarm(metric: MathExpression | Metric, props: MaxAgeThreshold, disambiguator?: string): AlarmWithAnnotation
+```
+
+###### `metric`<sup>Required</sup> <a name="metric" id="cdk-monitoring-constructs.AgeAlarmFactory.addAsyncEventMaxAgeAlarm.parameter.metric"></a>
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+###### `props`<sup>Required</sup> <a name="props" id="cdk-monitoring-constructs.AgeAlarmFactory.addAsyncEventMaxAgeAlarm.parameter.props"></a>
+
+- *Type:* <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>
+
+---
+
+###### `disambiguator`<sup>Optional</sup> <a name="disambiguator" id="cdk-monitoring-constructs.AgeAlarmFactory.addAsyncEventMaxAgeAlarm.parameter.disambiguator"></a>
+
+- *Type:* string
 
 ---
 
@@ -79141,7 +79282,11 @@ new LambdaFunctionMetricFactory(metricFactory: MetricFactory, props: LambdaFunct
 
 | **Name** | **Description** |
 | --- | --- |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricAsyncEventsDroppedCount">metricAsyncEventsDroppedCount</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricAsyncEventsReceivedCount">metricAsyncEventsReceivedCount</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricConcurrentExecutions">metricConcurrentExecutions</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricDeadLetterErrorsCount">metricDeadLetterErrorsCount</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricDestinationDeliveryFailuresCount">metricDestinationDeliveryFailuresCount</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricFaultCount">metricFaultCount</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricFaultRate">metricFaultRate</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricInvocationCount">metricInvocationCount</a></code> | *No description.* |
@@ -79150,6 +79295,7 @@ new LambdaFunctionMetricFactory(metricFactory: MetricFactory, props: LambdaFunct
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricLatencyP50InMillis">metricLatencyP50InMillis</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricLatencyP90InMillis">metricLatencyP90InMillis</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricLatencyP99InMillis">metricLatencyP99InMillis</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMaxAsyncEventAgeInMillis">metricMaxAsyncEventAgeInMillis</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMaxIteratorAgeInMillis">metricMaxIteratorAgeInMillis</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMaxOffsetLagInNumberOfRecords">metricMaxOffsetLagInNumberOfRecords</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricProvisionedConcurrencySpilloverInvocations">metricProvisionedConcurrencySpilloverInvocations</a></code> | *No description.* |
@@ -79160,10 +79306,34 @@ new LambdaFunctionMetricFactory(metricFactory: MetricFactory, props: LambdaFunct
 
 ---
 
+##### `metricAsyncEventsDroppedCount` <a name="metricAsyncEventsDroppedCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricAsyncEventsDroppedCount"></a>
+
+```typescript
+public metricAsyncEventsDroppedCount(): MathExpression | Metric
+```
+
+##### `metricAsyncEventsReceivedCount` <a name="metricAsyncEventsReceivedCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricAsyncEventsReceivedCount"></a>
+
+```typescript
+public metricAsyncEventsReceivedCount(): MathExpression | Metric
+```
+
 ##### `metricConcurrentExecutions` <a name="metricConcurrentExecutions" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricConcurrentExecutions"></a>
 
 ```typescript
 public metricConcurrentExecutions(): MathExpression | Metric
+```
+
+##### `metricDeadLetterErrorsCount` <a name="metricDeadLetterErrorsCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricDeadLetterErrorsCount"></a>
+
+```typescript
+public metricDeadLetterErrorsCount(): MathExpression | Metric
+```
+
+##### `metricDestinationDeliveryFailuresCount` <a name="metricDestinationDeliveryFailuresCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricDestinationDeliveryFailuresCount"></a>
+
+```typescript
+public metricDestinationDeliveryFailuresCount(): MathExpression | Metric
 ```
 
 ##### `metricFaultCount` <a name="metricFaultCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricFaultCount"></a>
@@ -79224,6 +79394,12 @@ public metricLatencyP90InMillis(): MathExpression | Metric
 
 ```typescript
 public metricLatencyP99InMillis(): MathExpression | Metric
+```
+
+##### `metricMaxAsyncEventAgeInMillis` <a name="metricMaxAsyncEventAgeInMillis" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMaxAsyncEventAgeInMillis"></a>
+
+```typescript
+public metricMaxAsyncEventAgeInMillis(): MathExpression | Metric
 ```
 
 ##### `metricMaxIteratorAgeInMillis` <a name="metricMaxIteratorAgeInMillis" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMaxIteratorAgeInMillis"></a>
@@ -79315,6 +79491,8 @@ new LambdaFunctionMonitoring(scope: MonitoringScope, props: LambdaFunctionMonito
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.summaryWidgets">summaryWidgets</a></code> | Returns widgets to be placed on the summary dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.widgets">widgets</a></code> | Returns widgets to be placed on the main dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.widgetsForDashboard">widgetsForDashboard</a></code> | Returns widgets for the requested dashboard type. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createAsyncEventAgeWidget">createAsyncEventAgeWidget</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createAsyncEventCountWidget">createAsyncEventCountWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createErrorCountWidget">createErrorCountWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createErrorRateWidget">createErrorRateWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createInvocationWidget">createInvocationWidget</a></code> | *No description.* |
@@ -79426,6 +79604,42 @@ Returns widgets for the requested dashboard type.
 ###### `name`<sup>Required</sup> <a name="name" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.widgetsForDashboard.parameter.name"></a>
 
 - *Type:* string
+
+---
+
+##### `createAsyncEventAgeWidget` <a name="createAsyncEventAgeWidget" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createAsyncEventAgeWidget"></a>
+
+```typescript
+public createAsyncEventAgeWidget(width: number, height: number): GraphWidget
+```
+
+###### `width`<sup>Required</sup> <a name="width" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createAsyncEventAgeWidget.parameter.width"></a>
+
+- *Type:* number
+
+---
+
+###### `height`<sup>Required</sup> <a name="height" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createAsyncEventAgeWidget.parameter.height"></a>
+
+- *Type:* number
+
+---
+
+##### `createAsyncEventCountWidget` <a name="createAsyncEventCountWidget" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createAsyncEventCountWidget"></a>
+
+```typescript
+public createAsyncEventCountWidget(width: number, height: number): GraphWidget
+```
+
+###### `width`<sup>Required</sup> <a name="width" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createAsyncEventCountWidget.parameter.width"></a>
+
+- *Type:* number
+
+---
+
+###### `height`<sup>Required</sup> <a name="height" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createAsyncEventCountWidget.parameter.height"></a>
+
+- *Type:* number
 
 ---
 
@@ -79658,8 +79872,13 @@ public createTpsWidget(width: number, height: number): GraphWidget
 | --- | --- | --- |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.ageAlarmFactory">ageAlarmFactory</a></code> | <code><a href="#cdk-monitoring-constructs.AgeAlarmFactory">AgeAlarmFactory</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.alarmFactory">alarmFactory</a></code> | <code><a href="#cdk-monitoring-constructs.AlarmFactory">AlarmFactory</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.asyncEventCountAnnotations">asyncEventCountAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.asyncEventsDroppedCountMetric">asyncEventsDroppedCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.asyncEventsReceivedCountMetric">asyncEventsReceivedCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.concurrentExecutionsCountMetric">concurrentExecutionsCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.cpuTotalTimeAnnotations">cpuTotalTimeAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.deadLetterErrorsCountMetric">deadLetterErrorsCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.destinationDeliveryFailuresCountMetric">destinationDeliveryFailuresCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.errorAlarmFactory">errorAlarmFactory</a></code> | <code><a href="#cdk-monitoring-constructs.ErrorAlarmFactory">ErrorAlarmFactory</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.errorCountAnnotations">errorCountAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.errorRateAnnotations">errorRateAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
@@ -79669,6 +79888,7 @@ public createTpsWidget(width: number, height: number): GraphWidget
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.invocationCountAnnotations">invocationCountAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.invocationCountMetric">invocationCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.invocationRateAnnotations">invocationRateAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isAsync">isAsync</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isIterator">isIterator</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isOffsetLag">isOffsetLag</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.lambdaInsightsEnabled">lambdaInsightsEnabled</a></code> | <code>boolean</code> | *No description.* |
@@ -79676,6 +79896,8 @@ public createTpsWidget(width: number, height: number): GraphWidget
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.latencyAnnotations">latencyAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.latencyMetrics">latencyMetrics</a></code> | <code>{[ key: string ]: aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.latencyTypesToRender">latencyTypesToRender</a></code> | <code>string[]</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.maxAsyncEventAgeAnnotations">maxAsyncEventAgeAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.maxAsyncEventAgeMetric">maxAsyncEventAgeMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.maxIteratorAgeAnnotations">maxIteratorAgeAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.maxIteratorAgeMetric">maxIteratorAgeMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.maxLatencyMetric">maxLatencyMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
@@ -79732,6 +79954,36 @@ public readonly alarmFactory: AlarmFactory;
 
 ---
 
+##### `asyncEventCountAnnotations`<sup>Required</sup> <a name="asyncEventCountAnnotations" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.asyncEventCountAnnotations"></a>
+
+```typescript
+public readonly asyncEventCountAnnotations: HorizontalAnnotation[];
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]
+
+---
+
+##### `asyncEventsDroppedCountMetric`<sup>Required</sup> <a name="asyncEventsDroppedCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.asyncEventsDroppedCountMetric"></a>
+
+```typescript
+public readonly asyncEventsDroppedCountMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `asyncEventsReceivedCountMetric`<sup>Required</sup> <a name="asyncEventsReceivedCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.asyncEventsReceivedCountMetric"></a>
+
+```typescript
+public readonly asyncEventsReceivedCountMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
 ##### `concurrentExecutionsCountMetric`<sup>Required</sup> <a name="concurrentExecutionsCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.concurrentExecutionsCountMetric"></a>
 
 ```typescript
@@ -79749,6 +80001,26 @@ public readonly cpuTotalTimeAnnotations: HorizontalAnnotation[];
 ```
 
 - *Type:* aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]
+
+---
+
+##### `deadLetterErrorsCountMetric`<sup>Required</sup> <a name="deadLetterErrorsCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.deadLetterErrorsCountMetric"></a>
+
+```typescript
+public readonly deadLetterErrorsCountMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `destinationDeliveryFailuresCountMetric`<sup>Required</sup> <a name="destinationDeliveryFailuresCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.destinationDeliveryFailuresCountMetric"></a>
+
+```typescript
+public readonly destinationDeliveryFailuresCountMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
 
 ---
 
@@ -79842,6 +80114,16 @@ public readonly invocationRateAnnotations: HorizontalAnnotation[];
 
 ---
 
+##### `isAsync`<sup>Required</sup> <a name="isAsync" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isAsync"></a>
+
+```typescript
+public readonly isAsync: boolean;
+```
+
+- *Type:* boolean
+
+---
+
 ##### `isIterator`<sup>Required</sup> <a name="isIterator" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isIterator"></a>
 
 ```typescript
@@ -79909,6 +80191,26 @@ public readonly latencyTypesToRender: string[];
 ```
 
 - *Type:* string[]
+
+---
+
+##### `maxAsyncEventAgeAnnotations`<sup>Required</sup> <a name="maxAsyncEventAgeAnnotations" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.maxAsyncEventAgeAnnotations"></a>
+
+```typescript
+public readonly maxAsyncEventAgeAnnotations: HorizontalAnnotation[];
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]
+
+---
+
+##### `maxAsyncEventAgeMetric`<sup>Required</sup> <a name="maxAsyncEventAgeMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.maxAsyncEventAgeMetric"></a>
+
+```typescript
+public readonly maxAsyncEventAgeMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
 
 ---
 
