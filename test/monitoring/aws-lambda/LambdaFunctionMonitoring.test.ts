@@ -1,11 +1,19 @@
 import { Duration, Stack } from "aws-cdk-lib";
-import { Template } from "aws-cdk-lib/assertions";
-import { Color, ComparisonOperator } from "aws-cdk-lib/aws-cloudwatch";
+import { Match, Template } from "aws-cdk-lib/assertions";
+import { experimental } from "aws-cdk-lib/aws-cloudfront";
 import {
+  Color,
+  ComparisonOperator,
+  MathExpression,
+  Metric,
+} from "aws-cdk-lib/aws-cloudwatch";
+import {
+  Alias,
   determineLatestNodeRuntime,
   Function,
   InlineCode,
   LayerVersion,
+  Version,
 } from "aws-cdk-lib/aws-lambda";
 
 import { AlarmWithAnnotation, LambdaFunctionMonitoring } from "../../../lib";
@@ -820,4 +828,251 @@ test("snapshot test: trimmed mean latency alarms", () => {
   addMonitoringDashboardsToStack(stack, monitoring);
   expect(numAlarmsCreated).toStrictEqual(2);
   expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+/**
+ * Asserts the dimensions of every AWS/Lambda metric the monitoring builds:
+ * the eight metric factory calls and, with Lambda Insights on, the Duration
+ * term of the function cost expression.
+ */
+function expectAwsLambdaDimensions(
+  stack: Stack,
+  monitoring: LambdaFunctionMonitoring,
+  expected: Record<string, unknown>,
+) {
+  const metrics = [
+    monitoring.invocationCountMetric,
+    monitoring.throttlesCountMetric,
+    monitoring.faultCountMetric,
+    monitoring.maxLatencyMetric,
+    monitoring.concurrentExecutionsCountMetric,
+    monitoring.provisionedConcurrencySpilloverInvocationsCountMetric,
+    monitoring.maxIteratorAgeMetric,
+    monitoring.maxOffsetLagMetric,
+  ];
+  if (monitoring.lambdaInsightsEnabled) {
+    const cost = monitoring.enhancedMetricFunctionCostMetric as MathExpression;
+    metrics.push(cost.usingMetrics.duration as Metric);
+  }
+  expect(metrics).toHaveLength(monitoring.lambdaInsightsEnabled ? 9 : 8);
+  for (const metric of metrics) {
+    expect(stack.resolve((metric as Metric).dimensions)).toStrictEqual(
+      expected,
+    );
+  }
+}
+
+function createDummyFunction(stack: Stack) {
+  return new Function(stack, "Function", {
+    functionName: "DummyLambda",
+    runtime: determineLatestNodeRuntime(stack),
+    code: InlineCode.fromInline("{}"),
+    handler: "Dummy::handler",
+  });
+}
+
+function importDummyFunction(stack: Stack) {
+  return Function.fromFunctionArn(
+    stack,
+    "Function",
+    "arn:aws:lambda:us-west-2:123456789012:function:DummyLambda",
+  );
+}
+
+test("version: metrics use the bare FunctionName and Resource=<name>:<version>", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const lambdaFunction = createDummyFunction(stack);
+  const version = lambdaFunction.currentVersion;
+
+  const monitoring = new LambdaFunctionMonitoring(scope, {
+    lambdaFunction: version,
+    humanReadableName: "Dummy Lambda version for testing",
+    alarmFriendlyName: "DummyLambdaVersion",
+    lambdaInsightsEnabled: true,
+    addFaultCountAlarm: {
+      Warning: {
+        maxErrorCount: 1,
+      },
+    },
+  });
+  addMonitoringDashboardsToStack(stack, monitoring);
+
+  const functionName = stack.resolve(lambdaFunction.functionName);
+  const expected = {
+    FunctionName: functionName,
+    Resource: {
+      "Fn::Join": ["", [functionName, ":", stack.resolve(version.version)]],
+    },
+  };
+  expectAwsLambdaDimensions(stack, monitoring, expected);
+
+  const template = Template.fromStack(stack);
+  template.hasResourceProperties("AWS::CloudWatch::Alarm", {
+    Metrics: Match.arrayWith([
+      Match.objectLike({
+        MetricStat: Match.objectLike({
+          Metric: {
+            Namespace: "AWS/Lambda",
+            MetricName: "Errors",
+            Dimensions: [
+              { Name: "FunctionName", Value: expected.FunctionName },
+              { Name: "Resource", Value: expected.Resource },
+            ],
+          },
+        }),
+      }),
+    ]),
+  });
+  expect(template).toMatchSnapshot();
+});
+
+test("latest version: metrics use the bare FunctionName and Resource=<name>:$LATEST", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const lambdaFunction = createDummyFunction(stack);
+
+  const monitoring = new LambdaFunctionMonitoring(scope, {
+    lambdaFunction: lambdaFunction.latestVersion,
+    humanReadableName: "Dummy Lambda $LATEST for testing",
+    alarmFriendlyName: "DummyLambdaLatest",
+  });
+
+  const functionName = stack.resolve(lambdaFunction.functionName);
+  expectAwsLambdaDimensions(stack, monitoring, {
+    FunctionName: functionName,
+    Resource: { "Fn::Join": ["", [functionName, ":$LATEST"]] },
+  });
+});
+
+test("imported version: metrics use the bare FunctionName and Resource=<name>:<version>", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const version = Version.fromVersionAttributes(stack, "Version", {
+    lambda: importDummyFunction(stack),
+    version: "3",
+  });
+
+  const monitoring = new LambdaFunctionMonitoring(scope, {
+    lambdaFunction: version,
+    humanReadableName: "Dummy Lambda version for testing",
+    alarmFriendlyName: "DummyLambdaVersion",
+  });
+
+  expectAwsLambdaDimensions(stack, monitoring, {
+    FunctionName: "DummyLambda",
+    Resource: "DummyLambda:3",
+  });
+});
+
+test("imported alias: metrics use the bare FunctionName and Resource=<name>:<alias>", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const alias = Alias.fromAliasAttributes(stack, "Alias", {
+    aliasName: "live",
+    aliasVersion: Version.fromVersionAttributes(stack, "Version", {
+      lambda: importDummyFunction(stack),
+      version: "3",
+    }),
+  });
+
+  const monitoring = new LambdaFunctionMonitoring(scope, {
+    lambdaFunction: alias,
+    humanReadableName: "Dummy Lambda alias for testing",
+    alarmFriendlyName: "DummyLambdaAlias",
+    lambdaInsightsEnabled: true,
+  });
+
+  expectAwsLambdaDimensions(stack, monitoring, {
+    FunctionName: "DummyLambda",
+    Resource: "DummyLambda:live",
+  });
+});
+
+test("constructed alias: metrics keep the dimensions aws-cdk-lib gives the alias", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const alias = createDummyFunction(stack).addAlias("live");
+
+  const monitoring = new LambdaFunctionMonitoring(scope, {
+    lambdaFunction: alias,
+    humanReadableName: "Dummy Lambda alias for testing",
+    alarmFriendlyName: "DummyLambdaAlias",
+    lambdaInsightsEnabled: true,
+  });
+  addMonitoringDashboardsToStack(stack, monitoring);
+
+  expectAwsLambdaDimensions(
+    stack,
+    monitoring,
+    stack.resolve(alias.metricInvocations().dimensions),
+  );
+});
+
+test("function with unrelated version or aliasName fields: metrics keep the function dimensions", () => {
+  class VersionedFunction extends Function {
+    readonly version = "1.2.3";
+  }
+  class NamedFunction extends Function {
+    readonly aliasName = "blue";
+  }
+  for (const FunctionClass of [VersionedFunction, NamedFunction]) {
+    const stack = new Stack();
+
+    const scope = new TestMonitoringScope(stack, "Scope");
+
+    const lambdaFunction = new FunctionClass(stack, "Function", {
+      runtime: determineLatestNodeRuntime(stack),
+      code: InlineCode.fromInline("{}"),
+      handler: "Dummy::handler",
+    });
+
+    const monitoring = new LambdaFunctionMonitoring(scope, {
+      lambdaFunction,
+      humanReadableName: "Dummy Lambda for testing",
+      alarmFriendlyName: "DummyLambda",
+    });
+
+    expectAwsLambdaDimensions(
+      stack,
+      monitoring,
+      stack.resolve(lambdaFunction.metricInvocations().dimensions),
+    );
+  }
+});
+
+test("edge function: metrics keep the dimensions aws-cdk-lib gives the edge function", () => {
+  const stack = new Stack(undefined, "Stack", {
+    env: { account: "123456789012", region: "us-east-1" },
+  });
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const edgeFunction = new experimental.EdgeFunction(stack, "EdgeFunction", {
+    runtime: determineLatestNodeRuntime(stack),
+    code: InlineCode.fromInline("{}"),
+    handler: "Dummy::handler",
+  });
+
+  const monitoring = new LambdaFunctionMonitoring(scope, {
+    lambdaFunction: edgeFunction,
+    humanReadableName: "Dummy edge function for testing",
+    alarmFriendlyName: "DummyEdgeFunction",
+  });
+
+  expectAwsLambdaDimensions(
+    stack,
+    monitoring,
+    stack.resolve(edgeFunction.metricInvocations().dimensions),
+  );
 });

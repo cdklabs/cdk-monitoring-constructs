@@ -1,5 +1,7 @@
+import { MetricOptions } from "aws-cdk-lib/aws-cloudwatch";
 import { IFunction } from "aws-cdk-lib/aws-lambda";
 
+import { lambdaFunctionMetricOptions } from "./LambdaFunctionMetricOptions";
 import {
   BaseMetricFactory,
   BaseMetricFactoryProps,
@@ -37,6 +39,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
   protected readonly lambdaFunction: IFunction;
   protected readonly fillTpsWithZeroes: boolean;
   protected readonly rateComputationMethod: RateComputationMethod;
+  private readonly functionMetricOptions: MetricOptions;
 
   constructor(
     metricFactory: MetricFactory,
@@ -45,6 +48,9 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
     super(metricFactory, props);
 
     this.lambdaFunction = props.lambdaFunction;
+    this.functionMetricOptions = lambdaFunctionMetricOptions(
+      props.lambdaFunction,
+    );
     this.fillTpsWithZeroes = props.fillTpsWithZeroes ?? true;
     this.rateComputationMethod =
       props.rateComputationMethod ?? RateComputationMethod.AVERAGE;
@@ -73,6 +79,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         label: "Invocations",
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }
@@ -83,6 +90,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         label: "Throttles",
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }
@@ -102,6 +110,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         label: "Faults",
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }
@@ -122,6 +131,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         label: getLatencyTypeLabel(latencyType),
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }
@@ -154,6 +164,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         label: "Concurrent",
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }
@@ -165,6 +176,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         label: "Provisioned Concurrency Spillovers",
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }
@@ -185,6 +197,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         label: "Iterator Age",
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }
@@ -196,6 +209,7 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         label: "Offset Lag",
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }

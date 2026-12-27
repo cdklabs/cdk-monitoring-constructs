@@ -1,5 +1,7 @@
+import { MetricOptions } from "aws-cdk-lib/aws-cloudwatch";
 import { IFunction } from "aws-cdk-lib/aws-lambda";
 
+import { lambdaFunctionMetricOptions } from "./LambdaFunctionMetricOptions";
 import {
   BaseMetricFactory,
   BaseMetricFactoryProps,
@@ -16,6 +18,7 @@ export interface LambdaFunctionEnhancedMetricFactoryProps
 
 export class LambdaFunctionEnhancedMetricFactory extends BaseMetricFactory {
   protected readonly lambdaFunction: IFunction;
+  private readonly functionMetricOptions: MetricOptions;
 
   constructor(
     metricFactory: MetricFactory,
@@ -24,6 +27,9 @@ export class LambdaFunctionEnhancedMetricFactory extends BaseMetricFactory {
     super(metricFactory, props);
 
     this.lambdaFunction = props.lambdaFunction;
+    this.functionMetricOptions = lambdaFunctionMetricOptions(
+      props.lambdaFunction,
+    );
   }
 
   enhancedMetricMaxCpuTotalTime() {
@@ -120,6 +126,7 @@ export class LambdaFunctionEnhancedMetricFactory extends BaseMetricFactory {
         statistic: MetricStatistic.SUM,
         region: this.region,
         account: this.account,
+        ...this.functionMetricOptions,
       }),
     );
   }
