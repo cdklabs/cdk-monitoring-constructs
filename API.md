@@ -1336,6 +1336,7 @@ new MonitoringFacade(scope: Construct, id: string, props?: MonitoringFacadeProps
 | <code><a href="#cdk-monitoring-constructs.MonitoringFacade.addSmallHeader">addSmallHeader</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.MonitoringFacade.addWidget">addWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.MonitoringFacade.cloneAlarms">cloneAlarms</a></code> | Applies a cloning function to each of the given alarms, creating a new collection of alarms that are adjusted by the function. |
+| <code><a href="#cdk-monitoring-constructs.MonitoringFacade.createCompositeAlarmFromAlarms">createCompositeAlarmFromAlarms</a></code> | Creates a composite alarm from the given CloudWatch alarms, which can be composite alarms themselves. |
 | <code><a href="#cdk-monitoring-constructs.MonitoringFacade.createCompositeAlarmUsingDisambiguator">createCompositeAlarmUsingDisambiguator</a></code> | Finds a subset of created alarms that are marked by a specific disambiguator and creates a composite alarm. |
 | <code><a href="#cdk-monitoring-constructs.MonitoringFacade.createCompositeAlarmUsingTag">createCompositeAlarmUsingTag</a></code> | Finds a subset of created alarms that are marked by a specific custom tag and creates a composite alarm. |
 | <code><a href="#cdk-monitoring-constructs.MonitoringFacade.createdAlarmDashboard">createdAlarmDashboard</a></code> | *No description.* |
@@ -1632,6 +1633,36 @@ The alarms that should be used as sources for the clones.
 - *Type:* <a href="#cdk-monitoring-constructs.AlarmCloneFunction">AlarmCloneFunction</a>
 
 A function that will accept a source alarm and determine whether and how a new alarm should be cloned from it.
+
+---
+
+##### `createCompositeAlarmFromAlarms` <a name="createCompositeAlarmFromAlarms" id="cdk-monitoring-constructs.MonitoringFacade.createCompositeAlarmFromAlarms"></a>
+
+```typescript
+public createCompositeAlarmFromAlarms(alarms: IAlarm[], props: AddCompositeAlarmProps): CompositeAlarm
+```
+
+Creates a composite alarm from the given CloudWatch alarms, which can be composite alarms themselves.
+
+For example, they can be the alarms returned by createCompositeAlarmUsingTag().
+CloudWatch requires the alarms to be in the same account and Region as the composite alarm.
+The alarms are combined with an 'OR' condition by default; see AddCompositeAlarmProps.compositeOperator.
+NOTE: This composite alarm is not added among other alarms, so it is not returned by createdAlarms() calls,
+but it is returned by createdCompositeAlarms().
+
+###### `alarms`<sup>Required</sup> <a name="alarms" id="cdk-monitoring-constructs.MonitoringFacade.createCompositeAlarmFromAlarms.parameter.alarms"></a>
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.IAlarm[]
+
+alarms to compose.
+
+---
+
+###### `props`<sup>Required</sup> <a name="props" id="cdk-monitoring-constructs.MonitoringFacade.createCompositeAlarmFromAlarms.parameter.props"></a>
+
+- *Type:* <a href="#cdk-monitoring-constructs.AddCompositeAlarmProps">AddCompositeAlarmProps</a>
+
+customization options.
 
 ---
 
@@ -63616,6 +63647,7 @@ new AlarmFactory(alarmScope: Construct, props: AlarmFactoryProps)
 | --- | --- |
 | <code><a href="#cdk-monitoring-constructs.AlarmFactory.addAlarm">addAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.AlarmFactory.addCompositeAlarm">addCompositeAlarm</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.AlarmFactory.addCompositeAlarmFromAlarms">addCompositeAlarmFromAlarms</a></code> | Creates a composite alarm from CloudWatch alarms, including other composite alarms. |
 
 ---
 
@@ -63650,6 +63682,32 @@ public addCompositeAlarm(alarms: AlarmWithAnnotation[], props: AddCompositeAlarm
 ---
 
 ###### `props`<sup>Required</sup> <a name="props" id="cdk-monitoring-constructs.AlarmFactory.addCompositeAlarm.parameter.props"></a>
+
+- *Type:* <a href="#cdk-monitoring-constructs.AddCompositeAlarmProps">AddCompositeAlarmProps</a>
+
+---
+
+##### `addCompositeAlarmFromAlarms` <a name="addCompositeAlarmFromAlarms" id="cdk-monitoring-constructs.AlarmFactory.addCompositeAlarmFromAlarms"></a>
+
+```typescript
+public addCompositeAlarmFromAlarms(alarms: IAlarm[], props: AddCompositeAlarmProps): CompositeAlarm
+```
+
+Creates a composite alarm from CloudWatch alarms, including other composite alarms.
+
+Unlike addCompositeAlarm(), the alarms do not need to be created by this library.
+CloudWatch requires the alarms to be in the same account and Region as the composite alarm.
+Each alarm contributes its ALARM state; the states are combined with the operator from props (OR by default).
+An override of determineCompositeAlarmRule() does not apply to this method.
+At least one alarm is required.
+
+###### `alarms`<sup>Required</sup> <a name="alarms" id="cdk-monitoring-constructs.AlarmFactory.addCompositeAlarmFromAlarms.parameter.alarms"></a>
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.IAlarm[]
+
+---
+
+###### `props`<sup>Required</sup> <a name="props" id="cdk-monitoring-constructs.AlarmFactory.addCompositeAlarmFromAlarms.parameter.props"></a>
 
 - *Type:* <a href="#cdk-monitoring-constructs.AddCompositeAlarmProps">AddCompositeAlarmProps</a>
 

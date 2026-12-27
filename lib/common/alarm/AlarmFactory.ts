@@ -825,6 +825,40 @@ export class AlarmFactory {
     alarms: AlarmWithAnnotation[],
     props: AddCompositeAlarmProps,
   ): CompositeAlarm {
+    return this.createCompositeAlarm(
+      () => this.determineCompositeAlarmRule(alarms, props),
+      props,
+    );
+  }
+
+  /**
+   * Creates a composite alarm from CloudWatch alarms, including other composite alarms.
+   * Unlike addCompositeAlarm(), the alarms do not need to be created by this library.
+   * CloudWatch requires the alarms to be in the same account and Region as the composite alarm.
+   * Each alarm contributes its ALARM state; the states are combined with the operator from props (OR by default).
+   * An override of determineCompositeAlarmRule() does not apply to this method.
+   * At least one alarm is required.
+   */
+  addCompositeAlarmFromAlarms(
+    alarms: IAlarm[],
+    props: AddCompositeAlarmProps,
+  ): CompositeAlarm {
+    if (alarms.length === 0) {
+      throw new Error("At least one alarm is required for a composite alarm.");
+    }
+    const alarmRules = alarms.map((alarm) =>
+      AlarmRule.fromAlarm(alarm, AlarmState.ALARM),
+    );
+    return this.createCompositeAlarm(
+      () => this.combineAlarmRules(alarmRules, props),
+      props,
+    );
+  }
+
+  private createCompositeAlarm(
+    alarmRuleProvider: () => IAlarmRule,
+    props: AddCompositeAlarmProps,
+  ): CompositeAlarm {
     const actionsEnabled = this.determineActionsEnabled(
       props?.actionsEnabled,
       props?.disambiguator,
@@ -840,7 +874,7 @@ export class AlarmFactory {
       props?.documentationLink,
     );
     const dedupeString = this.alarmNamingStrategy.getDedupeString(namingInput);
-    const alarmRule = this.determineCompositeAlarmRule(alarms, props);
+    const alarmRule = alarmRuleProvider();
 
     const alarm = new CompositeAlarm(this.alarmScope, alarmName, {
       compositeAlarmName: alarmName,
@@ -868,7 +902,16 @@ export class AlarmFactory {
     alarms: AlarmWithAnnotation[],
     props: AddCompositeAlarmProps,
   ): IAlarmRule {
-    const alarmRules = alarms.map((alarm) => alarm.alarmRuleWhenAlarming);
+    return this.combineAlarmRules(
+      alarms.map((alarm) => alarm.alarmRuleWhenAlarming),
+      props,
+    );
+  }
+
+  private combineAlarmRules(
+    alarmRules: IAlarmRule[],
+    props: AddCompositeAlarmProps,
+  ): IAlarmRule {
     const operator = props.compositeOperator ?? CompositeAlarmOperator.OR;
     switch (operator) {
       case CompositeAlarmOperator.AND:

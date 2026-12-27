@@ -1,5 +1,10 @@
 import { Aspects, Stack } from "aws-cdk-lib";
-import { CompositeAlarm, Dashboard, IWidget } from "aws-cdk-lib/aws-cloudwatch";
+import {
+  CompositeAlarm,
+  Dashboard,
+  IAlarm,
+  IWidget,
+} from "aws-cdk-lib/aws-cloudwatch";
 import { Construct } from "constructs";
 
 import { MonitoringAspectProps } from "./IMonitoringAspect";
@@ -407,6 +412,27 @@ export class MonitoringFacade extends MonitoringScope {
       return composite;
     }
     return undefined;
+  }
+
+  /**
+   * Creates a composite alarm from the given CloudWatch alarms, which can be composite alarms themselves.
+   * For example, they can be the alarms returned by createCompositeAlarmUsingTag().
+   * CloudWatch requires the alarms to be in the same account and Region as the composite alarm.
+   * The alarms are combined with an 'OR' condition by default; see AddCompositeAlarmProps.compositeOperator.
+   * NOTE: This composite alarm is not added among other alarms, so it is not returned by createdAlarms() calls,
+   * but it is returned by createdCompositeAlarms().
+   *
+   * @param alarms alarms to compose
+   * @param props customization options
+   */
+  createCompositeAlarmFromAlarms(
+    alarms: IAlarm[],
+    props: AddCompositeAlarmProps,
+  ): CompositeAlarm {
+    const alarmFactory = this.createAlarmFactory("Composite");
+    const composite = alarmFactory.addCompositeAlarmFromAlarms(alarms, props);
+    this.createdComposites.push(composite);
+    return composite;
   }
 
   // CLONE ALARMS
