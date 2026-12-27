@@ -31181,7 +31181,10 @@ const lambdaFunctionMonitoringOptions: LambdaFunctionMonitoringOptions = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addToDetailDashboard">addToDetailDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to detailed dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addToSummaryDashboard">addToSummaryDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to summary dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.useCreatedAlarms">useCreatedAlarms</a></code> | <code><a href="#cdk-monitoring-constructs.IAlarmConsumer">IAlarmConsumer</a></code> | Calls provided function to process all alarms created. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addConcurrencyThrottlesCountAlarm">addConcurrencyThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | Alarms on invocations throttled because the execution environment concurrency limit was reached. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addConcurrentExecutionsCountAlarm">addConcurrentExecutionsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addCpuThrottlesCountAlarm">addCpuThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | Alarms on invocations throttled because the execution environments ran out of CPU. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addDiskThrottlesCountAlarm">addDiskThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | Alarms on invocations throttled because the execution environments ran out of disk. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringAvgCpuTotalTimeAlarm">addEnhancedMonitoringAvgCpuTotalTimeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringAvgInitDurationAlarm">addEnhancedMonitoringAvgInitDurationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringAvgMemoryUtilizationAlarm">addEnhancedMonitoringAvgMemoryUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | *No description.* |
@@ -31191,6 +31194,8 @@ const lambdaFunctionMonitoringOptions: LambdaFunctionMonitoringOptions = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringP90CpuTotalTimeAlarm">addEnhancedMonitoringP90CpuTotalTimeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringP90InitDurationAlarm">addEnhancedMonitoringP90InitDurationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addEnhancedMonitoringP90MemoryUtilizationAlarm">addEnhancedMonitoringP90MemoryUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addExecutionEnvironmentCpuUtilizationAlarm">addExecutionEnvironmentCpuUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | Alarms on the Average CPU utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws. Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addExecutionEnvironmentMemoryUtilizationAlarm">addExecutionEnvironmentMemoryUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | Alarms on the Average memory utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws. Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addFaultCountAlarm">addFaultCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addFaultRateAlarm">addFaultRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addHighTpsAlarm">addHighTpsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.HighTpsThreshold">HighTpsThreshold</a>}</code> | *No description.* |
@@ -31208,12 +31213,14 @@ const lambdaFunctionMonitoringOptions: LambdaFunctionMonitoringOptions = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxIteratorAgeAlarm">addMaxIteratorAgeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxLatencyAlarm">addMaxLatencyAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LatencyThreshold">LatencyThreshold</a> \| <a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold">LatencyTimeoutPercentageThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMaxOffsetLagAlarm">addMaxOffsetLagAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold">MaxOffsetLagThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMemoryThrottlesCountAlarm">addMemoryThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | Alarms on invocations throttled because the execution environments ran out of memory. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMinInvocationsCountAlarm">addMinInvocationsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MinUsageCountThreshold">MinUsageCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addProvisionedConcurrencySpilloverInvocationsCountAlarm">addProvisionedConcurrencySpilloverInvocationsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addProvisionedConcurrencySpilloverInvocationsRateAlarm">addProvisionedConcurrencySpilloverInvocationsRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskRateThreshold">RunningTaskRateThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addThrottlesCountAlarm">addThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addThrottlesRateAlarm">addThrottlesRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isIterator">isIterator</a></code> | <code>boolean</code> | Indicates that the Lambda function handles an event source (e.g. DynamoDB event stream). This impacts what widgets are shown, as well as validates the ability to use addMaxIteratorAgeAlarm. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isManagedInstances">isManagedInstances</a></code> | <code>boolean</code> | Indicates that the Lambda function runs on Lambda Managed Instances. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isOffsetLag">isOffsetLag</a></code> | <code>boolean</code> | Indicates that the Lambda function handles an event source which uses offsets for records (e.g. Kafka streams). This impacts what widgets are shown, as well as validates the ability to use addMaxOffsetLagAlarm. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.latencyTypesToRender">latencyTypesToRender</a></code> | <code><a href="#cdk-monitoring-constructs.LatencyType">LatencyType</a>[]</code> | You can specify what latency types you want to be rendered in the dashboards. |
 
@@ -31347,6 +31354,20 @@ Calls provided function to process all alarms created.
 
 ---
 
+##### `addConcurrencyThrottlesCountAlarm`<sup>Optional</sup> <a name="addConcurrencyThrottlesCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addConcurrencyThrottlesCountAlarm"></a>
+
+```typescript
+public readonly addConcurrencyThrottlesCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+Alarms on invocations throttled because the execution environment concurrency limit was reached.
+
+Needs isManagedInstances true.
+
+---
+
 ##### `addConcurrentExecutionsCountAlarm`<sup>Optional</sup> <a name="addConcurrentExecutionsCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addConcurrentExecutionsCountAlarm"></a>
 
 ```typescript
@@ -31354,6 +31375,34 @@ public readonly addConcurrentExecutionsCountAlarm: {[ key: string ]: RunningTask
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}
+
+---
+
+##### `addCpuThrottlesCountAlarm`<sup>Optional</sup> <a name="addCpuThrottlesCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addCpuThrottlesCountAlarm"></a>
+
+```typescript
+public readonly addCpuThrottlesCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+Alarms on invocations throttled because the execution environments ran out of CPU.
+
+Needs isManagedInstances true.
+
+---
+
+##### `addDiskThrottlesCountAlarm`<sup>Optional</sup> <a name="addDiskThrottlesCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addDiskThrottlesCountAlarm"></a>
+
+```typescript
+public readonly addDiskThrottlesCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+Alarms on invocations throttled because the execution environments ran out of disk.
+
+Needs isManagedInstances true.
 
 ---
 
@@ -31444,6 +31493,30 @@ public readonly addEnhancedMonitoringP90MemoryUtilizationAlarm: {[ key: string ]
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}
+
+---
+
+##### `addExecutionEnvironmentCpuUtilizationAlarm`<sup>Optional</sup> <a name="addExecutionEnvironmentCpuUtilizationAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addExecutionEnvironmentCpuUtilizationAlarm"></a>
+
+```typescript
+public readonly addExecutionEnvironmentCpuUtilizationAlarm: {[ key: string ]: UsageThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}
+
+Alarms on the Average CPU utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws. Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified.
+
+---
+
+##### `addExecutionEnvironmentMemoryUtilizationAlarm`<sup>Optional</sup> <a name="addExecutionEnvironmentMemoryUtilizationAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addExecutionEnvironmentMemoryUtilizationAlarm"></a>
+
+```typescript
+public readonly addExecutionEnvironmentMemoryUtilizationAlarm: {[ key: string ]: UsageThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}
+
+Alarms on the Average memory utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws. Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified.
 
 ---
 
@@ -31617,6 +31690,20 @@ public readonly addMaxOffsetLagAlarm: {[ key: string ]: MaxOffsetLagThreshold};
 
 ---
 
+##### `addMemoryThrottlesCountAlarm`<sup>Optional</sup> <a name="addMemoryThrottlesCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMemoryThrottlesCountAlarm"></a>
+
+```typescript
+public readonly addMemoryThrottlesCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+Alarms on invocations throttled because the execution environments ran out of memory.
+
+Needs isManagedInstances true.
+
+---
+
 ##### `addMinInvocationsCountAlarm`<sup>Optional</sup> <a name="addMinInvocationsCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.addMinInvocationsCountAlarm"></a>
 
 ```typescript
@@ -31680,6 +31767,41 @@ Indicates that the Lambda function handles an event source (e.g. DynamoDB event 
 
 ---
 
+##### `isManagedInstances`<sup>Optional</sup> <a name="isManagedInstances" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isManagedInstances"></a>
+
+```typescript
+public readonly isManagedInstances: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Indicates that the Lambda function runs on Lambda Managed Instances.
+
+Adds the Throttle Reasons widget and, when a capacity provider name can be read from the function's `CfnFunction`
+and publishToLatestPublished is not the literal false, the Execution Environment Concurrency and Execution
+Environment Utilization widgets for the `$LATEST.PUBLISHED` version; validates the ability to use the six
+Managed Instances alarms. The capacity provider name is read from the function when the monitoring is created,
+so attach the function to its capacity provider before monitorLambdaFunction (monitorScope reads it at synthesis).
+A function on which no capacity provider name can be read gets the Throttle Reasons widget alone, and the two
+execution environment utilization alarm props throw on it. Without this flag the function's capacity provider
+configuration is not read and no throttle reason metric is requested; setting one of the six alarm props without
+it throws.
+
+Across accounts or Regions the capacity provider name follows CDK's rules for a reference to a resource in
+another environment: CDK refuses it across accounts, and across Regions unless the consuming stack sets
+crossRegionReferences, for a capacity provider without a physical name, and synthesis then fails with
+`Cannot use resource ... in a cross-environment fashion`. Give the capacity provider a `capacityProviderName`
+(or `PhysicalName.GENERATE_IF_NEEDED`) to monitor it from another environment.
+
+In monitorScope this flag and the six alarm props apply to every `lambda.Function` the aspect visits (it skips a
+Version, an Alias and an imported function). monitorScope does not skip a function that is also monitored
+directly, so a scope with both kinds of functions either turns the aspect's Lambda branch off
+(`lambda: { enabled: false }`) and monitors its functions directly, or calls monitorScope twice on two sub-scopes
+with the flag only on the one that holds the Managed Instances functions.
+
+---
+
 ##### `isOffsetLag`<sup>Optional</sup> <a name="isOffsetLag" id="cdk-monitoring-constructs.LambdaFunctionMonitoringOptions.property.isOffsetLag"></a>
 
 ```typescript
@@ -31737,7 +31859,10 @@ const lambdaFunctionMonitoringProps: LambdaFunctionMonitoringProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addToDetailDashboard">addToDetailDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to detailed dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addToSummaryDashboard">addToSummaryDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to summary dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.useCreatedAlarms">useCreatedAlarms</a></code> | <code><a href="#cdk-monitoring-constructs.IAlarmConsumer">IAlarmConsumer</a></code> | Calls provided function to process all alarms created. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addConcurrencyThrottlesCountAlarm">addConcurrencyThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | Alarms on invocations throttled because the execution environment concurrency limit was reached. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addConcurrentExecutionsCountAlarm">addConcurrentExecutionsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addCpuThrottlesCountAlarm">addCpuThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | Alarms on invocations throttled because the execution environments ran out of CPU. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addDiskThrottlesCountAlarm">addDiskThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | Alarms on invocations throttled because the execution environments ran out of disk. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringAvgCpuTotalTimeAlarm">addEnhancedMonitoringAvgCpuTotalTimeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringAvgInitDurationAlarm">addEnhancedMonitoringAvgInitDurationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringAvgMemoryUtilizationAlarm">addEnhancedMonitoringAvgMemoryUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | *No description.* |
@@ -31747,6 +31872,8 @@ const lambdaFunctionMonitoringProps: LambdaFunctionMonitoringProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringP90CpuTotalTimeAlarm">addEnhancedMonitoringP90CpuTotalTimeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringP90InitDurationAlarm">addEnhancedMonitoringP90InitDurationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.DurationThreshold">DurationThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addEnhancedMonitoringP90MemoryUtilizationAlarm">addEnhancedMonitoringP90MemoryUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addExecutionEnvironmentCpuUtilizationAlarm">addExecutionEnvironmentCpuUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | Alarms on the Average CPU utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws. Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addExecutionEnvironmentMemoryUtilizationAlarm">addExecutionEnvironmentMemoryUtilizationAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}</code> | Alarms on the Average memory utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws. Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addFaultCountAlarm">addFaultCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addFaultRateAlarm">addFaultRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addHighTpsAlarm">addHighTpsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.HighTpsThreshold">HighTpsThreshold</a>}</code> | *No description.* |
@@ -31764,12 +31891,14 @@ const lambdaFunctionMonitoringProps: LambdaFunctionMonitoringProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxIteratorAgeAlarm">addMaxIteratorAgeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxAgeThreshold">MaxAgeThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxLatencyAlarm">addMaxLatencyAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.LatencyThreshold">LatencyThreshold</a> \| <a href="#cdk-monitoring-constructs.LatencyTimeoutPercentageThreshold">LatencyTimeoutPercentageThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMaxOffsetLagAlarm">addMaxOffsetLagAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxOffsetLagThreshold">MaxOffsetLagThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMemoryThrottlesCountAlarm">addMemoryThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | Alarms on invocations throttled because the execution environments ran out of memory. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMinInvocationsCountAlarm">addMinInvocationsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MinUsageCountThreshold">MinUsageCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addProvisionedConcurrencySpilloverInvocationsCountAlarm">addProvisionedConcurrencySpilloverInvocationsCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addProvisionedConcurrencySpilloverInvocationsRateAlarm">addProvisionedConcurrencySpilloverInvocationsRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskRateThreshold">RunningTaskRateThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addThrottlesCountAlarm">addThrottlesCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addThrottlesRateAlarm">addThrottlesRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.isIterator">isIterator</a></code> | <code>boolean</code> | Indicates that the Lambda function handles an event source (e.g. DynamoDB event stream). This impacts what widgets are shown, as well as validates the ability to use addMaxIteratorAgeAlarm. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.isManagedInstances">isManagedInstances</a></code> | <code>boolean</code> | Indicates that the Lambda function runs on Lambda Managed Instances. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.isOffsetLag">isOffsetLag</a></code> | <code>boolean</code> | Indicates that the Lambda function handles an event source which uses offsets for records (e.g. Kafka streams). This impacts what widgets are shown, as well as validates the ability to use addMaxOffsetLagAlarm. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.latencyTypesToRender">latencyTypesToRender</a></code> | <code><a href="#cdk-monitoring-constructs.LatencyType">LatencyType</a>[]</code> | You can specify what latency types you want to be rendered in the dashboards. |
 
@@ -31951,6 +32080,20 @@ Calls provided function to process all alarms created.
 
 ---
 
+##### `addConcurrencyThrottlesCountAlarm`<sup>Optional</sup> <a name="addConcurrencyThrottlesCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addConcurrencyThrottlesCountAlarm"></a>
+
+```typescript
+public readonly addConcurrencyThrottlesCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+Alarms on invocations throttled because the execution environment concurrency limit was reached.
+
+Needs isManagedInstances true.
+
+---
+
 ##### `addConcurrentExecutionsCountAlarm`<sup>Optional</sup> <a name="addConcurrentExecutionsCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addConcurrentExecutionsCountAlarm"></a>
 
 ```typescript
@@ -31958,6 +32101,34 @@ public readonly addConcurrentExecutionsCountAlarm: {[ key: string ]: RunningTask
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.RunningTaskCountThreshold">RunningTaskCountThreshold</a>}
+
+---
+
+##### `addCpuThrottlesCountAlarm`<sup>Optional</sup> <a name="addCpuThrottlesCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addCpuThrottlesCountAlarm"></a>
+
+```typescript
+public readonly addCpuThrottlesCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+Alarms on invocations throttled because the execution environments ran out of CPU.
+
+Needs isManagedInstances true.
+
+---
+
+##### `addDiskThrottlesCountAlarm`<sup>Optional</sup> <a name="addDiskThrottlesCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addDiskThrottlesCountAlarm"></a>
+
+```typescript
+public readonly addDiskThrottlesCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+Alarms on invocations throttled because the execution environments ran out of disk.
+
+Needs isManagedInstances true.
 
 ---
 
@@ -32048,6 +32219,30 @@ public readonly addEnhancedMonitoringP90MemoryUtilizationAlarm: {[ key: string ]
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}
+
+---
+
+##### `addExecutionEnvironmentCpuUtilizationAlarm`<sup>Optional</sup> <a name="addExecutionEnvironmentCpuUtilizationAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addExecutionEnvironmentCpuUtilizationAlarm"></a>
+
+```typescript
+public readonly addExecutionEnvironmentCpuUtilizationAlarm: {[ key: string ]: UsageThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}
+
+Alarms on the Average CPU utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws. Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified.
+
+---
+
+##### `addExecutionEnvironmentMemoryUtilizationAlarm`<sup>Optional</sup> <a name="addExecutionEnvironmentMemoryUtilizationAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addExecutionEnvironmentMemoryUtilizationAlarm"></a>
+
+```typescript
+public readonly addExecutionEnvironmentMemoryUtilizationAlarm: {[ key: string ]: UsageThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.UsageThreshold">UsageThreshold</a>}
+
+Alarms on the Average memory utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws. Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified.
 
 ---
 
@@ -32221,6 +32416,20 @@ public readonly addMaxOffsetLagAlarm: {[ key: string ]: MaxOffsetLagThreshold};
 
 ---
 
+##### `addMemoryThrottlesCountAlarm`<sup>Optional</sup> <a name="addMemoryThrottlesCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMemoryThrottlesCountAlarm"></a>
+
+```typescript
+public readonly addMemoryThrottlesCountAlarm: {[ key: string ]: ErrorCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorCountThreshold">ErrorCountThreshold</a>}
+
+Alarms on invocations throttled because the execution environments ran out of memory.
+
+Needs isManagedInstances true.
+
+---
+
 ##### `addMinInvocationsCountAlarm`<sup>Optional</sup> <a name="addMinInvocationsCountAlarm" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.addMinInvocationsCountAlarm"></a>
 
 ```typescript
@@ -32281,6 +32490,41 @@ public readonly isIterator: boolean;
 - *Default:* true
 
 Indicates that the Lambda function handles an event source (e.g. DynamoDB event stream). This impacts what widgets are shown, as well as validates the ability to use addMaxIteratorAgeAlarm.
+
+---
+
+##### `isManagedInstances`<sup>Optional</sup> <a name="isManagedInstances" id="cdk-monitoring-constructs.LambdaFunctionMonitoringProps.property.isManagedInstances"></a>
+
+```typescript
+public readonly isManagedInstances: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Indicates that the Lambda function runs on Lambda Managed Instances.
+
+Adds the Throttle Reasons widget and, when a capacity provider name can be read from the function's `CfnFunction`
+and publishToLatestPublished is not the literal false, the Execution Environment Concurrency and Execution
+Environment Utilization widgets for the `$LATEST.PUBLISHED` version; validates the ability to use the six
+Managed Instances alarms. The capacity provider name is read from the function when the monitoring is created,
+so attach the function to its capacity provider before monitorLambdaFunction (monitorScope reads it at synthesis).
+A function on which no capacity provider name can be read gets the Throttle Reasons widget alone, and the two
+execution environment utilization alarm props throw on it. Without this flag the function's capacity provider
+configuration is not read and no throttle reason metric is requested; setting one of the six alarm props without
+it throws.
+
+Across accounts or Regions the capacity provider name follows CDK's rules for a reference to a resource in
+another environment: CDK refuses it across accounts, and across Regions unless the consuming stack sets
+crossRegionReferences, for a capacity provider without a physical name, and synthesis then fails with
+`Cannot use resource ... in a cross-environment fashion`. Give the capacity provider a `capacityProviderName`
+(or `PhysicalName.GENERATE_IF_NEEDED`) to monitor it from another environment.
+
+In monitorScope this flag and the six alarm props apply to every `lambda.Function` the aspect visits (it skips a
+Version, an Alias and an imported function). monitorScope does not skip a function that is also monitored
+directly, so a scope with both kinds of functions either turns the aspect's Lambda branch off
+(`lambda: { enabled: false }`) and monitors its functions directly, or calls monitorScope twice on two sub-scopes
+with the flag only on the one that holds the Managed Instances functions.
 
 ---
 
@@ -79141,7 +79385,14 @@ new LambdaFunctionMetricFactory(metricFactory: MetricFactory, props: LambdaFunct
 
 | **Name** | **Description** |
 | --- | --- |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricConcurrencyThrottlesCount">metricConcurrencyThrottlesCount</a></code> | Invocations throttled because the execution environment concurrency limit was reached. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricConcurrentExecutions">metricConcurrentExecutions</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricCpuThrottlesCount">metricCpuThrottlesCount</a></code> | Invocations throttled because the execution environments ran out of CPU. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricDiskThrottlesCount">metricDiskThrottlesCount</a></code> | Invocations throttled because the execution environments ran out of disk. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentConcurrency">metricExecutionEnvironmentConcurrency</a></code> | Maximum concurrency over a 1-minute sample period of the function's execution environments on Managed Instances. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentConcurrencyLimit">metricExecutionEnvironmentConcurrencyLimit</a></code> | Maximum concurrency limit per execution environment, as Lambda reports it. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentCpuUtilization">metricExecutionEnvironmentCpuUtilization</a></code> | CPU utilization, in percent, of the execution environments on Managed Instances. |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentMemoryUtilization">metricExecutionEnvironmentMemoryUtilization</a></code> | Memory utilization, in percent, of the execution environments on Managed Instances. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricFaultCount">metricFaultCount</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricFaultRate">metricFaultRate</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricInvocationCount">metricInvocationCount</a></code> | *No description.* |
@@ -79152,6 +79403,7 @@ new LambdaFunctionMetricFactory(metricFactory: MetricFactory, props: LambdaFunct
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricLatencyP99InMillis">metricLatencyP99InMillis</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMaxIteratorAgeInMillis">metricMaxIteratorAgeInMillis</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMaxOffsetLagInNumberOfRecords">metricMaxOffsetLagInNumberOfRecords</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMemoryThrottlesCount">metricMemoryThrottlesCount</a></code> | Invocations throttled because the execution environments ran out of memory. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricProvisionedConcurrencySpilloverInvocations">metricProvisionedConcurrencySpilloverInvocations</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricProvisionedConcurrencySpilloverRate">metricProvisionedConcurrencySpilloverRate</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricThrottlesCount">metricThrottlesCount</a></code> | *No description.* |
@@ -79160,11 +79412,93 @@ new LambdaFunctionMetricFactory(metricFactory: MetricFactory, props: LambdaFunct
 
 ---
 
+##### `metricConcurrencyThrottlesCount` <a name="metricConcurrencyThrottlesCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricConcurrencyThrottlesCount"></a>
+
+```typescript
+public metricConcurrencyThrottlesCount(): MathExpression | Metric
+```
+
+Invocations throttled because the execution environment concurrency limit was reached.
+
+Emitted for functions on Managed Instances.
+
 ##### `metricConcurrentExecutions` <a name="metricConcurrentExecutions" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricConcurrentExecutions"></a>
 
 ```typescript
 public metricConcurrentExecutions(): MathExpression | Metric
 ```
+
+##### `metricCpuThrottlesCount` <a name="metricCpuThrottlesCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricCpuThrottlesCount"></a>
+
+```typescript
+public metricCpuThrottlesCount(): MathExpression | Metric
+```
+
+Invocations throttled because the execution environments ran out of CPU.
+
+Emitted for functions on Managed Instances.
+
+##### `metricDiskThrottlesCount` <a name="metricDiskThrottlesCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricDiskThrottlesCount"></a>
+
+```typescript
+public metricDiskThrottlesCount(): MathExpression | Metric
+```
+
+Invocations throttled because the execution environments ran out of disk.
+
+Emitted for functions on Managed Instances.
+
+##### `metricExecutionEnvironmentConcurrency` <a name="metricExecutionEnvironmentConcurrency" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentConcurrency"></a>
+
+```typescript
+public metricExecutionEnvironmentConcurrency(): MathExpression | Metric
+```
+
+Maximum concurrency over a 1-minute sample period of the function's execution environments on Managed Instances.
+
+Throws when no capacity provider name can be read from the function or publishToLatestPublished is false on it.
+
+##### `metricExecutionEnvironmentConcurrencyLimit` <a name="metricExecutionEnvironmentConcurrencyLimit" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentConcurrencyLimit"></a>
+
+```typescript
+public metricExecutionEnvironmentConcurrencyLimit(): MathExpression | Metric
+```
+
+Maximum concurrency limit per execution environment, as Lambda reports it.
+
+Throws when no capacity provider name can be read from the function or publishToLatestPublished is false on it.
+
+##### `metricExecutionEnvironmentCpuUtilization` <a name="metricExecutionEnvironmentCpuUtilization" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentCpuUtilization"></a>
+
+```typescript
+public metricExecutionEnvironmentCpuUtilization(statistic?: MetricStatistic): MathExpression | Metric
+```
+
+CPU utilization, in percent, of the execution environments on Managed Instances.
+
+Throws when no capacity provider name can be read from the function or publishToLatestPublished is false on it.
+
+###### `statistic`<sup>Optional</sup> <a name="statistic" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentCpuUtilization.parameter.statistic"></a>
+
+- *Type:* <a href="#cdk-monitoring-constructs.MetricStatistic">MetricStatistic</a>
+
+---
+
+##### `metricExecutionEnvironmentMemoryUtilization` <a name="metricExecutionEnvironmentMemoryUtilization" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentMemoryUtilization"></a>
+
+```typescript
+public metricExecutionEnvironmentMemoryUtilization(statistic?: MetricStatistic): MathExpression | Metric
+```
+
+Memory utilization, in percent, of the execution environments on Managed Instances.
+
+Throws when no capacity provider name can be read from the function or publishToLatestPublished is false on it.
+
+###### `statistic`<sup>Optional</sup> <a name="statistic" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricExecutionEnvironmentMemoryUtilization.parameter.statistic"></a>
+
+- *Type:* <a href="#cdk-monitoring-constructs.MetricStatistic">MetricStatistic</a>
+
+---
 
 ##### `metricFaultCount` <a name="metricFaultCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricFaultCount"></a>
 
@@ -79238,6 +79572,16 @@ public metricMaxIteratorAgeInMillis(): MathExpression | Metric
 public metricMaxOffsetLagInNumberOfRecords(): MathExpression | Metric
 ```
 
+##### `metricMemoryThrottlesCount` <a name="metricMemoryThrottlesCount" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricMemoryThrottlesCount"></a>
+
+```typescript
+public metricMemoryThrottlesCount(): MathExpression | Metric
+```
+
+Invocations throttled because the execution environments ran out of memory.
+
+Emitted for functions on Managed Instances.
+
 ##### `metricProvisionedConcurrencySpilloverInvocations` <a name="metricProvisionedConcurrencySpilloverInvocations" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.metricProvisionedConcurrencySpilloverInvocations"></a>
 
 ```typescript
@@ -79269,6 +79613,27 @@ public metricTps(): MathExpression | Metric
 ```
 
 
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMetricFactory.property.hasExecutionEnvironmentMetrics">hasExecutionEnvironmentMetrics</a></code> | <code>boolean</code> | True when a capacity provider name can be read from the function's CfnFunction and publishToLatestPublished is not the literal false. |
+
+---
+
+##### `hasExecutionEnvironmentMetrics`<sup>Required</sup> <a name="hasExecutionEnvironmentMetrics" id="cdk-monitoring-constructs.LambdaFunctionMetricFactory.property.hasExecutionEnvironmentMetrics"></a>
+
+```typescript
+public readonly hasExecutionEnvironmentMetrics: boolean;
+```
+
+- *Type:* boolean
+
+True when a capacity provider name can be read from the function's CfnFunction and publishToLatestPublished is not the literal false.
+
+The function is read on first use, never when the metric factory is created.
+
+---
 
 
 ### LambdaFunctionMonitoring <a name="LambdaFunctionMonitoring" id="cdk-monitoring-constructs.LambdaFunctionMonitoring"></a>
@@ -79317,6 +79682,8 @@ new LambdaFunctionMonitoring(scope: MonitoringScope, props: LambdaFunctionMonito
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.widgetsForDashboard">widgetsForDashboard</a></code> | Returns widgets for the requested dashboard type. |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createErrorCountWidget">createErrorCountWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createErrorRateWidget">createErrorRateWidget</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createExecutionEnvironmentConcurrencyWidget">createExecutionEnvironmentConcurrencyWidget</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createExecutionEnvironmentUtilizationWidget">createExecutionEnvironmentUtilizationWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createInvocationWidget">createInvocationWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createIteratorAgeWidget">createIteratorAgeWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createLambdaInsightsCpuWidget">createLambdaInsightsCpuWidget</a></code> | *No description.* |
@@ -79326,6 +79693,7 @@ new LambdaFunctionMonitoring(scope: MonitoringScope, props: LambdaFunctionMonito
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createLatencyWidget">createLatencyWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createOffsetLagWidget">createOffsetLagWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createRateWidget">createRateWidget</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createThrottleReasonsWidget">createThrottleReasonsWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createTitleWidget">createTitleWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.createTpsWidget">createTpsWidget</a></code> | *No description.* |
 
@@ -79460,6 +79828,42 @@ public createErrorRateWidget(width: number, height: number): GraphWidget
 ---
 
 ###### `height`<sup>Required</sup> <a name="height" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createErrorRateWidget.parameter.height"></a>
+
+- *Type:* number
+
+---
+
+##### `createExecutionEnvironmentConcurrencyWidget` <a name="createExecutionEnvironmentConcurrencyWidget" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createExecutionEnvironmentConcurrencyWidget"></a>
+
+```typescript
+public createExecutionEnvironmentConcurrencyWidget(width: number, height: number): GraphWidget
+```
+
+###### `width`<sup>Required</sup> <a name="width" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createExecutionEnvironmentConcurrencyWidget.parameter.width"></a>
+
+- *Type:* number
+
+---
+
+###### `height`<sup>Required</sup> <a name="height" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createExecutionEnvironmentConcurrencyWidget.parameter.height"></a>
+
+- *Type:* number
+
+---
+
+##### `createExecutionEnvironmentUtilizationWidget` <a name="createExecutionEnvironmentUtilizationWidget" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createExecutionEnvironmentUtilizationWidget"></a>
+
+```typescript
+public createExecutionEnvironmentUtilizationWidget(width: number, height: number): GraphWidget
+```
+
+###### `width`<sup>Required</sup> <a name="width" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createExecutionEnvironmentUtilizationWidget.parameter.width"></a>
+
+- *Type:* number
+
+---
+
+###### `height`<sup>Required</sup> <a name="height" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createExecutionEnvironmentUtilizationWidget.parameter.height"></a>
 
 - *Type:* number
 
@@ -79627,6 +80031,24 @@ public createRateWidget(width: number, height: number): GraphWidget
 
 ---
 
+##### `createThrottleReasonsWidget` <a name="createThrottleReasonsWidget" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createThrottleReasonsWidget"></a>
+
+```typescript
+public createThrottleReasonsWidget(width: number, height: number): GraphWidget
+```
+
+###### `width`<sup>Required</sup> <a name="width" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createThrottleReasonsWidget.parameter.width"></a>
+
+- *Type:* number
+
+---
+
+###### `height`<sup>Required</sup> <a name="height" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createThrottleReasonsWidget.parameter.height"></a>
+
+- *Type:* number
+
+---
+
 ##### `createTitleWidget` <a name="createTitleWidget" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.createTitleWidget"></a>
 
 ```typescript
@@ -79663,13 +80085,16 @@ public createTpsWidget(width: number, height: number): GraphWidget
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.errorAlarmFactory">errorAlarmFactory</a></code> | <code><a href="#cdk-monitoring-constructs.ErrorAlarmFactory">ErrorAlarmFactory</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.errorCountAnnotations">errorCountAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.errorRateAnnotations">errorRateAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentUtilizationAnnotations">executionEnvironmentUtilizationAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.faultCountMetric">faultCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.faultRateMetric">faultRateMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.hasExecutionEnvironmentMetrics">hasExecutionEnvironmentMetrics</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.initDurationAnnotations">initDurationAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.invocationCountAnnotations">invocationCountAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.invocationCountMetric">invocationCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.invocationRateAnnotations">invocationRateAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isIterator">isIterator</a></code> | <code>boolean</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isManagedInstances">isManagedInstances</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isOffsetLag">isOffsetLag</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.lambdaInsightsEnabled">lambdaInsightsEnabled</a></code> | <code>boolean</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.latencyAlarmFactory">latencyAlarmFactory</a></code> | <code><a href="#cdk-monitoring-constructs.LatencyAlarmFactory">LatencyAlarmFactory</a></code> | *No description.* |
@@ -79690,6 +80115,7 @@ public createTpsWidget(width: number, height: number): GraphWidget
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.provisionedConcurrencySpilloverInvocationsCountMetric">provisionedConcurrencySpilloverInvocationsCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.provisionedConcurrencySpilloverInvocationsRateMetric">provisionedConcurrencySpilloverInvocationsRateMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.taskHealthAlarmFactory">taskHealthAlarmFactory</a></code> | <code><a href="#cdk-monitoring-constructs.TaskHealthAlarmFactory">TaskHealthAlarmFactory</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.throttleReasonAnnotations">throttleReasonAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.throttlesCountMetric">throttlesCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.throttlesRateMetric">throttlesRateMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.title">title</a></code> | <code>string</code> | *No description.* |
@@ -79697,6 +80123,9 @@ public createTpsWidget(width: number, height: number): GraphWidget
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.tpsAnnotations">tpsAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.tpsMetric">tpsMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.usageAlarmFactory">usageAlarmFactory</a></code> | <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory">UsageAlarmFactory</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.concurrencyThrottlesCountMetric">concurrencyThrottlesCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.cpuThrottlesCountMetric">cpuThrottlesCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.diskThrottlesCountMetric">diskThrottlesCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.enhancedMetricFactory">enhancedMetricFactory</a></code> | <code><a href="#cdk-monitoring-constructs.LambdaFunctionEnhancedMetricFactory">LambdaFunctionEnhancedMetricFactory</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.enhancedMetricFunctionCostMetric">enhancedMetricFunctionCostMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.enhancedMonitoringAvgCpuTotalTimeMetric">enhancedMonitoringAvgCpuTotalTimeMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
@@ -79708,7 +80137,14 @@ public createTpsWidget(width: number, height: number): GraphWidget
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.enhancedMonitoringP90CpuTotalTimeMetric">enhancedMonitoringP90CpuTotalTimeMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.enhancedMonitoringP90InitDurationMetric">enhancedMonitoringP90InitDurationMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.enhancedMonitoringP90MemoryUtilizationMetric">enhancedMonitoringP90MemoryUtilizationMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentConcurrencyLimitMetric">executionEnvironmentConcurrencyLimitMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentConcurrencyMetric">executionEnvironmentConcurrencyMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentCpuUtilizationMetric">executionEnvironmentCpuUtilizationMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentMaxCpuUtilizationMetric">executionEnvironmentMaxCpuUtilizationMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentMaxMemoryUtilizationMetric">executionEnvironmentMaxMemoryUtilizationMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentMemoryUtilizationMetric">executionEnvironmentMemoryUtilizationMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.functionUrl">functionUrl</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LambdaFunctionMonitoring.property.memoryThrottlesCountMetric">memoryThrottlesCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 
 ---
 
@@ -79782,6 +80218,16 @@ public readonly errorRateAnnotations: HorizontalAnnotation[];
 
 ---
 
+##### `executionEnvironmentUtilizationAnnotations`<sup>Required</sup> <a name="executionEnvironmentUtilizationAnnotations" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentUtilizationAnnotations"></a>
+
+```typescript
+public readonly executionEnvironmentUtilizationAnnotations: HorizontalAnnotation[];
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]
+
+---
+
 ##### `faultCountMetric`<sup>Required</sup> <a name="faultCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.faultCountMetric"></a>
 
 ```typescript
@@ -79799,6 +80245,16 @@ public readonly faultRateMetric: MathExpression | Metric;
 ```
 
 - *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `hasExecutionEnvironmentMetrics`<sup>Required</sup> <a name="hasExecutionEnvironmentMetrics" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.hasExecutionEnvironmentMetrics"></a>
+
+```typescript
+public readonly hasExecutionEnvironmentMetrics: boolean;
+```
+
+- *Type:* boolean
 
 ---
 
@@ -79846,6 +80302,16 @@ public readonly invocationRateAnnotations: HorizontalAnnotation[];
 
 ```typescript
 public readonly isIterator: boolean;
+```
+
+- *Type:* boolean
+
+---
+
+##### `isManagedInstances`<sup>Required</sup> <a name="isManagedInstances" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.isManagedInstances"></a>
+
+```typescript
+public readonly isManagedInstances: boolean;
 ```
 
 - *Type:* boolean
@@ -80052,6 +80518,16 @@ public readonly taskHealthAlarmFactory: TaskHealthAlarmFactory;
 
 ---
 
+##### `throttleReasonAnnotations`<sup>Required</sup> <a name="throttleReasonAnnotations" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.throttleReasonAnnotations"></a>
+
+```typescript
+public readonly throttleReasonAnnotations: HorizontalAnnotation[];
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]
+
+---
+
 ##### `throttlesCountMetric`<sup>Required</sup> <a name="throttlesCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.throttlesCountMetric"></a>
 
 ```typescript
@@ -80119,6 +80595,36 @@ public readonly usageAlarmFactory: UsageAlarmFactory;
 ```
 
 - *Type:* <a href="#cdk-monitoring-constructs.UsageAlarmFactory">UsageAlarmFactory</a>
+
+---
+
+##### `concurrencyThrottlesCountMetric`<sup>Optional</sup> <a name="concurrencyThrottlesCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.concurrencyThrottlesCountMetric"></a>
+
+```typescript
+public readonly concurrencyThrottlesCountMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `cpuThrottlesCountMetric`<sup>Optional</sup> <a name="cpuThrottlesCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.cpuThrottlesCountMetric"></a>
+
+```typescript
+public readonly cpuThrottlesCountMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `diskThrottlesCountMetric`<sup>Optional</sup> <a name="diskThrottlesCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.diskThrottlesCountMetric"></a>
+
+```typescript
+public readonly diskThrottlesCountMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
 
 ---
 
@@ -80232,6 +80738,66 @@ public readonly enhancedMonitoringP90MemoryUtilizationMetric: MathExpression | M
 
 ---
 
+##### `executionEnvironmentConcurrencyLimitMetric`<sup>Optional</sup> <a name="executionEnvironmentConcurrencyLimitMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentConcurrencyLimitMetric"></a>
+
+```typescript
+public readonly executionEnvironmentConcurrencyLimitMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `executionEnvironmentConcurrencyMetric`<sup>Optional</sup> <a name="executionEnvironmentConcurrencyMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentConcurrencyMetric"></a>
+
+```typescript
+public readonly executionEnvironmentConcurrencyMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `executionEnvironmentCpuUtilizationMetric`<sup>Optional</sup> <a name="executionEnvironmentCpuUtilizationMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentCpuUtilizationMetric"></a>
+
+```typescript
+public readonly executionEnvironmentCpuUtilizationMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `executionEnvironmentMaxCpuUtilizationMetric`<sup>Optional</sup> <a name="executionEnvironmentMaxCpuUtilizationMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentMaxCpuUtilizationMetric"></a>
+
+```typescript
+public readonly executionEnvironmentMaxCpuUtilizationMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `executionEnvironmentMaxMemoryUtilizationMetric`<sup>Optional</sup> <a name="executionEnvironmentMaxMemoryUtilizationMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentMaxMemoryUtilizationMetric"></a>
+
+```typescript
+public readonly executionEnvironmentMaxMemoryUtilizationMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `executionEnvironmentMemoryUtilizationMetric`<sup>Optional</sup> <a name="executionEnvironmentMemoryUtilizationMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.executionEnvironmentMemoryUtilizationMetric"></a>
+
+```typescript
+public readonly executionEnvironmentMemoryUtilizationMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
 ##### `functionUrl`<sup>Optional</sup> <a name="functionUrl" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.functionUrl"></a>
 
 ```typescript
@@ -80239,6 +80805,16 @@ public readonly functionUrl: string;
 ```
 
 - *Type:* string
+
+---
+
+##### `memoryThrottlesCountMetric`<sup>Optional</sup> <a name="memoryThrottlesCountMetric" id="cdk-monitoring-constructs.LambdaFunctionMonitoring.property.memoryThrottlesCountMetric"></a>
+
+```typescript
+public readonly memoryThrottlesCountMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
 
 ---
 
@@ -92286,7 +92862,7 @@ public addMaxWriteIOPSAlarm(metric: MathExpression | Metric, props: MaxUsageCoun
 ##### `addMemoryUsagePercentAlarm` <a name="addMemoryUsagePercentAlarm" id="cdk-monitoring-constructs.UsageAlarmFactory.addMemoryUsagePercentAlarm"></a>
 
 ```typescript
-public addMemoryUsagePercentAlarm(percentMetric: MathExpression | Metric, props: UsageThreshold, usageType: UsageType, disambiguator?: string): AlarmWithAnnotation
+public addMemoryUsagePercentAlarm(percentMetric: MathExpression | Metric, props: UsageThreshold, usageType: UsageType, disambiguator?: string, additionalAlarmNameSuffix?: string): AlarmWithAnnotation
 ```
 
 ###### `percentMetric`<sup>Required</sup> <a name="percentMetric" id="cdk-monitoring-constructs.UsageAlarmFactory.addMemoryUsagePercentAlarm.parameter.percentMetric"></a>
@@ -92308,6 +92884,12 @@ public addMemoryUsagePercentAlarm(percentMetric: MathExpression | Metric, props:
 ---
 
 ###### `disambiguator`<sup>Optional</sup> <a name="disambiguator" id="cdk-monitoring-constructs.UsageAlarmFactory.addMemoryUsagePercentAlarm.parameter.disambiguator"></a>
+
+- *Type:* string
+
+---
+
+###### `additionalAlarmNameSuffix`<sup>Optional</sup> <a name="additionalAlarmNameSuffix" id="cdk-monitoring-constructs.UsageAlarmFactory.addMemoryUsagePercentAlarm.parameter.additionalAlarmNameSuffix"></a>
 
 - *Type:* string
 
