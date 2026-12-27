@@ -69,7 +69,7 @@ You can browse the documentation at <https://constructs.dev/packages/cdk-monitor
 | AWS Billing (`.monitorBilling()`)                                                                                                                                                                                    | AWS account cost                                                                             | Total cost (anomaly)                                                                                       | [Requires enabling](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/gs_monitor_estimated_charges_with_cloudwatch.html#gs_turning_on_billing_metrics) the **Receive Billing Alerts** option in AWS Console / Billing Preferences                                                  |
 | AWS Certificate Manager (`.monitorCertificate()`)                                                                                                                                                                    | Certificate expiration                                                                       | Days until expiration                                                                                      |                                                                                                                                                                                                                                                                                                 |
 | AWS CloudFront (`.monitorCloudFrontDistribution()`)                                                                                                                                                                  | TPS, traffic, latency, errors                                                                | Error rate, low/high TPS                                                                                   |                                                                                                                                                                                                                                                                                                 |
-| AWS CloudWatch Logs (`.monitorLog()`)                                                                                                                                                                                | Patterns present in the log group                                                            | Minimum incoming logs                                                                                      |                                                                                                                                                                                                                                                                                                 |
+| AWS CloudWatch Logs (`.monitorLog()`)                                                                                                                                                                                | Patterns present in the log group, count of log events matching a metric filter pattern      | Minimum/maximum incoming logs, maximum log events matching a metric filter pattern                         |                                                                                                                                                                                                                                                                                                 |
 | AWS CloudWatch Synthetics Canary (`.monitorSyntheticsCanary()`)                                                                                                                                                      | Latency, error count/rate                                                                    | Error count/rate, latency                                                                                  |                                                                                                                                                                                                                                                                                                 |
 | AWS CodeBuild (`.monitorCodeBuildProject()`)                                                                                                                                                                         | Build counts (total, successful, failed), failed rate, duration                              | Failed build count/rate, duration                                                                          |                                                                                                                                                                                                                                                                                                 |
 | AWS DocumentDB (`.monitorDocumentDbCluster()`)                                                                                                                                                                       | CPU, throttling, read/write latency, transactions, cursors                                   | CPU                                                                                                        |                                                                                                                                                                                                                                                                                                 |
@@ -272,6 +272,35 @@ monitorCustom({
 ```
 
 Search metrics do not support setting an alarm, which is a CloudWatch limitation.
+
+### Alarm on log lines that match a pattern
+
+`addMinIncomingLogsAlarm` and `addMaxIncomingLogsAlarm` count every event in the log group, and `pattern` only affects the dashboard.
+To alarm on the log events that match a pattern, set `metricFilter` and `addMaxMatchedLogsAlarm`:
+
+```ts
+import { FilterPattern } from "aws-cdk-lib/aws-logs";
+
+monitoring.monitorLog({
+  logGroupName: "/aws/lambda/my-function",
+  alarmFriendlyName: "MyFunctionErrors",
+  // Logs Insights regular expression, only filters the log lines shown on the dashboard
+  pattern: "ERROR|FATAL",
+  // metric filter pattern, counts the log events for the alarm
+  metricFilter: {
+    filterPattern: FilterPattern.anyTerm("ERROR", "FATAL"),
+    namespace: "MyApp",
+    metricName: "MyFunctionErrorCount",
+  },
+  addMaxMatchedLogsAlarm: {
+    Critical: { maxCount: 5 },
+  },
+});
+```
+
+`metricFilter` creates an `AWS::Logs::MetricFilter` on the log group and adds a "Matched logs" graph next to "Incoming logs". The metric filter is created in the stack of the facade, so the log group must exist in the account and region of that stack when the stack deploys. A log group that a service creates on first use, such as the log group of a Lambda function, may not exist yet: create it in CDK and pass its name from that construct.
+`pattern` and `metricFilter.filterPattern` are independent and use different syntaxes: a [Logs Insights regular expression](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Filter.html) and a [metric filter pattern](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
+`metricFilter.namespace` defaults to the `namespace` in `metricFactoryDefaults` of the facade. The metric has no dimensions, so the namespace and `metricFilter.metricName` are its whole identity: two metric filters with the same namespace and metric name in one account and Region add into one metric, also across stacks, so give each stage its own name.
 
 ### Route53 Health Checks
 

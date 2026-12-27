@@ -63,6 +63,26 @@ export class UsageAlarmFactory {
     });
   }
 
+  addMaxMatchedLogsCountAlarm(
+    metric: MetricWithAlarmSupport,
+    props: MaxUsageCountThreshold,
+    disambiguator?: string,
+  ) {
+    return this.alarmFactory.addAlarm(metric, {
+      treatMissingData:
+        props.treatMissingDataOverride ?? TreatMissingData.NOT_BREACHING,
+      comparisonOperator:
+        props.comparisonOperatorOverride ??
+        ComparisonOperator.GREATER_THAN_THRESHOLD,
+      ...props,
+      disambiguator,
+      threshold: props.maxCount,
+      alarmNameSuffix: "Max-Matched-Logs-Count",
+      alarmDescription:
+        "The count of log events matching the metric filter pattern is too high.",
+    });
+  }
+
   addMinCountAlarm(
     percentMetric: MetricWithAlarmSupport,
     props: MinUsageCountThreshold,
