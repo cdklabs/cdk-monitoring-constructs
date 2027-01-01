@@ -19310,6 +19310,7 @@ const dynamoTableMetricFactoryProps: DynamoTableMetricFactoryProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMetricFactoryProps.property.region">region</a></code> | <code>string</code> | Region where the metrics exist. |
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMetricFactoryProps.property.table">table</a></code> | <code>aws-cdk-lib.aws_dynamodb.ITable</code> | table to monitor. |
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMetricFactoryProps.property.billingMode">billingMode</a></code> | <code>aws-cdk-lib.aws_dynamodb.BillingMode</code> | table billing mode. |
+| <code><a href="#cdk-monitoring-constructs.DynamoTableMetricFactoryProps.property.systemErrorOperations">systemErrorOperations</a></code> | <code>aws-cdk-lib.aws_dynamodb.Operation[]</code> | Operations whose SystemErrors are summed into `metricSystemErrorsCount()`, the metric behind `addSystemErrorCountAlarm` and the Errors widget. |
 
 ---
 
@@ -19365,6 +19366,28 @@ public readonly billingMode: BillingMode;
 - *Default:* best effort auto-detection or PROVISIONED as a fallback
 
 table billing mode.
+
+---
+
+##### `systemErrorOperations`<sup>Optional</sup> <a name="systemErrorOperations" id="cdk-monitoring-constructs.DynamoTableMetricFactoryProps.property.systemErrorOperations"></a>
+
+```typescript
+public readonly systemErrorOperations: Operation[];
+```
+
+- *Type:* aws-cdk-lib.aws_dynamodb.Operation[]
+- *Default:* GetItem, BatchGetItem, Scan, Query, GetRecords, PutItem, DeleteItem, UpdateItem, BatchWriteItem
+
+Operations whose SystemErrors are summed into `metricSystemErrorsCount()`, the metric behind `addSystemErrorCountAlarm` and the Errors widget.
+
+This list replaces the default; it is not added to it.
+
+The default leaves out TransactWriteItems, TransactGetItems, ExecuteTransaction,
+BatchExecuteStatement and ExecuteStatement, because a CloudWatch alarm on a math
+expression can reference at most 10 metrics and DynamoDB has more operations than that.
+When `addSystemErrorCountAlarm` creates an alarm, list at most 10 different operations;
+more fails at synth. Without the alarm the list can be longer.
+The list must not be empty.
 
 ---
 
@@ -19705,6 +19728,7 @@ const dynamoTableMonitoringProps: DynamoTableMonitoringProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMonitoringProps.property.region">region</a></code> | <code>string</code> | Region where the metrics exist. |
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMonitoringProps.property.table">table</a></code> | <code>aws-cdk-lib.aws_dynamodb.ITable</code> | table to monitor. |
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMonitoringProps.property.billingMode">billingMode</a></code> | <code>aws-cdk-lib.aws_dynamodb.BillingMode</code> | table billing mode. |
+| <code><a href="#cdk-monitoring-constructs.DynamoTableMonitoringProps.property.systemErrorOperations">systemErrorOperations</a></code> | <code>aws-cdk-lib.aws_dynamodb.Operation[]</code> | Operations whose SystemErrors are summed into `metricSystemErrorsCount()`, the metric behind `addSystemErrorCountAlarm` and the Errors widget. |
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMonitoringProps.property.alarmFriendlyName">alarmFriendlyName</a></code> | <code>string</code> | Plain name, used in naming alarms. |
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMonitoringProps.property.humanReadableName">humanReadableName</a></code> | <code>string</code> | Human-readable name is a freeform string, used as a caption or description. |
 | <code><a href="#cdk-monitoring-constructs.DynamoTableMonitoringProps.property.localAlarmNamePrefixOverride">localAlarmNamePrefixOverride</a></code> | <code>string</code> | If this is defined, the local alarm name prefix used in naming alarms for the construct will be set to this value. |
@@ -19782,6 +19806,28 @@ public readonly billingMode: BillingMode;
 - *Default:* best effort auto-detection or PROVISIONED as a fallback
 
 table billing mode.
+
+---
+
+##### `systemErrorOperations`<sup>Optional</sup> <a name="systemErrorOperations" id="cdk-monitoring-constructs.DynamoTableMonitoringProps.property.systemErrorOperations"></a>
+
+```typescript
+public readonly systemErrorOperations: Operation[];
+```
+
+- *Type:* aws-cdk-lib.aws_dynamodb.Operation[]
+- *Default:* GetItem, BatchGetItem, Scan, Query, GetRecords, PutItem, DeleteItem, UpdateItem, BatchWriteItem
+
+Operations whose SystemErrors are summed into `metricSystemErrorsCount()`, the metric behind `addSystemErrorCountAlarm` and the Errors widget.
+
+This list replaces the default; it is not added to it.
+
+The default leaves out TransactWriteItems, TransactGetItems, ExecuteTransaction,
+BatchExecuteStatement and ExecuteStatement, because a CloudWatch alarm on a math
+expression can reference at most 10 metrics and DynamoDB has more operations than that.
+When `addSystemErrorCountAlarm` creates an alarm, list at most 10 different operations;
+more fails at synth. Without the alarm the list can be longer.
+The list must not be empty.
 
 ---
 
@@ -70897,7 +70943,8 @@ public metricSystemErrorsCount(): MathExpression | Metric
 
 This represents the number of requests that resulted in a 500 (server error) error code.
 
-It summarizes across the basic CRUD operations:
+It summarizes across the operations in `systemErrorOperations`,
+by default the basic CRUD operations:
 GetItem, BatchGetItem, Scan, Query, GetRecords, PutItem, DeleteItem, UpdateItem, BatchWriteItem
 
 It’s usually equal to zero.

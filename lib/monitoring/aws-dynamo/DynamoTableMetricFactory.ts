@@ -13,6 +13,22 @@ const ProvisionedLabel = "Provisioned";
 const ConsumedLabel = "Consumed";
 const ReadThrottleEventsLabel = "Read";
 const WriteThrottleEventsLabel = "Write";
+/**
+ * Operations summed by `metricSystemErrorsCount()` unless overridden.
+ * A CloudWatch alarm on a math expression can reference at most 10 metrics,
+ * so this cannot list every operation.
+ */
+const DefaultSystemErrorOperations = [
+  Operation.GET_ITEM,
+  Operation.BATCH_GET_ITEM,
+  Operation.SCAN,
+  Operation.QUERY,
+  Operation.GET_RECORDS,
+  Operation.PUT_ITEM,
+  Operation.DELETE_ITEM,
+  Operation.UPDATE_ITEM,
+  Operation.BATCH_WRITE_ITEM,
+];
 
 export interface DynamoTableMetricFactoryProps extends BaseMetricFactoryProps {
   /**
@@ -25,10 +41,26 @@ export interface DynamoTableMetricFactoryProps extends BaseMetricFactoryProps {
    * @default - best effort auto-detection or PROVISIONED as a fallback
    */
   readonly billingMode?: BillingMode;
+  /**
+   * Operations whose SystemErrors are summed into `metricSystemErrorsCount()`,
+   * the metric behind `addSystemErrorCountAlarm` and the Errors widget.
+   * This list replaces the default; it is not added to it.
+   *
+   * The default leaves out TransactWriteItems, TransactGetItems, ExecuteTransaction,
+   * BatchExecuteStatement and ExecuteStatement, because a CloudWatch alarm on a math
+   * expression can reference at most 10 metrics and DynamoDB has more operations than that.
+   * When `addSystemErrorCountAlarm` creates an alarm, list at most 10 different operations;
+   * more fails at synth. Without the alarm the list can be longer.
+   * The list must not be empty.
+   *
+   * @default - GetItem, BatchGetItem, Scan, Query, GetRecords, PutItem, DeleteItem, UpdateItem, BatchWriteItem
+   */
+  readonly systemErrorOperations?: Operation[];
 }
 
 export class DynamoTableMetricFactory extends BaseMetricFactory {
   protected readonly table: ITable;
+  protected readonly systemErrorOperations: Operation[];
 
   constructor(
     metricFactory: MetricFactory,
@@ -37,6 +69,14 @@ export class DynamoTableMetricFactory extends BaseMetricFactory {
     super(metricFactory, props);
 
     this.table = props.table;
+    this.systemErrorOperations = [
+      ...(props.systemErrorOperations ?? DefaultSystemErrorOperations),
+    ];
+    if (this.systemErrorOperations.length === 0) {
+      throw new Error(
+        "systemErrorOperations must list at least one operation; omit it to use the default list",
+      );
+    }
   }
 
   metricProvisionedReadCapacityUnits() {
@@ -179,26 +219,16 @@ export class DynamoTableMetricFactory extends BaseMetricFactory {
 
   /**
    * This represents the number of requests that resulted in a 500 (server error) error code.
-   * It summarizes across the basic CRUD operations:
+   * It summarizes across the operations in `systemErrorOperations`,
+   * by default the basic CRUD operations:
    * GetItem, BatchGetItem, Scan, Query, GetRecords, PutItem, DeleteItem, UpdateItem, BatchWriteItem
    *
    * It’s usually equal to zero.
    */
   metricSystemErrorsCount() {
-    const crudOperations = [
-      Operation.GET_ITEM,
-      Operation.BATCH_GET_ITEM,
-      Operation.SCAN,
-      Operation.QUERY,
-      Operation.GET_RECORDS,
-      Operation.PUT_ITEM,
-      Operation.DELETE_ITEM,
-      Operation.UPDATE_ITEM,
-      Operation.BATCH_WRITE_ITEM,
-    ];
     const usingMetrics: Record<string, IMetric> = {};
 
-    crudOperations.forEach((operation) => {
+    this.systemErrorOperations.forEach((operation) => {
       const metric = this.table.metric("SystemErrors", {
         dimensionsMap: {
           TableName: this.table.tableName,

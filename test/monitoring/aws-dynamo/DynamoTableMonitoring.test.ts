@@ -1,7 +1,12 @@
 import { Duration, Stack } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
 import { TreatMissingData } from "aws-cdk-lib/aws-cloudwatch";
-import { AttributeType, BillingMode, Table } from "aws-cdk-lib/aws-dynamodb";
+import {
+  AttributeType,
+  BillingMode,
+  Operation,
+  Table,
+} from "aws-cdk-lib/aws-dynamodb";
 
 import { AlarmWithAnnotation, DynamoTableMonitoring } from "../../../lib";
 import { addMonitoringDashboardsToStack } from "../../utils/SnapshotUtil";
@@ -264,4 +269,71 @@ test("snapshot test: pay-per-request, all alarms", () => {
   addMonitoringDashboardsToStack(stack, monitoring);
   expect(numAlarmsCreated).toStrictEqual(15);
   expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+test("system error alarm watches the configured operations", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const table = new Table(stack, "Table", {
+    tableName: "DummyTable",
+    partitionKey: {
+      name: "id",
+      type: AttributeType.STRING,
+    },
+  });
+
+  const monitoring = new DynamoTableMonitoring(scope, {
+    table,
+    systemErrorOperations: [
+      Operation.TRANSACT_WRITE_ITEMS,
+      Operation.TRANSACT_GET_ITEMS,
+    ],
+    addSystemErrorCountAlarm: {
+      Critical: {
+        maxErrorCount: 0,
+      },
+    },
+  });
+
+  addMonitoringDashboardsToStack(stack, monitoring);
+  const template = Template.fromStack(stack);
+  const alarms = template.findResources("AWS::CloudWatch::Alarm");
+  expect(Object.keys(alarms)).toHaveLength(1);
+
+  const metrics: any[] = Object.values(alarms)[0].Properties.Metrics;
+  const operations = metrics
+    .filter((metric) => metric.MetricStat)
+    .map(
+      (metric) =>
+        metric.MetricStat.Metric.Dimensions.find(
+          (dimension: any) => dimension.Name === "Operation",
+        ).Value,
+    );
+
+  expect(operations.sort()).toEqual(["TransactGetItems", "TransactWriteItems"]);
+  expect(template).toMatchSnapshot();
+});
+
+test("empty systemErrorOperations throws in the metric factory constructor", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const table = new Table(stack, "Table", {
+    tableName: "DummyTable",
+    partitionKey: {
+      name: "id",
+      type: AttributeType.STRING,
+    },
+  });
+
+  expect(
+    () =>
+      new DynamoTableMonitoring(scope, {
+        table,
+        systemErrorOperations: [],
+      }),
+  ).toThrow("systemErrorOperations");
 });
