@@ -2067,11 +2067,11 @@ __metadata:
     eslint-plugin-prettier: "npm:^4.2.5"
     jest: "npm:^27"
     jest-junit: "npm:^17"
-    jsii: "npm:~5.9"
+    jsii: "npm:~6.0"
     jsii-diff: "npm:^1.143.0"
     jsii-docgen: "npm:^10.5.0"
     jsii-pacmak: "npm:^1.143.0"
-    jsii-rosetta: "npm:5"
+    jsii-rosetta: "npm:~6.0"
     prettier: "npm:^2.8.8"
     projen: "npm:^0.105.15"
     ts-jest: "npm:^27"
@@ -4872,9 +4872,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsii-rosetta@npm:5":
-  version: 5.9.77
-  resolution: "jsii-rosetta@npm:5.9.77"
+"jsii-rosetta@npm:~6.0":
+  version: 6.0.28
+  resolution: "jsii-rosetta@npm:6.0.28"
   dependencies:
     "@jsii/check-node": "npm:^1.143.0"
     "@jsii/spec": "npm:^1.143.0"
@@ -4882,22 +4882,22 @@ __metadata:
     chalk: "npm:^4"
     commonmark: "npm:^0.31.2"
     fast-glob: "npm:^3.3.3"
-    jsii: "npm:~5.9.1"
+    jsii: "npm:~6.0.0"
     semver: "npm:^7.8.6"
     semver-intersect: "npm:^1.5.0"
     stream-json: "npm:^3.9.0"
-    typescript: "npm:~5.9"
+    typescript: "npm:~6.0"
     workerpool: "npm:^6.5.1"
     yargs: "npm:^17.7.3"
   bin:
     jsii-rosetta: bin/jsii-rosetta
-  checksum: 10c0/f706d65ad88dbf7371dab6ea1124cb3b491ae3b7085a9eea1e1b1eca2f10ced3582acd8b6b29f15dc788484de8f07633affaa58e38b8b7f16467e260414d2f67
+  checksum: 10c0/6601e98c10401c6e5353a794aaf8aa4f5772124e002c721943af08461ffe2b157d5531188c4c4b94e91d3cb25138941e9f3fff118315fd0d34cf15d968fa2046
   languageName: node
   linkType: hard
 
-"jsii@npm:~5.9, jsii@npm:~5.9.1":
-  version: 5.9.62
-  resolution: "jsii@npm:5.9.62"
+"jsii@npm:~6.0, jsii@npm:~6.0.0":
+  version: 6.0.25
+  resolution: "jsii@npm:6.0.25"
   dependencies:
     "@jsii/check-node": "npm:1.143.0"
     "@jsii/spec": "npm:1.143.0"
@@ -4909,11 +4909,11 @@ __metadata:
     semver-intersect: "npm:^1.5.0"
     sort-json: "npm:^2.0.1"
     spdx-license-list: "npm:^6.12.0"
-    typescript: "npm:~5.9"
+    typescript: "npm:~6.0"
     yargs: "npm:^17.7.3"
   bin:
     jsii: bin/jsii
-  checksum: 10c0/dc71f52d03df3f8536b2557f3b195baa303f04066830623efdceaf29810da8940062053982f36b6c93e8e982f9ab70a93c91f175a3afa4cad7c98741ec86902e
+  checksum: 10c0/d1ecb3b6f45b9dfdaa03a07f21900309b0915329a337fbf2301410f6cfb23c99d88cf44ce45fc7120c6ed4c95208f208f7673741245d5f8a6dfa0acd637d0b4a
   languageName: node
   linkType: hard
 
@@ -6798,13 +6798,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:~5.9":
-  version: 5.9.3
-  resolution: "typescript@npm:5.9.3"
+"typescript@npm:~6.0":
+  version: 6.0.3
+  resolution: "typescript@npm:6.0.3"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10c0/6bd7552ce39f97e711db5aa048f6f9995b53f1c52f7d8667c1abdc1700c68a76a308f579cd309ce6b53646deb4e9a1be7c813a93baaf0a28ccd536a30270e1c5
+  checksum: 10c0/4a25ff5045b984370f48f196b3a0120779b1b343d40b9a68d114ea5e5fff099809b2bb777576991a63a5cd59cf7bffd96ff6fe10afcefbcb8bd6fb96ad4b6606
   languageName: node
   linkType: hard
 
@@ -6818,13 +6818,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A~5.9#optional!builtin<compat/typescript>":
-  version: 5.9.3
-  resolution: "typescript@patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"
+"typescript@patch:typescript@npm%3A~6.0#optional!builtin<compat/typescript>":
+  version: 6.0.3
+  resolution: "typescript@patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10c0/ad09fdf7a756814dce65bc60c1657b40d44451346858eea230e10f2e95a289d9183b6e32e5c11e95acc0ccc214b4f36289dcad4bf1886b0adb84d711d336a430
+  checksum: 10c0/2f25c74e65663c248fa1ade2b8459d9ce5372ff9dad07067310f132966ebec1d93f6c42f0baf77a6b6a7a91460463f708e6887013aaade22111037457c6b25df
   languageName: node
   linkType: hard
 

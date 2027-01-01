@@ -73,12 +73,12 @@
     },
     {
       "name": "jsii-rosetta",
-      "version": "5",
+      "version": "~6.0",
       "type": "build"
     },
     {
       "name": "jsii",
-      "version": "~5.9",
+      "version": "~6.0",
       "type": "build"
     },
     {
