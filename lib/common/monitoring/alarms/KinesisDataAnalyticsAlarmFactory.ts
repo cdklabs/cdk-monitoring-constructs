@@ -9,6 +9,7 @@ import {
   ErrorRateThreshold,
   ErrorType,
 } from "./ErrorAlarmFactory";
+import { MaxIteratorAgeThreshold } from "./KinesisAlarmFactory";
 import { AlarmFactory, CustomAlarmThreshold } from "../../alarm";
 import { MetricWithAlarmSupport } from "../../metric";
 
@@ -112,6 +113,44 @@ export class KinesisDataAnalyticsAlarmFactory {
       alarmNameSuffix: "BackPressuredTime",
       alarmDescription: "Application back pressure has exceeded thresholds",
       alarmDedupeStringSuffix: "KDABackPressuredTimeAlarm",
+    });
+  }
+
+  /**
+   * Each call creates one Metrics Insights alarm. CloudWatch allows at most 200 per account and Region
+   * (not adjustable), and each severity counts once. Metrics Insights alarms are priced per metric they read.
+   *
+   * @param metric a Metrics Insights query, which cannot be combined with the sample count options
+   * @see https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html
+   */
+  addMillisBehindLatestAlarm(
+    metric: MetricWithAlarmSupport,
+    props: MaxIteratorAgeThreshold,
+    disambiguator?: string,
+  ) {
+    if (
+      props.minSampleCountToEvaluateDatapoint ||
+      props.minMetricSamplesToAlarm
+    ) {
+      throw new Error(
+        "minSampleCountToEvaluateDatapoint and minMetricSamplesToAlarm are not supported for the millisBehindLatest alarm, because it is a Metrics Insights query",
+      );
+    }
+    return this.alarmFactory.addAlarm(metric, {
+      // no data means no source is reporting (for example, the application is not running),
+      // which the downtime alarm covers
+      treatMissingData:
+        props.treatMissingDataOverride ?? TreatMissingData.MISSING,
+      comparisonOperator:
+        props.comparisonOperatorOverride ??
+        ComparisonOperator.GREATER_THAN_THRESHOLD,
+      ...props,
+      disambiguator,
+      threshold: props.maxAgeInMillis,
+      alarmNameSuffix: "MillisBehindLatest",
+      alarmDescription:
+        "Application is too far behind the latest record of a Kinesis source",
+      alarmDedupeStringSuffix: "KDAMillisBehindLatestAlarm",
     });
   }
 

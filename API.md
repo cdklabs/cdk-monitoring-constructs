@@ -28926,6 +28926,7 @@ const kinesisDataAnalyticsMonitoringOptions: KinesisDataAnalyticsMonitoringOptio
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringOptions.property.addDowntimeAlarm">addDowntimeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxDowntimeThreshold">MaxDowntimeThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringOptions.property.addFullRestartCountAlarm">addFullRestartCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.FullRestartCountThreshold">FullRestartCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringOptions.property.addFullRestartRateAlarm">addFullRestartRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringOptions.property.addMillisBehindLatestAlarm">addMillisBehindLatestAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold">MaxIteratorAgeThreshold</a>}</code> | Alarms when the Kinesis source that is furthest behind exceeds the threshold (millisBehindLatest, Maximum). |
 
 ---
 
@@ -29117,6 +29118,29 @@ public readonly addFullRestartRateAlarm: {[ key: string ]: ErrorRateThreshold};
 
 ---
 
+##### `addMillisBehindLatestAlarm`<sup>Optional</sup> <a name="addMillisBehindLatestAlarm" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringOptions.property.addMillisBehindLatestAlarm"></a>
+
+```typescript
+public readonly addMillisBehindLatestAlarm: {[ key: string ]: MaxIteratorAgeThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold">MaxIteratorAgeThreshold</a>}
+
+Alarms when the Kinesis source that is furthest behind exceeds the threshold (millisBehindLatest, Maximum).
+
+One alarm covers every Kinesis source of the application; no stream name or Id is needed.
+Missing data is treated as missing by default, since no data means no source is reporting.
+
+Each alarm (each severity, such as Warning and Critical) is one Metrics Insights alarm.
+CloudWatch allows at most 200 Metrics Insights alarms per account and Region, and this quota cannot be raised,
+so enabling two severities on more than 100 applications in one account fails at deploy.
+Metrics Insights alarms are priced per metric they read.
+The alarm must be in the same Region as the metrics.
+
+> [KinesisDataAnalyticsMetricFactory.metricMaxMillisBehindLatestMaxMs](KinesisDataAnalyticsMetricFactory.metricMaxMillisBehindLatestMaxMs)
+
+---
+
 ### KinesisDataAnalyticsMonitoringProps <a name="KinesisDataAnalyticsMonitoringProps" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringProps"></a>
 
 #### Initializer <a name="Initializer" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringProps.Initializer"></a>
@@ -29147,6 +29171,7 @@ const kinesisDataAnalyticsMonitoringProps: KinesisDataAnalyticsMonitoringProps =
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringProps.property.addDowntimeAlarm">addDowntimeAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxDowntimeThreshold">MaxDowntimeThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringProps.property.addFullRestartCountAlarm">addFullRestartCountAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.FullRestartCountThreshold">FullRestartCountThreshold</a>}</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringProps.property.addFullRestartRateAlarm">addFullRestartRateAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringProps.property.addMillisBehindLatestAlarm">addMillisBehindLatestAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold">MaxIteratorAgeThreshold</a>}</code> | Alarms when the Kinesis source that is furthest behind exceeds the threshold (millisBehindLatest, Maximum). |
 
 ---
 
@@ -29345,6 +29370,29 @@ public readonly addFullRestartRateAlarm: {[ key: string ]: ErrorRateThreshold};
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.ErrorRateThreshold">ErrorRateThreshold</a>}
+
+---
+
+##### `addMillisBehindLatestAlarm`<sup>Optional</sup> <a name="addMillisBehindLatestAlarm" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoringProps.property.addMillisBehindLatestAlarm"></a>
+
+```typescript
+public readonly addMillisBehindLatestAlarm: {[ key: string ]: MaxIteratorAgeThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold">MaxIteratorAgeThreshold</a>}
+
+Alarms when the Kinesis source that is furthest behind exceeds the threshold (millisBehindLatest, Maximum).
+
+One alarm covers every Kinesis source of the application; no stream name or Id is needed.
+Missing data is treated as missing by default, since no data means no source is reporting.
+
+Each alarm (each severity, such as Warning and Critical) is one Metrics Insights alarm.
+CloudWatch allows at most 200 Metrics Insights alarms per account and Region, and this quota cannot be raised,
+so enabling two severities on more than 100 applications in one account fails at deploy.
+Metrics Insights alarms are priced per metric they read.
+The alarm must be in the same Region as the metrics.
+
+> [KinesisDataAnalyticsMetricFactory.metricMaxMillisBehindLatestMaxMs](KinesisDataAnalyticsMetricFactory.metricMaxMillisBehindLatestMaxMs)
 
 ---
 
@@ -76270,6 +76318,7 @@ new KinesisDataAnalyticsAlarmFactory(alarmFactory: AlarmFactory)
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsAlarmFactory.addDowntimeAlarm">addDowntimeAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsAlarmFactory.addFullRestartAlarm">addFullRestartAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsAlarmFactory.addFullRestartRateAlarm">addFullRestartRateAlarm</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsAlarmFactory.addMillisBehindLatestAlarm">addMillisBehindLatestAlarm</a></code> | Each call creates one Metrics Insights alarm. |
 
 ---
 
@@ -76417,6 +76466,39 @@ public addFullRestartRateAlarm(metric: MathExpression | Metric, props: ErrorRate
 
 ---
 
+##### `addMillisBehindLatestAlarm` <a name="addMillisBehindLatestAlarm" id="cdk-monitoring-constructs.KinesisDataAnalyticsAlarmFactory.addMillisBehindLatestAlarm"></a>
+
+```typescript
+public addMillisBehindLatestAlarm(metric: MathExpression | Metric, props: MaxIteratorAgeThreshold, disambiguator?: string): AlarmWithAnnotation
+```
+
+Each call creates one Metrics Insights alarm.
+
+CloudWatch allows at most 200 per account and Region
+(not adjustable), and each severity counts once. Metrics Insights alarms are priced per metric they read.
+
+> [https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html)
+
+###### `metric`<sup>Required</sup> <a name="metric" id="cdk-monitoring-constructs.KinesisDataAnalyticsAlarmFactory.addMillisBehindLatestAlarm.parameter.metric"></a>
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+a Metrics Insights query, which cannot be combined with the sample count options.
+
+---
+
+###### `props`<sup>Required</sup> <a name="props" id="cdk-monitoring-constructs.KinesisDataAnalyticsAlarmFactory.addMillisBehindLatestAlarm.parameter.props"></a>
+
+- *Type:* <a href="#cdk-monitoring-constructs.MaxIteratorAgeThreshold">MaxIteratorAgeThreshold</a>
+
+---
+
+###### `disambiguator`<sup>Optional</sup> <a name="disambiguator" id="cdk-monitoring-constructs.KinesisDataAnalyticsAlarmFactory.addMillisBehindLatestAlarm.parameter.disambiguator"></a>
+
+- *Type:* string
+
+---
+
 
 
 
@@ -76465,6 +76547,8 @@ new KinesisDataAnalyticsMetricFactory(metricFactory: MetricFactory, props: Kines
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricKPUsCount">metricKPUsCount</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricLastCheckpointDurationMs">metricLastCheckpointDurationMs</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricLastCheckpointSizeBytes">metricLastCheckpointSizeBytes</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricMaxMillisBehindLatestMaxMs">metricMaxMillisBehindLatestMaxMs</a></code> | Kinesis source lag (millisBehindLatest) of the source that is furthest behind, as one time series. |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricMillisBehindLatestMaxMsPerSource">metricMillisBehindLatestMaxMsPerSource</a></code> | Kinesis source lag (millisBehindLatest, Maximum), one time series per source, labelled by its Id. |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricNumberOfFailedCheckpointsCount">metricNumberOfFailedCheckpointsCount</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricOldGenerationGCCount">metricOldGenerationGCCount</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricOldGenerationGCTimeMs">metricOldGenerationGCTimeMs</a></code> | *No description.* |
@@ -76531,6 +76615,43 @@ public metricLastCheckpointDurationMs(): MathExpression | Metric
 ```typescript
 public metricLastCheckpointSizeBytes(): MathExpression | Metric
 ```
+
+##### `metricMaxMillisBehindLatestMaxMs` <a name="metricMaxMillisBehindLatestMaxMs" id="cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricMaxMillisBehindLatestMaxMs"></a>
+
+```typescript
+public metricMaxMillisBehindLatestMaxMs(): MathExpression | Metric
+```
+
+Kinesis source lag (millisBehindLatest) of the source that is furthest behind, as one time series.
+
+This is a CloudWatch Metrics Insights query over every Id of this application,
+so sources added later are covered without a change. Only series with exactly the dimensions
+Application, Flow and Id are matched, which leaves out any per-shard series.
+When the metrics are in another account (for use in a CloudWatch monitoring account),
+the query is limited to that account.
+A Metrics Insights alarm reads only its own Region, so the alarm cannot be used for metrics in another Region.
+
+> [https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-alarms.html](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-alarms.html)
+
+##### `metricMillisBehindLatestMaxMsPerSource` <a name="metricMillisBehindLatestMaxMsPerSource" id="cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricMillisBehindLatestMaxMsPerSource"></a>
+
+```typescript
+public metricMillisBehindLatestMaxMsPerSource(): MathExpression
+```
+
+Kinesis source lag (millisBehindLatest, Maximum), one time series per source, labelled by its Id.
+
+Managed Service for Apache Flink publishes this series with the dimensions Application, Flow and Id,
+where Id identifies the source stream. The search matches every Id of this application,
+so the caller does not need to know how Managed Flink encodes the stream name.
+If the application's Kinesis connector does not publish millisBehindLatest, this widget is empty
+and the alarm has no data, which is treated as missing.
+A value of -1 means the source has not reported a value yet.
+
+This is a search expression, which can be graphed but not alarmed on;
+see {@link metricMaxMillisBehindLatestMaxMs} for the alarm metric.
+
+> [KinesisDataStreamConsumerMonitoring for the lag of an enhanced fan-out consumer as reported by Kinesis](KinesisDataStreamConsumerMonitoring for the lag of an enhanced fan-out consumer as reported by Kinesis)
 
 ##### `metricNumberOfFailedCheckpointsCount` <a name="metricNumberOfFailedCheckpointsCount" id="cdk-monitoring-constructs.KinesisDataAnalyticsMetricFactory.metricNumberOfFailedCheckpointsCount"></a>
 
@@ -76610,6 +76731,7 @@ new KinesisDataAnalyticsMonitoring(scope: MonitoringScope, props: KinesisDataAna
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createKPUWidget">createKPUWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createLastCheckpointDurationWidget">createLastCheckpointDurationWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createLastCheckpointSizeWidget">createLastCheckpointSizeWidget</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createMillisBehindLatestWidget">createMillisBehindLatestWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createNumberOfFailedCheckpointsWidget">createNumberOfFailedCheckpointsWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createResourceUtilizationWidget">createResourceUtilizationWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createTitleWidget">createTitleWidget</a></code> | *No description.* |
@@ -76840,6 +76962,24 @@ public createLastCheckpointSizeWidget(width: number, height: number): GraphWidge
 
 ---
 
+##### `createMillisBehindLatestWidget` <a name="createMillisBehindLatestWidget" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createMillisBehindLatestWidget"></a>
+
+```typescript
+public createMillisBehindLatestWidget(width: number, height: number): GraphWidget
+```
+
+###### `width`<sup>Required</sup> <a name="width" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createMillisBehindLatestWidget.parameter.width"></a>
+
+- *Type:* number
+
+---
+
+###### `height`<sup>Required</sup> <a name="height" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createMillisBehindLatestWidget.parameter.height"></a>
+
+- *Type:* number
+
+---
+
 ##### `createNumberOfFailedCheckpointsWidget` <a name="createNumberOfFailedCheckpointsWidget" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.createNumberOfFailedCheckpointsWidget"></a>
 
 ```typescript
@@ -76904,6 +77044,9 @@ public createTitleWidget(): MonitoringHeaderWidget
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.kpusCountMetric">kpusCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.lastCheckpointDurationMsMetric">lastCheckpointDurationMsMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.lastCheckpointSizeBytesMetric">lastCheckpointSizeBytesMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.maxMillisBehindLatestMetric">maxMillisBehindLatestMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.millisBehindLatestAnnotations">millisBehindLatestAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.millisBehindLatestPerSourceMetric">millisBehindLatestPerSourceMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.numberOfFailedCheckpointsCountMetric">numberOfFailedCheckpointsCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.oldGenerationGCCountMetric">oldGenerationGCCountMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.oldGenerationGCTimeMsMetric">oldGenerationGCTimeMsMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
@@ -77076,6 +77219,36 @@ public readonly lastCheckpointDurationMsMetric: MathExpression | Metric;
 
 ```typescript
 public readonly lastCheckpointSizeBytesMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `maxMillisBehindLatestMetric`<sup>Required</sup> <a name="maxMillisBehindLatestMetric" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.maxMillisBehindLatestMetric"></a>
+
+```typescript
+public readonly maxMillisBehindLatestMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+##### `millisBehindLatestAnnotations`<sup>Required</sup> <a name="millisBehindLatestAnnotations" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.millisBehindLatestAnnotations"></a>
+
+```typescript
+public readonly millisBehindLatestAnnotations: HorizontalAnnotation[];
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]
+
+---
+
+##### `millisBehindLatestPerSourceMetric`<sup>Required</sup> <a name="millisBehindLatestPerSourceMetric" id="cdk-monitoring-constructs.KinesisDataAnalyticsMonitoring.property.millisBehindLatestPerSourceMetric"></a>
+
+```typescript
+public readonly millisBehindLatestPerSourceMetric: MathExpression | Metric;
 ```
 
 - *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
