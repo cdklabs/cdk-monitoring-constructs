@@ -12,6 +12,7 @@ import {
   LambdaFunctionMetricFactory,
   LambdaFunctionMetricFactoryProps,
 } from "./LambdaFunctionMetricFactory";
+import { LatestPublishedVersion } from "./LambdaManagedInstances";
 import {
   AgeAlarmFactory,
   AlarmFactory,
@@ -24,6 +25,7 @@ import {
   ErrorCountThreshold,
   ErrorRateThreshold,
   ErrorType,
+  FullWidth,
   HalfWidth,
   HighTpsThreshold,
   LatencyAlarmFactory,
@@ -34,6 +36,7 @@ import {
   MaxAgeThreshold,
   MaxOffsetLagThreshold,
   MegabyteMillisecondAxisFromZero,
+  MetricStatistic,
   MetricWithAlarmSupport,
   MinUsageCountThreshold,
   Monitoring,
@@ -78,6 +81,33 @@ export interface LambdaFunctionMonitoringOptions extends BaseMonitoringProps {
    * @default - false
    */
   readonly isOffsetLag?: boolean;
+  /**
+   * Indicates that the Lambda function runs on Lambda Managed Instances.
+   * Adds the Throttle Reasons widget and, when a capacity provider name can be read from the function's `CfnFunction`
+   * and publishToLatestPublished is not the literal false, the Execution Environment Concurrency and Execution
+   * Environment Utilization widgets for the `$LATEST.PUBLISHED` version; validates the ability to use the six
+   * Managed Instances alarms. The capacity provider name is read from the function when the monitoring is created,
+   * so attach the function to its capacity provider before monitorLambdaFunction (monitorScope reads it at synthesis).
+   * A function on which no capacity provider name can be read gets the Throttle Reasons widget alone, and the two
+   * execution environment utilization alarm props throw on it. Without this flag the function's capacity provider
+   * configuration is not read and no throttle reason metric is requested; setting one of the six alarm props without
+   * it throws.
+   *
+   * Across accounts or Regions the capacity provider name follows CDK's rules for a reference to a resource in
+   * another environment: CDK refuses it across accounts, and across Regions unless the consuming stack sets
+   * crossRegionReferences, for a capacity provider without a physical name, and synthesis then fails with
+   * `Cannot use resource ... in a cross-environment fashion`. Give the capacity provider a `capacityProviderName`
+   * (or `PhysicalName.GENERATE_IF_NEEDED`) to monitor it from another environment.
+   *
+   * In monitorScope this flag and the six alarm props apply to every `lambda.Function` the aspect visits (it skips a
+   * Version, an Alias and an imported function). monitorScope does not skip a function that is also monitored
+   * directly, so a scope with both kinds of functions either turns the aspect's Lambda branch off
+   * (`lambda: { enabled: false }`) and monitors its functions directly, or calls monitorScope twice on two sub-scopes
+   * with the flag only on the one that holds the Managed Instances functions.
+   *
+   * @default - false
+   */
+  readonly isManagedInstances?: boolean;
 
   readonly addLatencyP50Alarm?: Record<
     string,
@@ -160,6 +190,42 @@ export interface LambdaFunctionMonitoringOptions extends BaseMonitoringProps {
 
   readonly addMaxOffsetLagAlarm?: Record<string, MaxOffsetLagThreshold>;
 
+  /**
+   * Alarms on invocations throttled because the execution environment concurrency limit was reached. Needs isManagedInstances true.
+   */
+  readonly addConcurrencyThrottlesCountAlarm?: Record<
+    string,
+    ErrorCountThreshold
+  >;
+  /**
+   * Alarms on invocations throttled because the execution environments ran out of CPU. Needs isManagedInstances true.
+   */
+  readonly addCpuThrottlesCountAlarm?: Record<string, ErrorCountThreshold>;
+  /**
+   * Alarms on invocations throttled because the execution environments ran out of memory. Needs isManagedInstances true.
+   */
+  readonly addMemoryThrottlesCountAlarm?: Record<string, ErrorCountThreshold>;
+  /**
+   * Alarms on invocations throttled because the execution environments ran out of disk. Needs isManagedInstances true.
+   */
+  readonly addDiskThrottlesCountAlarm?: Record<string, ErrorCountThreshold>;
+  /**
+   * Alarms on the Average CPU utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws.
+   * Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified.
+   */
+  readonly addExecutionEnvironmentCpuUtilizationAlarm?: Record<
+    string,
+    UsageThreshold
+  >;
+  /**
+   * Alarms on the Average memory utilization of the `$LATEST.PUBLISHED` execution environments. Each numbered version has its own series, which this alarm does not read. Passing a Version or an Alias as lambdaFunction does not add them; this prop then throws.
+   * Whether each execution environment reports its own datapoint, so that Average can hide one hot environment, is not verified.
+   */
+  readonly addExecutionEnvironmentMemoryUtilizationAlarm?: Record<
+    string,
+    UsageThreshold
+  >;
+
   // Enhanced CPU metrics that are all time-based and not percent based
   readonly addEnhancedMonitoringMaxCpuTotalTimeAlarm?: Record<
     string,
@@ -232,6 +298,8 @@ export class LambdaFunctionMonitoring extends Monitoring {
   readonly maxIteratorAgeAnnotations: HorizontalAnnotation[];
   readonly maxOffsetLagAnnotations: HorizontalAnnotation[];
   readonly initDurationAnnotations: HorizontalAnnotation[];
+  readonly throttleReasonAnnotations: HorizontalAnnotation[];
+  readonly executionEnvironmentUtilizationAnnotations: HorizontalAnnotation[];
 
   readonly tpsMetric: MetricWithAlarmSupport;
   readonly p50LatencyMetric: MetricWithAlarmSupport;
@@ -254,6 +322,19 @@ export class LambdaFunctionMonitoring extends Monitoring {
   readonly maxIteratorAgeMetric: MetricWithAlarmSupport;
   readonly isOffsetLag: boolean;
   readonly maxOffsetLagMetric: MetricWithAlarmSupport;
+
+  readonly isManagedInstances: boolean;
+  readonly hasExecutionEnvironmentMetrics: boolean;
+  readonly concurrencyThrottlesCountMetric?: MetricWithAlarmSupport;
+  readonly cpuThrottlesCountMetric?: MetricWithAlarmSupport;
+  readonly memoryThrottlesCountMetric?: MetricWithAlarmSupport;
+  readonly diskThrottlesCountMetric?: MetricWithAlarmSupport;
+  readonly executionEnvironmentConcurrencyMetric?: MetricWithAlarmSupport;
+  readonly executionEnvironmentConcurrencyLimitMetric?: MetricWithAlarmSupport;
+  readonly executionEnvironmentCpuUtilizationMetric?: MetricWithAlarmSupport;
+  readonly executionEnvironmentMaxCpuUtilizationMetric?: MetricWithAlarmSupport;
+  readonly executionEnvironmentMemoryUtilizationMetric?: MetricWithAlarmSupport;
+  readonly executionEnvironmentMaxMemoryUtilizationMetric?: MetricWithAlarmSupport;
 
   readonly lambdaInsightsEnabled: boolean;
   readonly enhancedMetricFactory?: LambdaFunctionEnhancedMetricFactory;
@@ -303,6 +384,8 @@ export class LambdaFunctionMonitoring extends Monitoring {
     this.maxIteratorAgeAnnotations = [];
     this.maxOffsetLagAnnotations = [];
     this.initDurationAnnotations = [];
+    this.throttleReasonAnnotations = [];
+    this.executionEnvironmentUtilizationAnnotations = [];
 
     this.metricFactory = new LambdaFunctionMetricFactory(
       scope.createMetricFactory(),
@@ -341,6 +424,39 @@ export class LambdaFunctionMonitoring extends Monitoring {
     this.isOffsetLag = props.isOffsetLag ?? false;
     this.maxOffsetLagMetric =
       this.metricFactory.metricMaxOffsetLagInNumberOfRecords();
+
+    this.isManagedInstances = props.isManagedInstances ?? false;
+    this.hasExecutionEnvironmentMetrics =
+      this.isManagedInstances &&
+      this.metricFactory.hasExecutionEnvironmentMetrics;
+    if (this.isManagedInstances) {
+      this.concurrencyThrottlesCountMetric =
+        this.metricFactory.metricConcurrencyThrottlesCount();
+      this.cpuThrottlesCountMetric =
+        this.metricFactory.metricCpuThrottlesCount();
+      this.memoryThrottlesCountMetric =
+        this.metricFactory.metricMemoryThrottlesCount();
+      this.diskThrottlesCountMetric =
+        this.metricFactory.metricDiskThrottlesCount();
+    }
+    if (this.hasExecutionEnvironmentMetrics) {
+      this.executionEnvironmentConcurrencyMetric =
+        this.metricFactory.metricExecutionEnvironmentConcurrency();
+      this.executionEnvironmentConcurrencyLimitMetric =
+        this.metricFactory.metricExecutionEnvironmentConcurrencyLimit();
+      this.executionEnvironmentCpuUtilizationMetric =
+        this.metricFactory.metricExecutionEnvironmentCpuUtilization();
+      this.executionEnvironmentMaxCpuUtilizationMetric =
+        this.metricFactory.metricExecutionEnvironmentCpuUtilization(
+          MetricStatistic.MAX,
+        );
+      this.executionEnvironmentMemoryUtilizationMetric =
+        this.metricFactory.metricExecutionEnvironmentMemoryUtilization();
+      this.executionEnvironmentMaxMemoryUtilizationMetric =
+        this.metricFactory.metricExecutionEnvironmentMemoryUtilization(
+          MetricStatistic.MAX,
+        );
+    }
 
     this.lambdaInsightsEnabled = props.lambdaInsightsEnabled ?? false;
     if (props.lambdaInsightsEnabled) {
@@ -673,6 +789,97 @@ export class LambdaFunctionMonitoring extends Monitoring {
       this.addAlarm(createdAlarm);
     }
 
+    const throttleReasonAlarmDefinitions = [
+      {
+        propName: "addConcurrencyThrottlesCountAlarm",
+        alarms: props.addConcurrencyThrottlesCountAlarm,
+        metric: this.concurrencyThrottlesCountMetric,
+        errorType: "ConcurrencyThrottles",
+      },
+      {
+        propName: "addCpuThrottlesCountAlarm",
+        alarms: props.addCpuThrottlesCountAlarm,
+        metric: this.cpuThrottlesCountMetric,
+        errorType: "CPUThrottles",
+      },
+      {
+        propName: "addMemoryThrottlesCountAlarm",
+        alarms: props.addMemoryThrottlesCountAlarm,
+        metric: this.memoryThrottlesCountMetric,
+        errorType: "MemoryThrottles",
+      },
+      {
+        propName: "addDiskThrottlesCountAlarm",
+        alarms: props.addDiskThrottlesCountAlarm,
+        metric: this.diskThrottlesCountMetric,
+        errorType: "DiskThrottles",
+      },
+    ];
+    for (const {
+      propName,
+      alarms,
+      metric,
+      errorType,
+    } of throttleReasonAlarmDefinitions) {
+      for (const disambiguator in alarms) {
+        this.requireManagedInstances(propName);
+
+        const createdAlarm = this.errorAlarmFactory.addErrorCountAlarm(
+          /* eslint-disable @typescript-eslint/no-non-null-assertion */
+          metric!,
+          /* eslint-enable @typescript-eslint/no-non-null-assertion */
+          errorType,
+          alarms[disambiguator],
+          disambiguator,
+        );
+        this.throttleReasonAnnotations.push(createdAlarm.annotation);
+        this.addAlarm(createdAlarm);
+      }
+    }
+    for (const disambiguator in props.addExecutionEnvironmentCpuUtilizationAlarm) {
+      this.requireExecutionEnvironmentMetrics(
+        "addExecutionEnvironmentCpuUtilizationAlarm",
+      );
+
+      const alarmProps =
+        props.addExecutionEnvironmentCpuUtilizationAlarm[disambiguator];
+      const createdAlarm = this.usageAlarmFactory.addMaxCpuUsagePercentAlarm(
+        /* eslint-disable @typescript-eslint/no-non-null-assertion */
+        this.executionEnvironmentCpuUtilizationMetric!,
+        /* eslint-enable @typescript-eslint/no-non-null-assertion */
+        alarmProps,
+        disambiguator,
+        UsageType.AVERAGE,
+        "ExecutionEnvironment",
+      );
+      this.executionEnvironmentUtilizationAnnotations.push(
+        createdAlarm.annotation,
+      );
+      this.addAlarm(createdAlarm);
+    }
+    for (const disambiguator in props.addExecutionEnvironmentMemoryUtilizationAlarm) {
+      this.requireExecutionEnvironmentMetrics(
+        "addExecutionEnvironmentMemoryUtilizationAlarm",
+      );
+
+      const alarmProps =
+        props.addExecutionEnvironmentMemoryUtilizationAlarm[disambiguator];
+      // the suffix keeps the name apart from the Lambda Insights memory alarm
+      const createdAlarm = this.usageAlarmFactory.addMemoryUsagePercentAlarm(
+        /* eslint-disable @typescript-eslint/no-non-null-assertion */
+        this.executionEnvironmentMemoryUtilizationMetric!,
+        /* eslint-enable @typescript-eslint/no-non-null-assertion */
+        alarmProps,
+        UsageType.AVERAGE,
+        disambiguator,
+        "ExecutionEnvironment",
+      );
+      this.executionEnvironmentUtilizationAnnotations.push(
+        createdAlarm.annotation,
+      );
+      this.addAlarm(createdAlarm);
+    }
+
     props.useCreatedAlarms?.consume(this.createdAlarms());
   }
 
@@ -750,6 +957,31 @@ export class LambdaFunctionMonitoring extends Monitoring {
       );
     }
     widgets.push(secondRow);
+
+    if (this.hasExecutionEnvironmentMetrics) {
+      widgets.push(
+        new Row(
+          this.createThrottleReasonsWidget(
+            ThirdWidth,
+            DefaultGraphWidgetHeight,
+          ),
+          this.createExecutionEnvironmentConcurrencyWidget(
+            ThirdWidth,
+            DefaultGraphWidgetHeight,
+          ),
+          this.createExecutionEnvironmentUtilizationWidget(
+            ThirdWidth,
+            DefaultGraphWidgetHeight,
+          ),
+        ),
+      );
+    } else if (this.isManagedInstances) {
+      widgets.push(
+        new Row(
+          this.createThrottleReasonsWidget(FullWidth, DefaultGraphWidgetHeight),
+        ),
+      );
+    }
 
     if (this.lambdaInsightsEnabled) {
       widgets.push(
@@ -885,6 +1117,57 @@ export class LambdaFunctionMonitoring extends Monitoring {
     });
   }
 
+  createThrottleReasonsWidget(width: number, height: number) {
+    return new GraphWidget({
+      width,
+      height,
+      title: "Throttle Reasons",
+      left: [
+        /* eslint-disable @typescript-eslint/no-non-null-assertion */
+        this.concurrencyThrottlesCountMetric!,
+        this.cpuThrottlesCountMetric!,
+        this.memoryThrottlesCountMetric!,
+        this.diskThrottlesCountMetric!,
+        /* eslint-enable @typescript-eslint/no-non-null-assertion */
+      ],
+      leftYAxis: CountAxisFromZero,
+      leftAnnotations: this.throttleReasonAnnotations,
+    });
+  }
+
+  createExecutionEnvironmentConcurrencyWidget(width: number, height: number) {
+    return new GraphWidget({
+      width,
+      height,
+      title: `Execution Environment Concurrency (${LatestPublishedVersion})`,
+      left: [
+        /* eslint-disable @typescript-eslint/no-non-null-assertion */
+        this.executionEnvironmentConcurrencyMetric!,
+        this.executionEnvironmentConcurrencyLimitMetric!,
+        /* eslint-enable @typescript-eslint/no-non-null-assertion */
+      ],
+      leftYAxis: CountAxisFromZero,
+    });
+  }
+
+  createExecutionEnvironmentUtilizationWidget(width: number, height: number) {
+    return new GraphWidget({
+      width,
+      height,
+      title: `Execution Environment Utilization (${LatestPublishedVersion})`,
+      left: [
+        /* eslint-disable @typescript-eslint/no-non-null-assertion */
+        this.executionEnvironmentCpuUtilizationMetric!,
+        this.executionEnvironmentMaxCpuUtilizationMetric!,
+        this.executionEnvironmentMemoryUtilizationMetric!,
+        this.executionEnvironmentMaxMemoryUtilizationMetric!,
+        /* eslint-enable @typescript-eslint/no-non-null-assertion */
+      ],
+      leftYAxis: PercentageAxisFromZeroToHundred,
+      leftAnnotations: this.executionEnvironmentUtilizationAnnotations,
+    });
+  }
+
   createLambdaInsightsCpuWidget(width: number, height: number) {
     return new GraphWidget({
       width,
@@ -946,6 +1229,23 @@ export class LambdaFunctionMonitoring extends Monitoring {
       /* eslint-enable @typescript-eslint/no-non-null-assertion */
       leftYAxis: MegabyteMillisecondAxisFromZero,
     });
+  }
+
+  private requireManagedInstances(propName: string) {
+    if (!this.isManagedInstances) {
+      throw new Error(
+        `${propName} is not applicable if isManagedInstances is not true`,
+      );
+    }
+  }
+
+  private requireExecutionEnvironmentMetrics(propName: string) {
+    this.requireManagedInstances(propName);
+    if (!this.hasExecutionEnvironmentMetrics) {
+      throw new Error(
+        `${propName} needs the execution environment metrics of the ${LatestPublishedVersion} version: no capacity provider name could be read from the function when the monitoring was created, or publishToLatestPublished is false on it. Pass the lambda.Function that is attached to the capacity provider; a Version, an Alias or an imported function carries no capacity provider configuration that can be read.`,
+      );
+    }
   }
 
   private resolveFunctionName(lambdaFunction: IFunction): string | undefined {

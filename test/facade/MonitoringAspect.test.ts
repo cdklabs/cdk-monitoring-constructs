@@ -440,6 +440,62 @@ describe("MonitoringAspect", () => {
     expect(Template.fromStack(stack)).toMatchSnapshot();
   });
 
+  function monitorPlainAndManagedInstancesFunctions(
+    props: MonitoringAspectProps,
+  ) {
+    const stack = new Stack();
+    const facade = createDummyMonitoringFacade(stack);
+
+    const functionProps: lambda.FunctionProps = {
+      code: lambda.Code.fromInline("lambda"),
+      handler: "index.handler",
+      runtime: lambda.Runtime.NODEJS_LATEST,
+    };
+    new lambda.Function(stack, "PlainFunction", functionProps);
+    const managedInstancesFunction = new lambda.Function(
+      stack,
+      "ManagedInstancesFunction",
+      functionProps,
+    );
+    new lambda.CapacityProvider(stack, "CapacityProvider", {
+      subnets: [
+        ec2.Subnet.fromSubnetId(stack, "Subnet", "subnet-0123456789abcdef0"),
+      ],
+      securityGroups: [
+        ec2.SecurityGroup.fromSecurityGroupId(
+          stack,
+          "Sg",
+          "sg-0123456789abcdef0",
+        ),
+      ],
+    }).addFunction(managedInstancesFunction);
+
+    facade.monitorScope(stack, props);
+
+    const template = JSON.stringify(Template.fromStack(stack).toJSON());
+    return (text: string) => template.split(text).length - 1;
+  }
+
+  test("Lambda, isManagedInstances in the aspect props applies to every function in the scope", () => {
+    const countOf = monitorPlainAndManagedInstancesFunctions({
+      ...defaultAspectProps,
+      lambda: { props: { isManagedInstances: true } },
+    });
+
+    expect(countOf("Throttle Reasons")).toBe(2);
+    // the metric and its limit, for the attached function only
+    expect(countOf("ExecutionEnvironmentConcurrency")).toBe(2);
+    // both functions keep the series
+    expect(countOf("ConcurrentExecutions")).toBe(2);
+  });
+
+  test("Lambda, without isManagedInstances no function gets the managed instances widgets", () => {
+    const countOf =
+      monitorPlainAndManagedInstancesFunctions(defaultAspectProps);
+
+    expect(countOf("Throttle Reasons")).toBe(0);
+  });
+
   test("OpenSearch", () => {
     // GIVEN
     const stack = new Stack();

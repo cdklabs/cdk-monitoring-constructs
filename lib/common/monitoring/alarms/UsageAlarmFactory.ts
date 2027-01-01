@@ -191,11 +191,15 @@ export class UsageAlarmFactory {
     props: UsageThreshold,
     usageType: UsageType,
     disambiguator?: string,
+    additionalAlarmNameSuffix?: string,
   ) {
-    const alarmNameSuffix: string =
-      usageType === UsageType.MAX
-        ? "Memory-Usage"
-        : `${usageType}-Memory-Usage`;
+    const alarmNameSuffix: string = [
+      usageType === UsageType.MAX ? undefined : usageType,
+      "Memory-Usage",
+      additionalAlarmNameSuffix,
+    ]
+      .filter((i) => i !== undefined)
+      .join("-");
     return this.alarmFactory.addAlarm(percentMetric, {
       treatMissingData:
         props.treatMissingDataOverride ?? TreatMissingData.MISSING,

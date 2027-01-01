@@ -1,6 +1,10 @@
 import { IFunction } from "aws-cdk-lib/aws-lambda";
 
 import {
+  ManagedInstancesDimensions,
+  resolveExecutionEnvironmentDimensions,
+} from "./LambdaManagedInstances";
+import {
   BaseMetricFactory,
   BaseMetricFactoryProps,
   LatencyType,
@@ -10,6 +14,8 @@ import {
   getLatencyTypeLabel,
   getLatencyTypeStatistic,
 } from "../../common";
+
+const LambdaNamespace = "AWS/Lambda";
 
 export interface LambdaFunctionMetricFactoryProps
   extends BaseMetricFactoryProps {
@@ -37,6 +43,8 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
   protected readonly lambdaFunction: IFunction;
   protected readonly fillTpsWithZeroes: boolean;
   protected readonly rateComputationMethod: RateComputationMethod;
+  private executionEnvironmentDimensionsRead = false;
+  private executionEnvironmentDimensionsValue?: ManagedInstancesDimensions;
 
   constructor(
     metricFactory: MetricFactory,
@@ -48,6 +56,25 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
     this.fillTpsWithZeroes = props.fillTpsWithZeroes ?? true;
     this.rateComputationMethod =
       props.rateComputationMethod ?? RateComputationMethod.AVERAGE;
+  }
+
+  /**
+   * True when a capacity provider name can be read from the function's CfnFunction and publishToLatestPublished is not the literal false.
+   * The function is read on first use, never when the metric factory is created.
+   */
+  get hasExecutionEnvironmentMetrics(): boolean {
+    return this.executionEnvironmentDimensions !== undefined;
+  }
+
+  private get executionEnvironmentDimensions():
+    | ManagedInstancesDimensions
+    | undefined {
+    if (!this.executionEnvironmentDimensionsRead) {
+      this.executionEnvironmentDimensionsValue =
+        resolveExecutionEnvironmentDimensions(this.lambdaFunction);
+      this.executionEnvironmentDimensionsRead = true;
+    }
+    return this.executionEnvironmentDimensionsValue;
   }
 
   /**
@@ -197,6 +224,137 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
         region: this.region,
         account: this.account,
       }),
+    );
+  }
+
+  /**
+   * Invocations throttled because the execution environment concurrency limit was reached. Emitted for functions on Managed Instances.
+   */
+  metricConcurrencyThrottlesCount() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("ConcurrencyThrottles", {
+        statistic: MetricStatistic.SUM,
+        label: "Concurrency Throttles",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
+
+  /**
+   * Invocations throttled because the execution environments ran out of CPU. Emitted for functions on Managed Instances.
+   */
+  metricCpuThrottlesCount() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("CPUThrottles", {
+        statistic: MetricStatistic.SUM,
+        label: "CPU Throttles",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
+
+  /**
+   * Invocations throttled because the execution environments ran out of memory. Emitted for functions on Managed Instances.
+   */
+  metricMemoryThrottlesCount() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("MemoryThrottles", {
+        statistic: MetricStatistic.SUM,
+        label: "Memory Throttles",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
+
+  /**
+   * Invocations throttled because the execution environments ran out of disk. Emitted for functions on Managed Instances.
+   */
+  metricDiskThrottlesCount() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("DiskThrottles", {
+        statistic: MetricStatistic.SUM,
+        label: "Disk Throttles",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
+
+  /**
+   * Maximum concurrency over a 1-minute sample period of the function's execution environments on Managed Instances.
+   * Throws when no capacity provider name can be read from the function or publishToLatestPublished is false on it.
+   */
+  metricExecutionEnvironmentConcurrency() {
+    return this.executionEnvironmentMetric(
+      "ExecutionEnvironmentConcurrency",
+      MetricStatistic.MAX,
+      "Concurrency",
+    );
+  }
+
+  /**
+   * Maximum concurrency limit per execution environment, as Lambda reports it.
+   * Throws when no capacity provider name can be read from the function or publishToLatestPublished is false on it.
+   */
+  metricExecutionEnvironmentConcurrencyLimit() {
+    return this.executionEnvironmentMetric(
+      "ExecutionEnvironmentConcurrencyLimit",
+      MetricStatistic.MAX,
+      "Concurrency Limit",
+    );
+  }
+
+  /**
+   * CPU utilization, in percent, of the execution environments on Managed Instances.
+   * Throws when no capacity provider name can be read from the function or publishToLatestPublished is false on it.
+   */
+  metricExecutionEnvironmentCpuUtilization(
+    statistic: MetricStatistic = MetricStatistic.AVERAGE,
+  ) {
+    return this.executionEnvironmentMetric(
+      "ExecutionEnvironmentCPUUtilization",
+      statistic,
+      `CPU Utilization (${statistic})`,
+    );
+  }
+
+  /**
+   * Memory utilization, in percent, of the execution environments on Managed Instances.
+   * Throws when no capacity provider name can be read from the function or publishToLatestPublished is false on it.
+   */
+  metricExecutionEnvironmentMemoryUtilization(
+    statistic: MetricStatistic = MetricStatistic.AVERAGE,
+  ) {
+    return this.executionEnvironmentMetric(
+      "ExecutionEnvironmentMemoryUtilization",
+      statistic,
+      `Memory Utilization (${statistic})`,
+    );
+  }
+
+  private executionEnvironmentMetric(
+    metricName: string,
+    statistic: MetricStatistic,
+    label: string,
+  ) {
+    if (!this.executionEnvironmentDimensions) {
+      throw new Error(
+        "Execution environment metrics need a capacity provider name that can be read from the function's CfnFunction, and publishToLatestPublished not set to false",
+      );
+    }
+    return this.metricFactory.createMetric(
+      metricName,
+      statistic,
+      label,
+      { ...this.executionEnvironmentDimensions },
+      undefined,
+      LambdaNamespace,
+      undefined,
+      this.region,
+      this.account,
     );
   }
 }
