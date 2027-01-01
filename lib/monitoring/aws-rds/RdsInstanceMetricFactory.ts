@@ -75,7 +75,7 @@ export class RdsInstanceMetricFactory extends BaseMetricFactory {
     return this.metricFactory.adaptMetric(
       this.instance.metricFreeableMemory({
         statistic: MetricStatistic.AVERAGE,
-        label: "FreeStorageSpace: Average",
+        label: "FreeableMemory: Average",
         region: this.region,
         account: this.account,
       }),
