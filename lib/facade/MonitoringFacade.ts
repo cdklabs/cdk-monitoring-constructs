@@ -37,6 +37,8 @@ import {
   ApiGatewayMonitoringProps,
   ApiGatewayV2HttpApiMonitoring,
   ApiGatewayV2HttpApiMonitoringProps,
+  ApplicationLoadBalancerMonitoring,
+  ApplicationLoadBalancerMonitoringProps,
   AppSyncMonitoring,
   AppSyncMonitoringProps,
   AuroraClusterMonitoring,
@@ -786,6 +788,14 @@ export class MonitoringFacade extends MonitoringScope {
 
   monitorLambdaFunction(props: LambdaFunctionMonitoringProps): this {
     const segment = new LambdaFunctionMonitoring(this, props);
+    this.addSegment(segment, props);
+    return this;
+  }
+
+  monitorApplicationLoadBalancer(
+    props: ApplicationLoadBalancerMonitoringProps,
+  ): this {
+    const segment = new ApplicationLoadBalancerMonitoring(this, props);
     this.addSegment(segment, props);
     return this;
   }
