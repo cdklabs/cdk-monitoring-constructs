@@ -33537,6 +33537,73 @@ Threshold for the number of logs to alarm on.
 
 ---
 
+### LogMetricFilterProps <a name="LogMetricFilterProps" id="cdk-monitoring-constructs.LogMetricFilterProps"></a>
+
+#### Initializer <a name="Initializer" id="cdk-monitoring-constructs.LogMetricFilterProps.Initializer"></a>
+
+```typescript
+import { LogMetricFilterProps } from 'cdk-monitoring-constructs'
+
+const logMetricFilterProps: LogMetricFilterProps = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#cdk-monitoring-constructs.LogMetricFilterProps.property.filterPattern">filterPattern</a></code> | <code>aws-cdk-lib.aws_logs.IFilterPattern</code> | Filter pattern of the metric filter. |
+| <code><a href="#cdk-monitoring-constructs.LogMetricFilterProps.property.metricName">metricName</a></code> | <code>string</code> | Name of the metric that the metric filter publishes. |
+| <code><a href="#cdk-monitoring-constructs.LogMetricFilterProps.property.namespace">namespace</a></code> | <code>string</code> | Namespace of the metric that the metric filter publishes. |
+
+---
+
+##### `filterPattern`<sup>Required</sup> <a name="filterPattern" id="cdk-monitoring-constructs.LogMetricFilterProps.property.filterPattern"></a>
+
+```typescript
+public readonly filterPattern: IFilterPattern;
+```
+
+- *Type:* aws-cdk-lib.aws_logs.IFilterPattern
+
+Filter pattern of the metric filter.
+
+Create it with `FilterPattern`, for example `FilterPattern.anyTerm("ERROR", "FATAL")`,
+or `FilterPattern.literal()` for a raw metric filter pattern.
+This is not the syntax of `pattern` of the log monitoring, which is a Logs Insights regular expression.
+
+> [https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html)
+
+---
+
+##### `metricName`<sup>Required</sup> <a name="metricName" id="cdk-monitoring-constructs.LogMetricFilterProps.property.metricName"></a>
+
+```typescript
+public readonly metricName: string;
+```
+
+- *Type:* string
+
+Name of the metric that the metric filter publishes.
+
+The metric has no dimensions, so `namespace` and `metricName` are its whole identity.
+Two metric filters with the same namespace and metric name in one account and Region add into
+one metric, also across stacks, so give each stage its own name.
+
+---
+
+##### `namespace`<sup>Optional</sup> <a name="namespace" id="cdk-monitoring-constructs.LogMetricFilterProps.property.namespace"></a>
+
+```typescript
+public readonly namespace: string;
+```
+
+- *Type:* string
+- *Default:* the metric factory default namespace (fails if neither is set)
+
+Namespace of the metric that the metric filter publishes.
+
+---
+
 ### LogMonitoringProps <a name="LogMonitoringProps" id="cdk-monitoring-constructs.LogMonitoringProps"></a>
 
 #### Initializer <a name="Initializer" id="cdk-monitoring-constructs.LogMonitoringProps.Initializer"></a>
@@ -33561,10 +33628,12 @@ const logMonitoringProps: LogMonitoringProps = { ... }
 | <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.addToSummaryDashboard">addToSummaryDashboard</a></code> | <code>boolean</code> | Flag indicating if the widgets should be added to summary dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.useCreatedAlarms">useCreatedAlarms</a></code> | <code><a href="#cdk-monitoring-constructs.IAlarmConsumer">IAlarmConsumer</a></code> | Calls provided function to process all alarms created. |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.logGroupName">logGroupName</a></code> | <code>string</code> | Name of the log group to monitor. |
-| <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.addMaxIncomingLogsAlarm">addMaxIncomingLogsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxUsageCountThreshold">MaxUsageCountThreshold</a>}</code> | *No description.* |
-| <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.addMinIncomingLogsAlarm">addMinIncomingLogsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MinUsageCountThreshold">MinUsageCountThreshold</a>}</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.addMaxIncomingLogsAlarm">addMaxIncomingLogsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxUsageCountThreshold">MaxUsageCountThreshold</a>}</code> | Alarms on `IncomingLogEvents`, which counts all events in the log group regardless of `pattern`. |
+| <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.addMaxMatchedLogsAlarm">addMaxMatchedLogsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MaxUsageCountThreshold">MaxUsageCountThreshold</a>}</code> | Alarms on the number of log events per period that match the metric filter. |
+| <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.addMinIncomingLogsAlarm">addMinIncomingLogsAlarm</a></code> | <code>{[ key: string ]: <a href="#cdk-monitoring-constructs.MinUsageCountThreshold">MinUsageCountThreshold</a>}</code> | Alarms on `IncomingLogEvents`, which counts all events in the log group regardless of `pattern`. |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.filterExpressions">filterExpressions</a></code> | <code>string[]</code> | Filter expressions to add. |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.limit">limit</a></code> | <code>number</code> | Maximum number of log messages to search for. |
+| <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.metricFilter">metricFilter</a></code> | <code><a href="#cdk-monitoring-constructs.LogMetricFilterProps">LogMetricFilterProps</a></code> | Creates a metric filter on the log group that counts the log events matching its filter pattern. |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.pattern">pattern</a></code> | <code>string</code> | Pattern to filter `@message` field, e.g. "ERROR". |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoringProps.property.title">title</a></code> | <code>string</code> | Widget title. |
 
@@ -33718,6 +33787,24 @@ public readonly addMaxIncomingLogsAlarm: {[ key: string ]: MaxUsageCountThreshol
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.MaxUsageCountThreshold">MaxUsageCountThreshold</a>}
 
+Alarms on `IncomingLogEvents`, which counts all events in the log group regardless of `pattern`.
+
+To alarm on matching log events, use `metricFilter` and `addMaxMatchedLogsAlarm`.
+
+---
+
+##### `addMaxMatchedLogsAlarm`<sup>Optional</sup> <a name="addMaxMatchedLogsAlarm" id="cdk-monitoring-constructs.LogMonitoringProps.property.addMaxMatchedLogsAlarm"></a>
+
+```typescript
+public readonly addMaxMatchedLogsAlarm: {[ key: string ]: MaxUsageCountThreshold};
+```
+
+- *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.MaxUsageCountThreshold">MaxUsageCountThreshold</a>}
+
+Alarms on the number of log events per period that match the metric filter.
+
+Requires `metricFilter`.
+
 ---
 
 ##### `addMinIncomingLogsAlarm`<sup>Optional</sup> <a name="addMinIncomingLogsAlarm" id="cdk-monitoring-constructs.LogMonitoringProps.property.addMinIncomingLogsAlarm"></a>
@@ -33727,6 +33814,10 @@ public readonly addMinIncomingLogsAlarm: {[ key: string ]: MinUsageCountThreshol
 ```
 
 - *Type:* {[ key: string ]: <a href="#cdk-monitoring-constructs.MinUsageCountThreshold">MinUsageCountThreshold</a>}
+
+Alarms on `IncomingLogEvents`, which counts all events in the log group regardless of `pattern`.
+
+To alarm on matching log events, use `metricFilter` and `addMaxMatchedLogsAlarm`.
 
 ---
 
@@ -33766,6 +33857,26 @@ Maximum number of log messages to search for.
 
 ---
 
+##### `metricFilter`<sup>Optional</sup> <a name="metricFilter" id="cdk-monitoring-constructs.LogMonitoringProps.property.metricFilter"></a>
+
+```typescript
+public readonly metricFilter: LogMetricFilterProps;
+```
+
+- *Type:* <a href="#cdk-monitoring-constructs.LogMetricFilterProps">LogMetricFilterProps</a>
+- *Default:* no metric filter is created
+
+Creates a metric filter on the log group that counts the log events matching its filter pattern.
+
+The count (metric value 1, default value 0, statistic SUM) is shown on the dashboard.
+The metric filter is created in the stack of the monitoring scope, so the log group must exist
+in the account and region of that stack when the stack deploys. A log group that a service
+creates on first use, such as the log group of a Lambda function on its first invocation, may
+not exist yet: create the log group in CDK and pass `logGroupName` from that construct.
+A `region` or `account` that is known to differ from that stack is rejected.
+
+---
+
 ##### `pattern`<sup>Optional</sup> <a name="pattern" id="cdk-monitoring-constructs.LogMonitoringProps.property.pattern"></a>
 
 ```typescript
@@ -33775,6 +33886,8 @@ public readonly pattern: string;
 - *Type:* string
 
 Pattern to filter `@message` field, e.g. "ERROR".
+
+It only filters the Logs Insights query shown on the dashboard.
 
 ---
 
@@ -68548,6 +68661,7 @@ new CloudWatchLogsMetricFactory(metricFactory: MetricFactory, props: CloudWatchL
 | **Name** | **Description** |
 | --- | --- |
 | <code><a href="#cdk-monitoring-constructs.CloudWatchLogsMetricFactory.metricIncomingLogEvents">metricIncomingLogEvents</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.CloudWatchLogsMetricFactory.metricMatchedLogEvents">metricMatchedLogEvents</a></code> | *No description.* |
 
 ---
 
@@ -68556,6 +68670,24 @@ new CloudWatchLogsMetricFactory(metricFactory: MetricFactory, props: CloudWatchL
 ```typescript
 public metricIncomingLogEvents(): MathExpression | Metric
 ```
+
+##### `metricMatchedLogEvents` <a name="metricMatchedLogEvents" id="cdk-monitoring-constructs.CloudWatchLogsMetricFactory.metricMatchedLogEvents"></a>
+
+```typescript
+public metricMatchedLogEvents(namespace: string, metricName: string): MathExpression | Metric
+```
+
+###### `namespace`<sup>Required</sup> <a name="namespace" id="cdk-monitoring-constructs.CloudWatchLogsMetricFactory.metricMatchedLogEvents.parameter.namespace"></a>
+
+- *Type:* string
+
+---
+
+###### `metricName`<sup>Required</sup> <a name="metricName" id="cdk-monitoring-constructs.CloudWatchLogsMetricFactory.metricMatchedLogEvents.parameter.metricName"></a>
+
+- *Type:* string
+
+---
 
 
 
@@ -80576,6 +80708,7 @@ new LogMonitoring(scope: MonitoringScope, props: LogMonitoringProps)
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.widgets">widgets</a></code> | Returns widgets to be placed on the main dashboard. |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.widgetsForDashboard">widgetsForDashboard</a></code> | Returns widgets for the requested dashboard type. |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.createIncomingLogsWidget">createIncomingLogsWidget</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LogMonitoring.createMatchedLogsWidget">createMatchedLogsWidget</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.createTitleWidget">createTitleWidget</a></code> | *No description.* |
 
 ---
@@ -80696,6 +80829,24 @@ public createIncomingLogsWidget(width: number, height: number): GraphWidget
 
 ---
 
+##### `createMatchedLogsWidget` <a name="createMatchedLogsWidget" id="cdk-monitoring-constructs.LogMonitoring.createMatchedLogsWidget"></a>
+
+```typescript
+public createMatchedLogsWidget(width: number, height: number): GraphWidget
+```
+
+###### `width`<sup>Required</sup> <a name="width" id="cdk-monitoring-constructs.LogMonitoring.createMatchedLogsWidget.parameter.width"></a>
+
+- *Type:* number
+
+---
+
+###### `height`<sup>Required</sup> <a name="height" id="cdk-monitoring-constructs.LogMonitoring.createMatchedLogsWidget.parameter.height"></a>
+
+- *Type:* number
+
+---
+
 ##### `createTitleWidget` <a name="createTitleWidget" id="cdk-monitoring-constructs.LogMonitoring.createTitleWidget"></a>
 
 ```typescript
@@ -80711,10 +80862,12 @@ public createTitleWidget(): MonitoringHeaderWidget
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.incomingLogEventsMetric">incomingLogEventsMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.limit">limit</a></code> | <code>number</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.logGroupName">logGroupName</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.matchedLogsAnnotations">matchedLogsAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.usageAlarmFactory">usageAlarmFactory</a></code> | <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory">UsageAlarmFactory</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.usageAnnotations">usageAnnotations</a></code> | <code>aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.filterExpressions">filterExpressions</a></code> | <code>string[]</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.logGroupUrl">logGroupUrl</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.matchedLogEventsMetric">matchedLogEventsMetric</a></code> | <code>aws-cdk-lib.aws_cloudwatch.MathExpression \| aws-cdk-lib.aws_cloudwatch.Metric</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.pattern">pattern</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.LogMonitoring.property.title">title</a></code> | <code>string</code> | *No description.* |
 
@@ -80760,6 +80913,16 @@ public readonly logGroupName: string;
 
 ---
 
+##### `matchedLogsAnnotations`<sup>Required</sup> <a name="matchedLogsAnnotations" id="cdk-monitoring-constructs.LogMonitoring.property.matchedLogsAnnotations"></a>
+
+```typescript
+public readonly matchedLogsAnnotations: HorizontalAnnotation[];
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.HorizontalAnnotation[]
+
+---
+
 ##### `usageAlarmFactory`<sup>Required</sup> <a name="usageAlarmFactory" id="cdk-monitoring-constructs.LogMonitoring.property.usageAlarmFactory"></a>
 
 ```typescript
@@ -80797,6 +80960,16 @@ public readonly logGroupUrl: string;
 ```
 
 - *Type:* string
+
+---
+
+##### `matchedLogEventsMetric`<sup>Optional</sup> <a name="matchedLogEventsMetric" id="cdk-monitoring-constructs.LogMonitoring.property.matchedLogEventsMetric"></a>
+
+```typescript
+public readonly matchedLogEventsMetric: MathExpression | Metric;
+```
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
 
 ---
 
@@ -91972,6 +92145,7 @@ new UsageAlarmFactory(alarmFactory: AlarmFactory)
 | <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory.addMaxHeapMemoryAfterGCUsagePercentAlarm">addMaxHeapMemoryAfterGCUsagePercentAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory.addMaxMasterCpuUsagePercentAlarm">addMaxMasterCpuUsagePercentAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory.addMaxMasterMemoryUsagePercentAlarm">addMaxMasterMemoryUsagePercentAlarm</a></code> | *No description.* |
+| <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory.addMaxMatchedLogsCountAlarm">addMaxMatchedLogsCountAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory.addMaxMemoryUsagePercentAlarm">addMaxMemoryUsagePercentAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory.addMaxReadIOPSAlarm">addMaxReadIOPSAlarm</a></code> | *No description.* |
 | <code><a href="#cdk-monitoring-constructs.UsageAlarmFactory.addMaxThreadCountUsageAlarm">addMaxThreadCountUsageAlarm</a></code> | *No description.* |
@@ -92158,6 +92332,30 @@ public addMaxMasterMemoryUsagePercentAlarm(percentMetric: MathExpression | Metri
 ---
 
 ###### `disambiguator`<sup>Optional</sup> <a name="disambiguator" id="cdk-monitoring-constructs.UsageAlarmFactory.addMaxMasterMemoryUsagePercentAlarm.parameter.disambiguator"></a>
+
+- *Type:* string
+
+---
+
+##### `addMaxMatchedLogsCountAlarm` <a name="addMaxMatchedLogsCountAlarm" id="cdk-monitoring-constructs.UsageAlarmFactory.addMaxMatchedLogsCountAlarm"></a>
+
+```typescript
+public addMaxMatchedLogsCountAlarm(metric: MathExpression | Metric, props: MaxUsageCountThreshold, disambiguator?: string): AlarmWithAnnotation
+```
+
+###### `metric`<sup>Required</sup> <a name="metric" id="cdk-monitoring-constructs.UsageAlarmFactory.addMaxMatchedLogsCountAlarm.parameter.metric"></a>
+
+- *Type:* aws-cdk-lib.aws_cloudwatch.MathExpression | aws-cdk-lib.aws_cloudwatch.Metric
+
+---
+
+###### `props`<sup>Required</sup> <a name="props" id="cdk-monitoring-constructs.UsageAlarmFactory.addMaxMatchedLogsCountAlarm.parameter.props"></a>
+
+- *Type:* <a href="#cdk-monitoring-constructs.MaxUsageCountThreshold">MaxUsageCountThreshold</a>
+
+---
+
+###### `disambiguator`<sup>Optional</sup> <a name="disambiguator" id="cdk-monitoring-constructs.UsageAlarmFactory.addMaxMatchedLogsCountAlarm.parameter.disambiguator"></a>
 
 - *Type:* string
 

@@ -44,4 +44,18 @@ export class CloudWatchLogsMetricFactory extends BaseMetricFactory {
       this.account,
     );
   }
+
+  metricMatchedLogEvents(namespace: string, metricName: string) {
+    return this.metricFactory.createMetric(
+      metricName,
+      MetricStatistic.SUM,
+      "Matched logs",
+      undefined,
+      undefined,
+      namespace,
+      undefined,
+      this.region,
+      this.account,
+    );
+  }
 }
