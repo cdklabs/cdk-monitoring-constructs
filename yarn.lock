@@ -4756,14 +4756,14 @@ __metadata:
   linkType: hard
 
 "js-yaml@npm:^3.13.1":
-  version: 3.15.2
-  resolution: "js-yaml@npm:3.15.2"
+  version: 3.16.0
+  resolution: "js-yaml@npm:3.16.0"
   dependencies:
     argparse: "npm:^1.0.7"
     esprima: "npm:^4.0.0"
   bin:
     js-yaml: bin/js-yaml.js
-  checksum: 10c0/e341df211dece9d4b784849647ad7568b5b6a58a9ee58ead750482316d83276387343649fe4b71522705dc6c76acf97718588f23dc19443833ef3e75033af967
+  checksum: 10c0/9a4285dda57be3412216828c3d03bb9c0ff0f36ec29e78a1a3cbc7b086c33d2772a67f026e1680f6cb72a6a6946e3255aebb5e8fa6256705ee026f3b7236459f
   languageName: node
   linkType: hard
 
