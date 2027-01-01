@@ -1,10 +1,15 @@
 import { Duration, Stack } from "aws-cdk-lib";
 import { Capture, Template, Match } from "aws-cdk-lib/assertions";
-import { TextWidget, ComparisonOperator } from "aws-cdk-lib/aws-cloudwatch";
+import {
+  TextWidget,
+  ComparisonOperator,
+  Metric,
+} from "aws-cdk-lib/aws-cloudwatch";
 import { Table } from "aws-cdk-lib/aws-dynamodb";
 import { Function } from "aws-cdk-lib/aws-lambda";
 import { Topic } from "aws-cdk-lib/aws-sns";
 import {
+  CompositeAlarmOperator,
   DefaultDashboardFactory,
   DynamicDashboardFactory,
   MonitoringFacade,
@@ -392,5 +397,83 @@ describe("test of defaults", () => {
 
     // Snapshot verification
     expect(template).toMatchSnapshot();
+  });
+});
+
+describe("composite alarms", () => {
+  test("createCompositeAlarmFromAlarms nests composite alarms created using tags", () => {
+    const stack = new Stack();
+    const onAlarmTopic = new Topic(stack, "OnAlarmTopic");
+    const facade = new MonitoringFacade(stack, "MyAppFacade", {
+      alarmFactoryDefaults: {
+        alarmNamePrefix: "MyApp",
+        actionsEnabled: true,
+        action: notifySns(onAlarmTopic),
+      },
+    });
+    ["Db", "Api"].forEach((part) =>
+      facade.monitorCustom({
+        alarmFriendlyName: part,
+        metricGroups: [
+          {
+            title: part,
+            metrics: [
+              {
+                metric: new Metric({
+                  namespace: "Test",
+                  metricName: `${part}Errors`,
+                }),
+                alarmFriendlyName: `${part}Errors`,
+                addAlarm: {
+                  Critical: {
+                    threshold: 1,
+                    comparisonOperator:
+                      ComparisonOperator.GREATER_THAN_THRESHOLD,
+                    customTags: [part.toLowerCase()],
+                  },
+                },
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const db = facade.createCompositeAlarmUsingTag("db", {
+      disambiguator: "Db",
+    });
+    const api = facade.createCompositeAlarmUsingTag("api", {
+      disambiguator: "Api",
+    });
+    expect(db).toBeDefined();
+    expect(api).toBeDefined();
+    const service = facade.createCompositeAlarmFromAlarms([db!, api!], {
+      disambiguator: "Service",
+      compositeOperator: CompositeAlarmOperator.AND,
+    });
+
+    expect(facade.createdCompositeAlarms()).toEqual([db, api, service]);
+    expect(facade.createdAlarms()).toHaveLength(2);
+
+    const template = Template.fromStack(stack);
+    const alarmRuleCapture = new Capture();
+    template.resourceCountIs("AWS::CloudWatch::CompositeAlarm", 3);
+    template.hasResourceProperties("AWS::CloudWatch::CompositeAlarm", {
+      AlarmName: "MyApp-Composite-Service",
+      AlarmActions: [stack.resolve(onAlarmTopic.topicArn)],
+      AlarmRule: alarmRuleCapture,
+    });
+    expect(alarmRuleCapture.asObject()).toStrictEqual({
+      "Fn::Join": [
+        "",
+        [
+          '(ALARM("',
+          stack.resolve(db!.alarmArn),
+          '") AND ALARM("',
+          stack.resolve(api!.alarmArn),
+          '"))',
+        ],
+      ],
+    });
   });
 });

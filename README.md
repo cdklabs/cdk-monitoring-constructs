@@ -515,6 +515,48 @@ monitoring.monitorScope(stack, {
 });
 ```
 
+### Composite alarms
+
+The facade can combine the alarms it created into a composite alarm, selected by custom tag or by disambiguator.
+A composite alarm triggers when any of its alarms is in the `ALARM` state, unless you set `compositeOperator` to `AND`.
+
+```ts
+const dbAlarm = monitoring.createCompositeAlarmUsingTag("db", {
+  disambiguator: "Db",
+});
+const criticalAlarm =
+  monitoring.createCompositeAlarmUsingDisambiguator("Critical");
+```
+
+Composite alarms can be nested. `createCompositeAlarmFromAlarms` takes `IAlarm` members, including other
+composite alarms, so you can stay within the CloudWatch limit of 100 underlying alarms per composite alarm.
+CloudWatch requires the alarms to be in the same account and Region as the composite alarm.
+
+```ts
+const dbAlarm = monitoring.createCompositeAlarmUsingTag("db", {
+  disambiguator: "Db",
+});
+const apiAlarm = monitoring.createCompositeAlarmUsingTag("api", {
+  disambiguator: "Api",
+});
+
+if (dbAlarm && apiAlarm) {
+  monitoring.createCompositeAlarmFromAlarms([dbAlarm, apiAlarm], {
+    disambiguator: "Service",
+  });
+}
+```
+
+`createdAlarms()` returns `AlarmWithAnnotation` objects, so pass a member from it as its `.alarm`, for example
+`monitoring.createdAlarms().map((a) => a.alarm)`.
+The method does not split a group that is too large for one composite alarm; you choose the groups.
+Every composite alarm the facade creates, inner ones included, carries the default action unless it sets an
+`actionOverride`. Where actions are enabled, a nested setup therefore notifies at each layer; pass
+`actionsEnabled: false` to the inner composite alarms if only the outer one should notify.
+
+The facade returns the composite alarms it created from `createdCompositeAlarms()`, not from `createdAlarms()`.
+On an alarm factory, the method is `addCompositeAlarmFromAlarms`; the facade does not track a composite alarm created that way.
+
 ### Cloning alarms
 
 You can also create alarms by cloning other alarms and applying a modification function.

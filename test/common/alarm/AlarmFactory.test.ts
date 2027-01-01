@@ -2,8 +2,11 @@ import { Duration, Stack } from "aws-cdk-lib";
 import { Capture, Match, Template } from "aws-cdk-lib/assertions";
 import {
   Alarm,
+  AlarmRule,
   CfnAlarm,
   ComparisonOperator,
+  CompositeAlarm,
+  IAlarmRule,
   MathExpression,
   Metric,
   Shading,
@@ -647,6 +650,136 @@ test("addCompositeAlarm: snapshot for suppressor alarm props", () => {
   });
 
   expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+test("addCompositeAlarmFromAlarms: composes composite alarms and imported alarms", () => {
+  const stack = new Stack();
+  const factory = new AlarmFactory(stack, {
+    globalMetricDefaults,
+    globalAlarmDefaults: globalAlarmDefaultsWithDisambiguator,
+    localAlarmNamePrefix: "prefix",
+  });
+  const alarm1 = factory.addAlarm(metric, {
+    alarmNameSuffix: "Alarm1",
+    alarmDescription: "Testing alarm 1",
+    threshold: 1,
+    comparisonOperator: ComparisonOperator.GREATER_THAN_THRESHOLD,
+    treatMissingData: TreatMissingData.MISSING,
+  });
+  const alarm2 = factory.addAlarm(metric, {
+    alarmNameSuffix: "Alarm2",
+    alarmDescription: "Testing alarm 2",
+    threshold: 2,
+    comparisonOperator: ComparisonOperator.GREATER_THAN_THRESHOLD,
+    treatMissingData: TreatMissingData.MISSING,
+  });
+  const inner = factory.addCompositeAlarm([alarm1, alarm2], {
+    disambiguator: "Inner",
+    alarmNameSuffix: "Inner",
+  });
+  const imported = Alarm.fromAlarmArn(
+    stack,
+    "Imported",
+    "arn:aws:cloudwatch:us-east-1:123456789012:alarm:Imported",
+  );
+
+  const outer = factory.addCompositeAlarmFromAlarms([inner, imported], {
+    disambiguator: "Critical",
+    alarmNameSuffix: "Outer",
+    compositeOperator: CompositeAlarmOperator.AND,
+  });
+
+  expect(outer).toBeInstanceOf(CompositeAlarm);
+  const alarmRuleCapture = new Capture();
+  Template.fromStack(stack).hasResourceProperties(
+    "AWS::CloudWatch::CompositeAlarm",
+    {
+      AlarmName: "DummyServiceAlarms-prefix-Outer-Critical",
+      ActionsEnabled: true,
+      AlarmRule: alarmRuleCapture,
+    },
+  );
+  expect(alarmRuleCapture.asObject()).toStrictEqual({
+    "Fn::Join": [
+      "",
+      [
+        '(ALARM("',
+        stack.resolve(inner.alarmArn),
+        '") AND ALARM("arn:aws:cloudwatch:us-east-1:123456789012:alarm:Imported"))',
+      ],
+    ],
+  });
+});
+
+test("addCompositeAlarmFromAlarms: snapshot for operator", () => {
+  const stack = new Stack();
+  const factory = new AlarmFactory(stack, {
+    globalMetricDefaults,
+    globalAlarmDefaults: globalAlarmDefaultsWithDisambiguator,
+    localAlarmNamePrefix: "prefix",
+  });
+  const alarm1 = factory.addAlarm(metric, {
+    alarmNameSuffix: "Alarm1",
+    alarmDescription: "Testing alarm 1",
+    threshold: 1,
+    comparisonOperator: ComparisonOperator.GREATER_THAN_THRESHOLD,
+    treatMissingData: TreatMissingData.MISSING,
+  });
+  const alarm2 = factory.addAlarm(metric, {
+    alarmNameSuffix: "Alarm2",
+    alarmDescription: "Testing alarm 2",
+    threshold: 2,
+    comparisonOperator: ComparisonOperator.GREATER_THAN_THRESHOLD,
+    treatMissingData: TreatMissingData.MISSING,
+  });
+  const innerAnd = factory.addCompositeAlarm([alarm1, alarm2], {
+    disambiguator: "CompositeAnd",
+    alarmNameSuffix: "CompositeAnd",
+    compositeOperator: CompositeAlarmOperator.AND,
+  });
+  const innerOr = factory.addCompositeAlarm([alarm1, alarm2], {
+    disambiguator: "CompositeOr",
+    alarmNameSuffix: "CompositeOr",
+    compositeOperator: CompositeAlarmOperator.OR,
+  });
+  factory.addCompositeAlarmFromAlarms([innerAnd, innerOr], {
+    disambiguator: "NestedAnd",
+    alarmNameSuffix: "NestedAnd",
+    compositeOperator: CompositeAlarmOperator.AND,
+  });
+  factory.addCompositeAlarmFromAlarms([innerAnd, innerOr], {
+    disambiguator: "NestedOr",
+    alarmNameSuffix: "NestedOr",
+  });
+
+  expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+test("addCompositeAlarmFromAlarms: throws on an empty list", () => {
+  expect(() =>
+    factory.addCompositeAlarmFromAlarms([], { disambiguator: "Empty" }),
+  ).toThrow("At least one alarm is required");
+});
+
+test("addCompositeAlarm: uses an overridden determineCompositeAlarmRule", () => {
+  class CustomRuleAlarmFactory extends AlarmFactory {
+    protected determineCompositeAlarmRule(): IAlarmRule {
+      return AlarmRule.fromBoolean(true);
+    }
+  }
+  const stack = new Stack();
+  const customFactory = new CustomRuleAlarmFactory(stack, {
+    globalMetricDefaults,
+    globalAlarmDefaults,
+    localAlarmNamePrefix: "prefix",
+  });
+
+  customFactory.addCompositeAlarm([], { disambiguator: "Custom" });
+
+  Template.fromStack(stack).hasResourceProperties(
+    "AWS::CloudWatch::CompositeAlarm",
+    { AlarmRule: "TRUE" },
+  );
 });
 
 test("addCompositeAlarm: actions suppressor extension period specified but no actions suppressor throws error", () => {
