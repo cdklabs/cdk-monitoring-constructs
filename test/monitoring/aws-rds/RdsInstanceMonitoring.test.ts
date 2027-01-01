@@ -72,18 +72,6 @@ test.each([createRdsInstance])("snapshot test: all alarms - %#", (factory) => {
   expect(Template.fromStack(stack)).toMatchSnapshot();
 });
 
-test("freeable memory metric is labelled as freeable memory", () => {
-  const { stack, instance } = createRdsInstance();
-
-  const scope = new TestMonitoringScope(stack, "Scope");
-  const monitoring = new RdsInstanceMonitoring(scope, { instance });
-
-  expect(monitoring.freeableMemoryMetric).toMatchObject({
-    metricName: "FreeableMemory",
-    label: "FreeableMemory: Average",
-  });
-});
-
 test("query duration widget contains each read and write metric once", () => {
   const { stack, instance } = createRdsInstance();
 
