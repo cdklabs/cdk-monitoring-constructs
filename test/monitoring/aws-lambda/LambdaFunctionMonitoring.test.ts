@@ -65,6 +65,29 @@ test("snapshot test: non-iterator and no alarms", () => {
   expect(Template.fromStack(stack)).toMatchSnapshot();
 });
 
+test("snapshot test: async invocation and no alarms", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const lambdaFunction = new Function(stack, "Function", {
+    functionName: "DummyLambda",
+    runtime: determineLatestNodeRuntime(stack),
+    code: InlineCode.fromInline("{}"),
+    handler: "Dummy::handler",
+  });
+
+  const monitoring = new LambdaFunctionMonitoring(scope, {
+    lambdaFunction,
+    humanReadableName: "Dummy Lambda for testing",
+    alarmFriendlyName: "DummyLambda",
+    isAsync: true,
+  });
+
+  addMonitoringDashboardsToStack(stack, monitoring);
+  expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
 test("snapshot test: all alarms", () => {
   const stack = new Stack();
 
@@ -84,6 +107,7 @@ test("snapshot test: all alarms", () => {
     humanReadableName: "Dummy Lambda for testing",
     alarmFriendlyName: "DummyLambda",
     isOffsetLag: true,
+    isAsync: true,
     addFaultRateAlarm: {
       Warning: {
         maxErrorRate: 1,
@@ -171,6 +195,26 @@ test("snapshot test: all alarms", () => {
         maxOffsetLag: 100,
       },
     },
+    addMaxAsyncEventAgeAlarm: {
+      Warning: {
+        maxAgeInMillis: 60_000,
+      },
+    },
+    addAsyncEventsDroppedCountAlarm: {
+      Warning: {
+        maxErrorCount: 1,
+      },
+    },
+    addDeadLetterErrorsCountAlarm: {
+      Warning: {
+        maxErrorCount: 2,
+      },
+    },
+    addDestinationDeliveryFailuresCountAlarm: {
+      Warning: {
+        maxErrorCount: 3,
+      },
+    },
     useCreatedAlarms: {
       consume(alarms: AlarmWithAnnotation[]) {
         numAlarmsCreated = alarms.length;
@@ -179,7 +223,7 @@ test("snapshot test: all alarms", () => {
   });
 
   addMonitoringDashboardsToStack(stack, monitoring);
-  expect(numAlarmsCreated).toStrictEqual(15);
+  expect(numAlarmsCreated).toStrictEqual(19);
   expect(Template.fromStack(stack)).toMatchSnapshot();
 });
 
@@ -598,6 +642,63 @@ test("throws error if attempting to create offsetLag alarm if not an offsetLag L
       }),
   ).toThrow(
     "addMaxOffsetLagAlarm is not applicable if isOffsetLag is not true",
+  );
+});
+
+test("throws error if attempting to create async alarms if isAsync is not true", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const lambdaFunction = new Function(stack, "Function", {
+    functionName: "DummyLambda",
+    runtime: determineLatestNodeRuntime(stack),
+    code: InlineCode.fromInline("{}"),
+    handler: "Dummy::handler",
+  });
+
+  const asyncAlarms = {
+    addMaxAsyncEventAgeAlarm: { Warning: { maxAgeInMillis: 60_000 } },
+    addAsyncEventsDroppedCountAlarm: { Warning: { maxErrorCount: 0 } },
+    addDeadLetterErrorsCountAlarm: { Warning: { maxErrorCount: 0 } },
+    addDestinationDeliveryFailuresCountAlarm: { Warning: { maxErrorCount: 0 } },
+  };
+
+  for (const [propName, alarm] of Object.entries(asyncAlarms)) {
+    expect(
+      () =>
+        new LambdaFunctionMonitoring(scope, {
+          lambdaFunction,
+          humanReadableName: "Dummy Lambda for testing",
+          alarmFriendlyName: "DummyLambda",
+          [propName]: alarm,
+        }),
+    ).toThrow(`${propName} is not applicable if isAsync is not true`);
+  }
+});
+
+test("async event age alarm dedupe string", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const lambdaFunction = new Function(stack, "Function", {
+    functionName: "DummyLambda",
+    runtime: determineLatestNodeRuntime(stack),
+    code: InlineCode.fromInline("{}"),
+    handler: "Dummy::handler",
+  });
+
+  const monitoring = new LambdaFunctionMonitoring(scope, {
+    lambdaFunction,
+    humanReadableName: "Dummy Lambda for testing",
+    alarmFriendlyName: "DummyLambda",
+    isAsync: true,
+    addMaxAsyncEventAgeAlarm: { Warning: { maxAgeInMillis: 60_000 } },
+  });
+
+  expect(monitoring.createdAlarms().map((alarm) => alarm.dedupeString)).toEqual(
+    [expect.stringMatching(/AnyAsyncEventMaxAge$/)],
   );
 });
 

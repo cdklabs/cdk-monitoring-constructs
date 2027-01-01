@@ -199,4 +199,59 @@ export class LambdaFunctionMetricFactory extends BaseMetricFactory {
       }),
     );
   }
+
+  metricAsyncEventsReceivedCount() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("AsyncEventsReceived", {
+        statistic: MetricStatistic.SUM,
+        label: "Async Events Received",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
+
+  metricAsyncEventsDroppedCount() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("AsyncEventsDropped", {
+        statistic: MetricStatistic.SUM,
+        label: "Async Events Dropped",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
+
+  metricDeadLetterErrorsCount() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("DeadLetterErrors", {
+        statistic: MetricStatistic.SUM,
+        label: "Dead Letter Errors",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
+
+  metricDestinationDeliveryFailuresCount() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("DestinationDeliveryFailures", {
+        statistic: MetricStatistic.SUM,
+        label: "Destination Delivery Failures",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
+
+  metricMaxAsyncEventAgeInMillis() {
+    return this.metricFactory.adaptMetric(
+      this.lambdaFunction.metric("AsyncEventAge", {
+        statistic: MetricStatistic.MAX,
+        label: "Async Event Age",
+        region: this.region,
+        account: this.account,
+      }),
+    );
+  }
 }

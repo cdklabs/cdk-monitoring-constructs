@@ -422,6 +422,38 @@ describe("MonitoringAspect", () => {
     });
   });
 
+  test("Lambda with async alarm", () => {
+    // GIVEN
+    const stack = new Stack();
+    const facade = createDummyMonitoringFacade(stack);
+
+    new lambda.Function(stack, "DummyFunction", {
+      code: lambda.Code.fromInline("lambda"),
+      handler: "index.handler",
+      runtime: lambda.Runtime.NODEJS_LATEST,
+    });
+
+    // WHEN
+    facade.monitorScope(stack, {
+      ...defaultAspectProps,
+      lambda: {
+        props: {
+          isAsync: true,
+          addDeadLetterErrorsCountAlarm: { Warning: { maxErrorCount: 0 } },
+        },
+      },
+    });
+
+    // THEN
+    Template.fromStack(stack).resourceCountIs("AWS::CloudWatch::Alarm", 1);
+    expect(facade.createdAlarms().map((alarm) => alarm.alarmName)).toEqual([
+      expect.stringMatching(/DeadLetterErrors-Count-Warning$/),
+    ]);
+    expect(JSON.stringify(Template.fromStack(stack).toJSON())).toContain(
+      "AsyncEventsReceived",
+    );
+  });
+
   test("Lambda", () => {
     // GIVEN
     const stack = new Stack();
