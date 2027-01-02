@@ -1,5 +1,11 @@
 import * as cdklabs from "cdklabs-projen-project-types";
-import { javascript, github, DependencyType, ReleasableCommits } from "projen";
+import {
+  javascript,
+  github,
+  release,
+  DependencyType,
+  ReleasableCommits,
+} from "projen";
 
 const CDK_VERSION = "2.260.0";
 
@@ -32,6 +38,8 @@ const project = new cdklabs.CdklabsConstructLibrary({
 
   // To reduce the noisy release frequency we only release features and fixes
   releasableCommits: ReleasableCommits.featuresAndFixes(),
+  // Release at most once a day, bundling everything merged since the last release
+  releaseTrigger: release.ReleaseTrigger.scheduled({ schedule: "22 12 * * *" }),
 
   // Don't release for Go, see below
   jsiiTargetLanguages: [
