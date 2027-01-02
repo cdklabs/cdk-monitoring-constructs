@@ -33,6 +33,7 @@ import {
   BaseMonitoringAspectType,
 } from "./IMonitoringAspect";
 import { MonitoringFacade } from "./MonitoringFacade";
+import { MonitoringNamingStrategy } from "../dashboard";
 import { ElastiCacheClusterType } from "../monitoring";
 
 /**
@@ -386,6 +387,12 @@ export class MonitoringAspect implements IAspect {
     if (isEnabled && node instanceof lambda.Function) {
       this.monitoringFacade.monitorLambdaFunction({
         lambdaFunction: node,
+        // e.g. SingletonFunction IDs such as "Custom::CDKBucketDeployment..."
+        alarmFriendlyName: MonitoringNamingStrategy.isAlarmFriendly(
+          node.node.id,
+        )
+          ? undefined
+          : node.node.path,
         ...props,
       });
     }
