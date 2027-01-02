@@ -1,5 +1,6 @@
 import { Stack } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
+import { Metric } from "aws-cdk-lib/aws-cloudwatch";
 import { InstanceType } from "aws-cdk-lib/aws-ec2";
 import { Repository } from "aws-cdk-lib/aws-ecr";
 import { Cluster, Ec2Service, EcrImage } from "aws-cdk-lib/aws-ecs";
@@ -316,4 +317,45 @@ test("snapshot test: with imported service", () => {
 
   addMonitoringDashboardsToStack(stack, monitoring);
   expect(Template.fromStack(stack)).toMatchSnapshot();
+});
+
+test("metrics use the region and account props", () => {
+  const stack = new Stack();
+
+  const scope = new TestMonitoringScope(stack, "Scope");
+
+  const cluster = new Cluster(stack, "Cluster");
+  cluster.addCapacity("dummy capacity id", {
+    instanceType: new InstanceType("dummy ec2 identifier"),
+  });
+
+  const image = new EcrImage(new Repository(stack, "Repository"), "DummyImage");
+
+  const ec2Service = new ApplicationLoadBalancedEc2Service(stack, "Service", {
+    cluster,
+    publicLoadBalancer: false,
+    memoryReservationMiB: 128,
+    taskImageOptions: {
+      containerPort: 8080,
+      image,
+    },
+  });
+
+  const monitoring = new Ec2ServiceMonitoring(scope, {
+    ec2Service: ec2Service.service,
+    loadBalancer: ec2Service.loadBalancer,
+    targetGroup: ec2Service.targetGroup,
+    alarmFriendlyName: "DummyEc2Service",
+    region: "us-west-2",
+    account: "123456789012",
+  });
+
+  for (const metric of [
+    monitoring.cpuUtilisationMetric,
+    monitoring.healthyTaskCountMetric,
+  ]) {
+    expect(metric).toBeInstanceOf(Metric);
+    expect((metric as Metric).region).toEqual("us-west-2");
+    expect((metric as Metric).account).toEqual("123456789012");
+  }
 });
