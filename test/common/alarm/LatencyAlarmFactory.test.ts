@@ -1,4 +1,5 @@
 import { Duration, Stack } from "aws-cdk-lib";
+import { Template } from "aws-cdk-lib/assertions";
 import { Metric } from "aws-cdk-lib/aws-cloudwatch";
 import { Construct } from "constructs";
 
@@ -63,5 +64,26 @@ test("addJvmGarbageCollectionDurationAlarm: non-integral millisecond durations d
     {
       maxDuration: Duration.millis(2.5),
     },
+  );
+});
+
+test("addLatencyAlarm: warm-up configuration in the threshold is propagated to the alarm", () => {
+  const warmUpStack = new Stack();
+  const warmUpFactory = new LatencyAlarmFactory(
+    new AlarmFactory(warmUpStack, {
+      globalMetricDefaults,
+      globalAlarmDefaults,
+      localAlarmNamePrefix: "prefix",
+    }),
+  );
+
+  warmUpFactory.addLatencyAlarm(metric, LatencyType.P99, {
+    maxLatency: Duration.millis(100),
+    warmUpConfiguration: { warmUpPeriod: Duration.minutes(15) },
+  });
+
+  Template.fromStack(warmUpStack).hasResourceProperties(
+    "AWS::CloudWatch::Alarm",
+    { WarmUpConfiguration: { WarmUpPeriodDurationInMinutes: 15 } },
   );
 });
